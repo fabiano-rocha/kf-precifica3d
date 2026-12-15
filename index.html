@@ -3,198 +3,147 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Precifica3D &mdash; Bambu Lab A1 + AMS</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+  <title>Orbe 3D — Precifica3D (Bambu Lab A1 + AMS)</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <style>
     :root {
-      --bg: #0f172a;
+      --bg-main: #0f172a;
       --bg-card: #1e293b;
-      --bg-input: #0b1220;
-      --bg-soft: #263449;
+      --bg-input: #0b1120;
       --border: #334155;
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
       --primary: #10b981;
       --primary-hover: #059669;
       --accent: #38bdf8;
-      --warn: #f59e0b;
       --danger: #ef4444;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
       --radius: 12px;
-      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.45;
-      padding-bottom: 28px;
-    }
-
-    .container { max-width: 1180px; margin: 0 auto; padding: 14px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg-main); color: var(--text-main); line-height: 1.5; padding-bottom: 48px; }
 
     header {
-      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 18px;
-      margin-bottom: 14px;
+      background: linear-gradient(135deg, #0b1120 0%, #1e293b 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      align-items: center;
+      gap: 12px;
     }
-    .brand h1 { font-size: 1.2rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-    .badge {
-      background: rgba(16, 185, 129, 0.18);
-      color: var(--primary);
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      font-size: 0.72rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-weight: 600;
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: grid; place-items: center; font-weight: 900; color: #0b1120; font-size: 1.05rem;
     }
-    .badge-warn {
-      background: rgba(245, 158, 11, 0.16);
-      color: #fbbf24;
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      font-size: 0.72rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-    .badge-accent {
-      background: rgba(56, 189, 248, 0.16);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      font-size: 0.72rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-    .code-tag {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      background: rgba(148, 163, 184, 0.16);
-      color: #e2e8f0;
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      font-size: 0.72rem;
-      padding: 1px 7px;
-      border-radius: 6px;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-    }
-    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .brand h1 { font-size: 1.15rem; font-weight: 800; }
+    .brand span { font-size: 0.78rem; color: var(--text-muted); display: block; }
 
-    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 12px 24px 0;
+      max-width: 1420px;
+      margin: 0 auto;
+      border-bottom: 1px solid var(--border);
+    }
     .tab-btn {
-      background: var(--bg-card);
+      background: transparent;
+      border: none;
       color: var(--text-muted);
-      border: 1px solid var(--border);
-      padding: 8px 15px;
-      border-radius: 9px;
-      font-size: 0.86rem;
+      padding: 10px 16px;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.15s;
+      border-bottom: 3px solid transparent;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
-    .tab-btn:hover { color: var(--text); border-color: var(--accent); }
-    .tab-btn.active { background: var(--primary); color: #052e16; border-color: var(--primary); }
+    .tab-btn:hover { color: var(--text-main); }
+    .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+    .container { max-width: 1420px; margin: 18px auto 0; padding: 0 24px; }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
-    .grid-main {
-      display: grid;
-      grid-template-columns: 1.3fr 0.95fr;
-      gap: 16px;
-      align-items: start;
-    }
-    @media (max-width: 880px) { .grid-main { grid-template-columns: 1fr; } }
+    .calc-grid { display: grid; grid-template-columns: 1.35fr 0.95fr; gap: 20px; align-items: start; }
+    @media (max-width: 1020px) { .calc-grid { grid-template-columns: 1fr; } }
 
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
+      padding: 18px;
+      margin-bottom: 16px;
     }
     .card-title {
-      font-size: 0.94rem;
+      font-size: 0.96rem;
       font-weight: 700;
       margin-bottom: 12px;
-      color: #e2e8f0;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .form-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-    .form-grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
-    @media (max-width: 820px) { .form-grid-5 { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 680px) { .form-grid, .form-grid-3, .form-grid-4, .form-grid-5 { grid-template-columns: 1fr; } }
-    .full { grid-column: 1 / -1; }
-
-    label { display: block; font-size: 0.76rem; color: var(--text-muted); margin-bottom: 4px; font-weight: 600; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 4px; font-weight: 500; }
     input, select, textarea {
       width: 100%;
       background: var(--bg-input);
       border: 1px solid var(--border);
-      color: var(--text);
+      color: var(--text-main);
       padding: 8px 10px;
       border-radius: 8px;
       font-size: 0.88rem;
       outline: none;
-      font-family: inherit;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
-    input.suggested-price-input { border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; font-weight: 700; }
-    input.suggested-price-input:focus { border-color: var(--primary); }
-    textarea.internal-note { border-color: rgba(245, 158, 11, 0.35); }
-    textarea.internal-note:focus { border-color: var(--warn); }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
 
     .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 8px 13px;
-      border-radius: 8px;
-      font-size: 0.83rem;
-      font-weight: 600;
-      border: 1px solid transparent;
-      cursor: pointer;
       transition: 0.15s;
     }
-    .btn-primary { background: var(--primary); color: #052e16; }
-    .btn-primary:hover { background: var(--primary-hover); color: #fff; }
-    .btn-secondary { background: var(--bg-soft); color: var(--text); border-color: var(--border); }
-    .btn-secondary:hover { border-color: var(--accent); }
-    .btn-accent { background: rgba(56, 189, 248, 0.16); color: var(--accent); border-color: rgba(56, 189, 248, 0.4); }
-    .btn-accent:hover { background: rgba(56, 189, 248, 0.28); }
-    .btn-warn { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border-color: rgba(245, 158, 11, 0.4); }
-    .btn-danger { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border-color: rgba(239, 68, 68, 0.4); }
-    .btn-sm { padding: 5px 9px; font-size: 0.77rem; }
+    .btn-primary { background: var(--primary); color: #0b1120; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: #334155; color: var(--text-main); }
+    .btn-secondary:hover { background: #475569; }
+    .btn-accent { background: var(--accent); color: #0b1120; }
+    .btn-danger { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .btn-danger:hover { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
 
-    .quick-bar {
+    .dropzone {
+      border: 1.5px dashed var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: rgba(15, 23, 42, 0.55);
       display: flex;
-      gap: 8px;
       flex-wrap: wrap;
       align-items: center;
-      background: var(--bg-input);
-      border: 1px dashed var(--border);
-      padding: 10px 12px;
-      border-radius: 10px;
+      justify-content: space-between;
+      gap: 10px;
       margin-bottom: 14px;
-      font-size: 0.8rem;
-      color: var(--text-muted);
     }
-    .quick-bar.dragover { border-color: var(--primary); background: rgba(16, 185, 129, 0.08); }
+    .dropzone.dragover { border-color: var(--accent); background: rgba(56, 189, 248, 0.08); }
 
     .img-chip {
       display: none;
@@ -204,25 +153,81 @@
       border: 1px solid var(--border);
       padding: 6px 10px;
       border-radius: 8px;
-      margin-top: 8px;
+      margin-top: 10px;
     }
-    .img-chip.show { display: flex; }
+    .img-chip.show { display: inline-flex; }
     .img-chip img { width: 46px; height: 46px; object-fit: cover; border-radius: 6px; cursor: zoom-in; }
 
     .ams-row {
       display: grid;
-      grid-template-columns: 1.7fr 0.75fr auto;
+      grid-template-columns: 1fr 110px 36px;
       gap: 8px;
       align-items: center;
       margin-bottom: 8px;
     }
-    @media (max-width: 500px) { .ams-row { grid-template-columns: 1fr 86px auto; } }
+
+    details.fixed-box {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-top: 12px;
+    }
+    details.fixed-box summary {
+      cursor: pointer;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--accent);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.fixed-box summary::-webkit-details-marker { display: none; }
+
+    .sticky-summary { position: sticky; top: 16px; }
+    .hero-price {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(56, 189, 248, 0.12));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .hero-label { font-size: 0.74rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .hero-value { font-size: 1.55rem; font-weight: 800; color: var(--primary); }
+    .hero-sub { font-size: 1.2rem; font-weight: 700; color: var(--accent); }
+
+    .breakdown-list { list-style: none; font-size: 0.85rem; margin-bottom: 14px; }
+    .breakdown-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+    }
+    .breakdown-list li:last-child { border-bottom: none; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--text-muted); font-weight: 600; background: rgba(15, 23, 42, 0.5); }
+
+    .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .item-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
 
     .order-item-card {
       background: var(--bg-input);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 11px 13px;
       margin-bottom: 8px;
       display: flex;
       flex-direction: column;
@@ -230,13 +235,14 @@
     }
     .order-item-card.editing {
       border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.07);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35);
     }
     .order-item-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 8px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .fil-pills {
       display: flex;
@@ -247,225 +253,138 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      background: var(--bg-card);
+      font-size: 0.72rem;
+      background: rgba(30, 41, 59, 0.9);
       border: 1px solid var(--border);
+      padding: 2px 7px;
       border-radius: 999px;
-      padding: 2px 8px;
-      font-size: 0.73rem;
       color: var(--text-muted);
     }
 
-    details.settings-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 16px;
-      margin-bottom: 14px;
-    }
-    details.settings-box summary {
-      cursor: pointer;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    details.settings-box summary::-webkit-details-marker { display: none; }
-    details.settings-box[open] summary { color: var(--text); margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
-
-    .sticky-panel { position: sticky; top: 12px; }
-    .kpi-hero {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(56, 189, 248, 0.12));
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-    .kpi-hero-order {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(16, 185, 129, 0.16));
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-    }
-    .kpi-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .kpi-price { font-size: 1.65rem; font-weight: 800; color: var(--primary); }
-    .kpi-sub { font-size: 0.78rem; color: var(--text-muted); }
-
-    .sales-kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    @media (max-width: 820px) { .sales-kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 520px) { .sales-kpi-grid { grid-template-columns: 1fr; } }
-    .sales-kpi-card {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-    }
-    .sales-kpi-val { font-size: 1.3rem; font-weight: 800; margin-top: 4px; }
-
-    .breakdown-list { list-style: none; font-size: 0.83rem; }
-    .breakdown-list li {
-      display: flex;
-      justify-content: space-between;
-      padding: 5px 0;
-      border-bottom: 1px dashed rgba(148, 163, 184, 0.2);
-    }
-    .breakdown-list li:last-child { border-bottom: none; }
-
-    table { width: 100%; border-collapse: collapse; font-size: 0.81rem; }
-    th, td { padding: 8px 6px; text-align: left; border-bottom: 1px solid var(--border); }
-    th { color: var(--text-muted); font-weight: 600; }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
-      gap: 12px;
-    }
-    .item-card {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 13px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .color-dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      display: inline-block;
-      border: 1px solid rgba(255,255,255,0.4);
-      vertical-align: middle;
-    }
-
-    .internal-preview-box {
-      background: rgba(245, 158, 11, 0.1);
-      border: 1px dashed rgba(245, 158, 11, 0.4);
-      color: #fde68a;
-      font-size: 0.75rem;
-      padding: 6px 8px;
+    .color-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; border: 1px solid rgba(255,255,255,0.3); }
+    .badge { padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; background: rgba(16,185,129,0.16); color: var(--primary); }
+    .badge-accent { padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; background: rgba(56,189,248,0.16); color: var(--accent); }
+    .badge-warn { padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; background: rgba(245,158,11,0.18); color: #fbbf24; }
+    .code-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
       border-radius: 6px;
-      margin-top: 6px;
-      white-space: pre-wrap;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+      letter-spacing: 0.03em;
+    }
+
+    .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .kpi-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .kpi-card span { font-size: 0.74rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
+    .kpi-card strong { display: block; font-size: 1.25rem; margin-top: 3px; }
+
+    .internal-note-box {
+      background: rgba(245, 158, 11, 0.07);
+      border: 1px dashed rgba(245, 158, 11, 0.4);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .internal-preview-box {
+      font-size: 0.76rem;
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.09);
+      border-left: 3px solid #f59e0b;
+      padding: 5px 8px;
+      border-radius: 4px;
+      margin-top: 4px;
+      word-break: break-word;
     }
 
     .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.78);
-      z-index: 999;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.82);
+      display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
     .modal-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      max-width: 620px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 18px;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+      max-width: 640px; width: 100%; padding: 20px; max-height: 90vh; overflow-y: auto;
     }
 
     .saved-pick-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
       background: var(--bg-input);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 12px;
       margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
     }
-    .saved-pick-row:hover { border-color: var(--accent); }
 
     .toast {
-      position: fixed;
-      bottom: 16px;
-      right: 16px;
-      background: #0f172a;
-      color: #f8fafc;
-      border: 1px solid var(--primary);
-      padding: 9px 15px;
-      border-radius: 10px;
-      font-size: 0.83rem;
-      box-shadow: var(--shadow);
-      z-index: 1200;
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: 0.2s;
+      position: fixed; bottom: 20px; right: 20px;
+      background: #0b1120; border: 1px solid var(--primary); color: var(--text-main);
+      padding: 10px 16px; border-radius: 10px; font-size: 0.85rem;
+      opacity: 0; transform: translateY(12px); pointer-events: none; transition: 0.2s; z-index: 200;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="brand">
-        <h1>Precifica3D <span class="badge">Bambu Lab A1 + AMS</span></h1>
-      </div>
-      <div class="header-actions">
-        <button id="cloudStatusBtn" class="btn btn-primary btn-sm" onclick="openCloudModal()">&#9729;&#65039; Nuvem Conectada</button>
-        <button class="btn btn-secondary btn-sm" onclick="syncFromCloud(true)" title="Atualizar da Planilha Google">&#128260;</button>
-        <button class="btn btn-secondary btn-sm" onclick="exportBackup()">&#11015;&#65039; Backup</button>
-        <label class="btn btn-secondary btn-sm" style="margin:0; cursor:pointer;">
-          &#11014;&#65039; Restaurar
-          <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)" />
-        </label>
-      </div>
-    </header>
 
-    <nav class="tabs">
-      <button class="tab-btn active" data-tab="calc" onclick="switchTab('calc')">&#129518; Calculadora &amp; Pedido</button>
-      <button class="tab-btn" data-tab="sales" onclick="switchTab('sales')">&#128176; Vendas &amp; Relat&oacute;rios (<span id="salesCountBadge">0</span>)</button>
-      <button class="tab-btn" data-tab="filaments" onclick="switchTab('filaments')">&#129525; Insumos &amp; Filamentos (<span id="filamentCountBadge">0</span>)</button>
-      <button class="tab-btn" data-tab="projects" onclick="switchTab('projects')">&#128193; Projetos (<span id="projectCountBadge">0</span>)</button>
-    </nav>
+  <header>
+    <div class="brand">
+      <div class="brand-icon">O3D</div>
+      <div>
+        <h1 id="headerBrandTitle">Orbe 3D</h1>
+        <span>Precifica3D &bull; Gest&atilde;o de Custos, Estoque &amp; Vendas (Bambu Lab A1 + AMS)</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="cloudStatusBtn" class="btn btn-primary btn-sm" onclick="openCloudModal()">&#9729;&#65039; Nuvem Google</button>
+      <button class="btn btn-secondary btn-sm" onclick="syncFromCloud(true)" title="Sincronizar com Google Planilhas">&#128260; Sincronizar</button>
+      <button class="btn btn-secondary btn-sm" onclick="exportBackup()">&#11015;&#65039; Backup JSON</button>
+      <label class="btn btn-secondary btn-sm" style="margin:0; cursor:pointer;">
+        &#11014;&#65039; Restaurar JSON
+        <input type="file" accept=".json" style="display:none" onchange="importBackup(event)" />
+      </label>
+    </div>
+  </header>
 
-    <!-- ABA 1: CALCULADORA & PEDIDO MULTI-ITEM -->
+  <nav class="nav-tabs">
+    <button class="tab-btn active" data-tab="calc" onclick="switchTab('calc')">&#129518; Calculadora &amp; Pedido</button>
+    <button class="tab-btn" data-tab="sales" onclick="switchTab('sales')">&#128176; Vendas <span id="salesCountBadge" class="badge">0</span></button>
+    <button class="tab-btn" data-tab="filaments" onclick="switchTab('filaments')">&#129525; Insumos &amp; Filamentos <span id="filamentCountBadge" class="badge">0</span></button>
+    <button class="tab-btn" data-tab="projects" onclick="switchTab('projects')">&#128193; Projetos Salvos <span id="projectCountBadge" class="badge">0</span></button>
+  </nav>
+
+  <main class="container">
+    <!-- ==================== ABA 1: CALCULADORA ==================== -->
     <section id="tab-calc" class="tab-panel active">
-      <div class="grid-main">
+      <div class="calc-grid">
         <div>
-          <div id="3mfDropzone" class="quick-bar">
-            <span style="flex:1;">&#9889; <strong>Bambu Studio:</strong> arraste um <code>.gcode.3mf</code> ou importe:</span>
-            <button class="btn btn-secondary btn-sm" onclick="document.getElementById('3mfFileInput').click()">&#128194; Arquivo .3mf</button>
-            <button class="btn btn-accent btn-sm" onclick="openPasteModal()">&#128203; Colar Resumo</button>
-            <input type="file" id="3mfFileInput" accept=".3mf" style="display:none;" onchange="handle3mfFile(event.target.files[0])" />
-          </div>
-
-          <!-- DADOS DO PEDIDO / CLIENTE -->
+          <!-- 1. Dados do Cliente e Pedido -->
           <div class="card">
             <div class="card-title">
-              <span>&#128100; Dados do Pedido &amp; Cliente</span>
-              <button class="btn btn-secondary btn-sm" onclick="resetCalculatorForm()">&#127381; Novo Pedido</button>
+              <span>&#128100; Cliente &amp; Dados do Pedido</span>
+              <button class="btn btn-secondary btn-sm" onclick="resetCalculatorForm()">&#128465;&#65039; Novo / Limpar Pedido</button>
             </div>
-            <input type="hidden" id="editingProjectId" />
+            <input type="hidden" id="editingProjectId" value="" />
+            <input type="hidden" id="editingOrderItemId" value="" />
             <div class="form-grid">
-              <div class="full">
-                <label>T&iacute;tulo do Pedido (Opcional &mdash; ex.: Kit Anivers&aacute;rio / Pedido Empresa X)</label>
-                <input type="text" id="orderTitle" placeholder="Se vazio, usa o nome do(s) item(ns)" oninput="calculate()" />
+              <div>
+                <label>T&iacute;tulo Geral do Pedido (opcional)</label>
+                <input type="text" id="orderTitle" placeholder="Ex.: Kit Lembrancinhas Casamento" oninput="calculate()" />
               </div>
               <div>
-                <label>Cliente</label>
-                <input type="text" id="clientName" placeholder="Nome do cliente" oninput="calculate()" />
+                <label>Nome do Cliente</label>
+                <input type="text" id="clientName" placeholder="Ex.: Maria Silva" />
               </div>
               <div>
                 <label>WhatsApp / Telefone</label>
@@ -474,240 +393,258 @@
             </div>
           </div>
 
-          <!-- LISTA DE ITENS JA ADICIONADOS AO PEDIDO -->
-          <div class="card" id="orderItemsCard">
+          <!-- 2. Itens do Pedido (Multi-Item + Importar Item Salvo por Codigo) -->
+          <div class="card">
             <div class="card-title">
-              <span>&#128722; Itens do Pedido (<span id="orderItemsCount">0</span>)</span>
+              <span>&#128722; Itens no Pedido <span id="orderItemsCount" class="badge">0</span></span>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button class="btn btn-accent btn-sm" onclick="openSavedItemsModal()">&#128194; Importar Item Salvo</button>
-                <button class="btn btn-secondary btn-sm" onclick="prepareNewItemInOrder()">+ Limpar p/ Pr&oacute;ximo</button>
-                <button class="btn btn-primary btn-sm" id="addOrUpdateOrderItemBtn" onclick="addOrUpdateCurrentItemInOrder()">&#10133; Adicionar Item Atual</button>
+                <button class="btn btn-secondary btn-sm" onclick="openSavedItemsModal()" title="Buscar um projeto ou item salvo pelo c&oacute;digo ou nome">&#128194; Importar Item Salvo</button>
+                <button class="btn btn-secondary btn-sm" onclick="prepareNewItemInOrder()">&#10024; Novo Item</button>
+                <button id="addOrUpdateOrderItemBtn" class="btn btn-primary btn-sm" onclick="addOrUpdateCurrentItemInOrder()">&#10133; Adicionar Item Atual</button>
               </div>
             </div>
-            <div id="orderItemsList">
-              <p style="font-size:0.8rem; color:var(--text-muted);">
-                Configure a pe&ccedil;a abaixo e clique em <strong>Adicionar Item Atual</strong>, ou clique em <strong>&#128194; Importar Item Salvo</strong> para puxar uma pe&ccedil;a/projeto j&aacute; cadastrado pelo c&oacute;digo ou nome.
-              </p>
-            </div>
+            <div id="orderItemsList"></div>
           </div>
 
-          <!-- CONFIGURACAO DO ITEM ATUAL (FILAMENTOS, EXTRAS E TEMPO PROPRIOS) -->
-          <div class="card" style="border-color: rgba(56, 189, 248, 0.38);">
+          <!-- 3. Pe&ccedil;a / Item em Configura&ccedil;&atilde;o -->
+          <div class="card">
             <div class="card-title">
               <span id="currentItemFormTitle">&#128230; Pe&ccedil;a / Item em Configura&ccedil;&atilde;o</span>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button class="btn btn-accent btn-sm" onclick="openSavedItemsModal()">&#128194; Puxar Salvo</button>
-                <button class="btn btn-secondary btn-sm" onclick="document.getElementById('imgFileInput').click()">&#128247; Foto da Pe&ccedil;a</button>
+                <button class="btn btn-secondary btn-sm" onclick="openPasteModal()">&#128203; Colar Resumo</button>
+                <label class="btn btn-accent btn-sm" style="margin:0; cursor:pointer;">
+                  &#128194; Importar .3mf
+                  <input type="file" id="file3mfInput" accept=".3mf" style="display:none" onchange="handle3mfFile(this.files[0])" />
+                </label>
               </div>
-              <input type="file" id="imgFileInput" accept="image/*" style="display:none;" onchange="handleImageFile(event.target.files[0])" />
             </div>
-            <input type="hidden" id="editingOrderItemId" />
+
+            <div class="dropzone" id="3mfDropzone">
+              <span style="font-size:0.8rem; color:var(--text-muted);">
+                Arraste um <strong>.gcode.3mf</strong> ou cole print da pe&ccedil;a (<strong>Ctrl+V</strong>)
+              </span>
+              <label class="btn btn-secondary btn-sm" style="margin:0; cursor:pointer;">
+                &#128247; Anexar Foto
+                <input type="file" id="imgFileInput" accept="image/*" style="display:none" onchange="handleImageFile(this.files[0])" />
+              </label>
+            </div>
+
             <div class="form-grid">
-              <div class="full">
+              <div style="grid-column: span 2;">
                 <label>Nome desta Pe&ccedil;a / Item</label>
-                <input type="text" id="projectName" placeholder="Ex.: Chaveiro Personalizado" oninput="calculate()" />
+                <input type="text" id="projectName" placeholder="Ex.: Chaveiro Logo Personalizado" oninput="calculate()" />
+              </div>
+              <div>
+                <label>Quantidade deste Item</label>
+                <input type="number" id="batchQty" min="1" value="1" oninput="calculate()" />
               </div>
             </div>
+
             <div id="imgChip" class="img-chip">
               <img id="imgPreview" src="" alt="Preview" onclick="openLightbox(this.src)" />
-              <span style="flex:1; font-size:0.78rem; color:var(--text-muted);">Foto individual desta pe&ccedil;a</span>
+              <div style="font-size:0.78rem;">
+                <strong>Foto anexada</strong><br/>
+                <span style="color:var(--text-muted);">Clique para ampliar</span>
+              </div>
               <button class="btn btn-danger btn-sm" onclick="removeProjectImage()">&#10005;</button>
             </div>
 
-            <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
-              <div class="card-title" style="margin-bottom:8px;">
-                <span>&#127912; Filamentos desta Pe&ccedil;a (Pe&ccedil;a + Purga/Torre em g)</span>
-                <button class="btn btn-secondary btn-sm" onclick="addAmsRow()">+ Cor</button>
+            <!-- 4. Filamentos AMS -->
+            <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+              <div class="card-title">
+                <span>&#127912; Filamentos Utilizados (Bambu Lab AMS)</span>
+                <button class="btn btn-primary btn-sm" onclick="addAmsRow()">+ Cor / Filamento</button>
               </div>
+              <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">
+                Informe o peso total da mesa (pe&ccedil;a + torre de purga) para cada cor usada neste item:
+              </p>
               <div id="amsRowsContainer"></div>
               <div class="form-grid" style="margin-top:10px;">
                 <div>
-                  <label>Margem Extra de Perda/Purga (%)</label>
-                  <input type="number" id="extraWastePct" value="0" min="0" step="5" oninput="calculate()" />
-                </div>
-                <div>
-                  <label>Quantidade desta Pe&ccedil;a (Lote)</label>
-                  <input type="number" id="batchQty" value="1" min="1" step="1" oninput="calculate()" />
+                  <label>Perda Extra / Falhas (%)</label>
+                  <input type="number" id="extraWastePct" min="0" max="100" value="0" oninput="calculate()" />
                 </div>
               </div>
             </div>
 
-            <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
-              <div class="card-title" style="margin-bottom:8px;">
-                <span>&#128297; Insumos Extras desta Pe&ccedil;a (Argolas, Embalagens, Cola...)</span>
-                <button class="btn btn-secondary btn-sm" onclick="addExtraItemRow()">+ Item Extra</button>
+            <!-- 5. Tempo de Impressao e Insumos Extras -->
+            <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+              <div class="card-title"><span>&#9201;&#65039; Tempo de Impress&atilde;o &amp; Acabamento</span></div>
+              <div class="form-grid">
+                <div>
+                  <label>Horas de Impress&atilde;o</label>
+                  <input type="number" id="printHours" min="0" value="2" oninput="calculate()" />
+                </div>
+                <div>
+                  <label>Minutos de Impress&atilde;o</label>
+                  <input type="number" id="printMinutes" min="0" max="59" value="0" oninput="calculate()" />
+                </div>
+                <div>
+                  <label>M&atilde;o de Obra (min / un.)</label>
+                  <input type="number" id="laborMinutes" min="0" value="5" oninput="calculate()" />
+                </div>
+                <div>
+                  <label>Extra Avulso (R$ / un.)</label>
+                  <input type="number" id="extraCost" min="0" step="0.10" value="0.00" oninput="calculate()" />
+                </div>
               </div>
-              <div id="extraItemsRowsContainer"></div>
-              <div style="margin-top:8px;">
-                <label>Despesa Extra Avulsa por Unidade desta Pe&ccedil;a (R$)</label>
-                <input type="number" id="extraCost" value="0.00" min="0" step="0.1" oninput="calculate()" />
+
+              <!-- Insumos Extras Cadastrados vinculados a peca -->
+              <div style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--border);">
+                <div class="card-title" style="margin-bottom:8px;">
+                  <span style="font-size:0.86rem;">&#128279; Insumos Extras do Estoque (por unidade)</span>
+                  <button class="btn btn-secondary btn-sm" onclick="addExtraItemRow()">+ Item Extra</button>
+                </div>
+                <div id="extraItemsRowsContainer"></div>
               </div>
             </div>
 
-            <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
-              <div class="card-title" style="margin-bottom:8px;"><span>&#9201;&#65039; Tempo, Acabamento &amp; Precifica&ccedil;&atilde;o desta Pe&ccedil;a</span></div>
-              <div class="form-grid-3">
+            <!-- 6. Margem e Canal deste item -->
+            <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+              <div class="card-title"><span>&#128176; Margem de Lucro &amp; Canal</span></div>
+              <div class="form-grid">
                 <div>
-                  <label>Horas</label>
-                  <input type="number" id="printHours" value="2" min="0" step="1" oninput="calculate()" />
-                </div>
-                <div>
-                  <label>Minutos</label>
-                  <input type="number" id="printMinutes" value="0" min="0" max="59" step="1" oninput="calculate()" />
-                </div>
-                <div>
-                  <label>Acabamento Manual (min)</label>
-                  <input type="number" id="laborMinutes" value="5" min="0" step="1" oninput="calculate()" />
-                </div>
-              </div>
-
-              <div class="form-grid" style="margin-top:10px;">
-                <div>
-                  <label>Margem / Acr&eacute;scimo s/ Custo (%)</label>
-                  <input type="number" id="profitMargin" value="100" step="1" oninput="calculate()" />
+                  <label>Lucro sobre Custo (%)</label>
+                  <input type="number" id="profitMargin" step="0.1" value="100" oninput="calculate()" />
                 </div>
                 <div>
                   <label>Pre&ccedil;o Unit&aacute;rio Sugerido (R$)</label>
-                  <input type="number" id="suggestedUnitPrice" class="suggested-price-input" value="0.00" min="0" step="0.10" oninput="onSuggestedPriceInput()" />
+                  <input type="number" id="suggestedUnitPrice" min="0" step="0.01" value="0.00" oninput="onSuggestedPriceInput()" />
                 </div>
-                <div class="full">
-                  <label>Canal / Forma de Pagamento do Pedido</label>
+                <div>
+                  <label>Canal de Venda (Pedido)</label>
                   <select id="salesChannel" onchange="calculate()">
-                    <option value="0" data-label="Pix / Dinheiro">Pix / Dinheiro (0%)</option>
-                    <option value="0" data-label="Cr&eacute;dito (0%)">Cr&eacute;dito &mdash; Sem Taxa (0%)</option>
-                    <option value="0" data-label="D&eacute;bito (0%)">D&eacute;bito &mdash; Sem Taxa (0%)</option>
-                    <option value="4.5" data-label="Cart&atilde;o (~4,5%)">Cart&atilde;o (~4,5%)</option>
-                    <option value="14" data-label="Mercado Livre (~14%)">Mercado Livre (~14%)</option>
-                    <option value="20" data-label="Shopee (~20%)">Shopee (~20%)</option>
+                    <option value="0">Venda Direta / WhatsApp (0%)</option>
+                    <option value="4.99">Maquininha / Link Cart&atilde;o (4,99%)</option>
+                    <option value="14">Shopee (14%)</option>
+                    <option value="16">Mercado Livre Cl&aacute;ssico (16%)</option>
+                    <option value="19">Mercado Livre Premium (19%)</option>
                   </select>
                 </div>
               </div>
             </div>
 
-            <div style="margin-top:12px; display:flex; gap:8px; justify-content:flex-end;">
-              <button class="btn btn-primary" style="width:100%;" id="addOrUpdateOrderItemBtnBottom" onclick="addOrUpdateCurrentItemInOrder()">&#10133; Incluir este Item no Pedido</button>
+            <div style="display:flex; justify-content:flex-end; margin-top:14px;">
+              <button id="addOrUpdateOrderItemBtnBottom" class="btn btn-primary" onclick="addOrUpdateCurrentItemInOrder()">&#10133; Incluir este Item no Pedido</button>
             </div>
           </div>
 
-          <!-- OBSERVACOES DO CLIENTE E OBSERVACOES INTERNAS -->
+          <!-- 7. Observacoes do Orcamento & Internas + Custos Fixos -->
           <div class="card">
-            <div class="card-title"><span>&#128221; Observa&ccedil;&otilde;es &amp; Pagamento</span></div>
             <div class="form-grid">
-              <div class="full">
-                <label>Observa&ccedil;&otilde;es / Pagamento <span class="badge" style="margin-left:4px;">Vai no WhatsApp e no PDF</span></label>
-                <textarea id="quoteNotes" rows="2">Pagamento via Pix (50% no pedido e 50% na entrega) ou cart&atilde;o.</textarea>
+              <div>
+                <label>Observa&ccedil;&otilde;es / Condi&ccedil;&otilde;es de Pagamento (Sai no Or&ccedil;amento)</label>
+                <textarea id="quoteNotes" rows="3" placeholder="Ex.: Pagamento via Pix (50% no pedido e 50% na entrega) ou cart&atilde;o.">Pagamento via Pix (50% no pedido e 50% na entrega) ou cart&atilde;o.</textarea>
               </div>
-              <div class="full">
-                <label>Observa&ccedil;&otilde;es Internas <span class="badge-warn" style="margin-left:4px;">Somente interno &bull; n&atilde;o vai ao cliente</span></label>
-                <textarea id="internalNotes" class="internal-note" rows="2" placeholder="Anota&ccedil;&otilde;es internas de produ&ccedil;&atilde;o, fatiamento, bico, suportes ou detalhes do pedido..."></textarea>
+              <div class="internal-note-box">
+                <label style="color:#fbbf24;">&#128274; Observa&ccedil;&otilde;es Internas (N&Atilde;O sai na proposta)</label>
+                <textarea id="internalNotes" rows="3" placeholder="Anota&ccedil;&otilde;es internas da Orbe 3D: perfil de fatiamento, bico 0.4, placa texturizada..."></textarea>
               </div>
             </div>
-          </div>
 
-          <!-- AJUSTES FIXOS DA BAMBU A1 + AMS (COM SEPARACAO MANUTENCAO X DEPRECIACAO) -->
-          <details class="settings-box">
-            <summary>
-              <span>&#9881;&#65039; Ajustes Fixos da Bambu A1 + AMS &amp; Energia MT</span>
-              <span id="fixedSummaryLabel" style="color:var(--accent); font-size:0.78rem;">100W &bull; R$ 1,19/kWh &bull; Manut. R$ 0,80/h &bull; Deprec. R$ 0,95/h</span>
-            </summary>
-            <div class="form-grid">
-              <div>
-                <label>Consumo M&eacute;dio A1 (W/h)</label>
-                <input type="number" id="printerWatts" value="100" min="1" step="1" oninput="saveMachineSettings(); calculate();" />
+            <details class="fixed-box">
+              <summary>
+                <span>&#9881;&#65039; Par&acirc;metros Fixos da Impressora (Bambu Lab A1 + AMS)</span>
+                <span id="fixedSummaryLabel" style="font-size:0.75rem; color:var(--text-muted);">100W &bull; R$ 1,19/kWh &bull; Manut. R$ 0,80/h &bull; Deprec. R$ 0,95/h</span>
+              </summary>
+              <div class="form-grid" style="margin-top:12px;">
+                <div>
+                  <label>Pot&ecirc;ncia M&eacute;dia A1 (Watts)</label>
+                  <input type="number" id="printerWatts" value="100" oninput="saveMachineSettings(); calculate()" />
+                </div>
+                <div>
+                  <label>Tarifa Energia (R$ / kWh)</label>
+                  <input type="number" id="kwhPrice" step="0.01" value="1.19" oninput="saveMachineSettings(); calculate()" />
+                </div>
+                <div>
+                  <label>Manuten&ccedil;&atilde;o / Consum&iacute;veis (R$/h)</label>
+                  <input type="number" id="maintenanceRate" step="0.05" value="0.80" oninput="saveMachineSettings(); calculate()" />
+                </div>
+                <div>
+                  <label>Deprecia&ccedil;&atilde;o A1 + AMS (R$/h)</label>
+                  <input type="number" id="depreciationRate" step="0.05" value="0.95" oninput="saveMachineSettings(); calculate()" />
+                </div>
+                <div>
+                  <label>Valor Hora M&atilde;o de Obra (R$/h)</label>
+                  <input type="number" id="laborHourRate" step="1" value="25.00" oninput="saveMachineSettings(); calculate()" />
+                </div>
               </div>
-              <div>
-                <label>Tarifa Energia MT (R$/kWh)</label>
-                <input type="number" id="kwhPrice" value="1.19" min="0" step="0.01" oninput="saveMachineSettings(); calculate();" />
-              </div>
-              <div>
-                <label>Manuten&ccedil;&atilde;o / Bico / Pe&ccedil;as (R$/h)</label>
-                <input type="number" id="maintenanceRate" value="0.80" min="0" step="0.05" oninput="saveMachineSettings(); calculate();" />
-              </div>
-              <div>
-                <label>Deprecia&ccedil;&atilde;o A1 + AMS (R$/h)</label>
-                <input type="number" id="depreciationRate" value="0.95" min="0" step="0.05" oninput="saveMachineSettings(); calculate();" />
-              </div>
-              <div class="full">
-                <label>Hora T&eacute;cnica Acabamento Manual (R$/h)</label>
-                <input type="number" id="laborHourRate" value="25.00" min="0" step="1" oninput="saveMachineSettings(); calculate();" />
-              </div>
-            </div>
-            <p style="font-size:0.74rem; color:var(--text-muted); margin-top:8px;">
-              Dica: para deprecia&ccedil;&atilde;o da A1 + AMS, divida o valor do equipamento pela vida &uacute;til estimada (ex.: R$ 3.800 &divide; 4.000h = <strong>R$ 0,95/h</strong>).
-            </p>
-          </details>
+            </details>
+          </div>
         </div>
 
-        <div class="sticky-panel">
+        <!-- COLUNA DIREITA: RESUMO DO ITEM E TOTAL DO PEDIDO -->
+        <div class="sticky-summary">
           <div class="card">
             <div class="card-title">
-              <span>&#128176; Resumo do Or&ccedil;amento</span>
+              <span>&#128202; Resumo &mdash; <span id="summaryBrandName">Orbe 3D</span></span>
               <span id="orderModeBadge" class="badge">Item &Uacute;nico</span>
             </div>
 
-            <!-- TOTAL CONSOLIDADO DO PEDIDO -->
-            <div class="kpi-hero-order">
-              <div class="kpi-row">
-                <div>
-                  <div class="kpi-sub">Total do Pedido (<span id="orderTotalPiecesLabel">1</span> pe&ccedil;as)</div>
-                  <div id="orderGrandTotalDisplay" class="kpi-price">R$ 0,00</div>
-                </div>
-                <div style="text-align:right;">
-                  <div class="kpi-sub">Lucro L&iacute;quido Pedido</div>
-                  <div id="orderGrandProfitDisplay" style="font-size:1.15rem; font-weight:700; color:#10b981;">R$ 0,00</div>
-                </div>
+            <!-- Bloco Total Geral do Pedido -->
+            <div class="hero-price">
+              <div style="font-size:0.75rem; font-weight:700; color:var(--text-main); margin-bottom:6px; letter-spacing:0.03em;">
+                &#128722; TOTAL GERAL DO PEDIDO (<span id="orderTotalPiecesLabel">1</span> pe&ccedil;as)
               </div>
-              <div class="kpi-row" style="margin-top:6px; padding-top:6px; border-top:1px solid rgba(255,255,255,0.1);">
-                <span class="kpi-sub">Custo Total Pedido: <strong id="orderGrandCostDisplay" style="color:#f1f5f9;">R$ 0,00</strong></span>
-                <span class="kpi-sub">Itens: <strong id="orderDistinctItemsDisplay" style="color:var(--accent);">1</strong></span>
+              <div class="hero-grid">
+                <div>
+                  <div class="hero-label">Total Final do Pedido</div>
+                  <div class="hero-value" id="orderGrandTotalDisplay">R$ 0,00</div>
+                </div>
+                <div>
+                  <div class="hero-label">Lucro L&iacute;quido do Pedido</div>
+                  <div class="hero-sub" id="orderGrandProfitDisplay">R$ 0,00</div>
+                </div>
+                <div>
+                  <div class="hero-label">Custo Total + Taxas</div>
+                  <div style="font-weight:700;" id="orderGrandCostDisplay">R$ 0,00</div>
+                </div>
+                <div>
+                  <div class="hero-label">Itens Distintos</div>
+                  <div style="font-weight:700; color:var(--accent);" id="orderDistinctItemsDisplay">1</div>
+                </div>
               </div>
             </div>
 
-            <!-- DETALHE DO ITEM ATUAL EM EDICAO -->
-            <div class="kpi-hero" style="padding:10px 12px;">
-              <div class="kpi-row">
-                <div>
-                  <div class="kpi-sub">Item em Edi&ccedil;&atilde;o &bull; Unit&aacute;rio</div>
-                  <div id="unitPriceDisplay" style="font-size:1.25rem; font-weight:800; color:var(--primary);">R$ 0,00</div>
-                </div>
-                <div style="text-align:right;">
-                  <div class="kpi-sub">Subtotal Item (<span id="batchQtyLabel">1</span>x)</div>
-                  <div id="totalPriceDisplay" style="font-size:1.1rem; font-weight:700; color:#38bdf8;">R$ 0,00</div>
-                </div>
+            <!-- Bloco da Peca Atual em Configuracao -->
+            <div style="background:var(--bg-input); border:1px solid var(--border); border-radius:10px; padding:11px 13px; margin-bottom:12px;">
+              <div style="font-size:0.74rem; color:var(--text-muted); font-weight:700; margin-bottom:6px;">
+                PE&Ccedil;A ATUAL EM EDI&Ccedil;&Atilde;O (<span id="batchQtyLabel">1</span> un.)
               </div>
-              <div class="kpi-row" style="margin-top:6px; padding-top:6px; border-top:1px solid rgba(255,255,255,0.1);">
-                <span class="kpi-sub">Custo Unit.: <strong id="unitCostDisplay" style="color:#f1f5f9;">R$ 0,00</strong></span>
-                <span class="kpi-sub">Lucro Item: <strong id="netProfitDisplay" style="color:#10b981;">R$ 0,00</strong></span>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:0.84rem;">
+                <div>Unit&aacute;rio Sugerido: <strong style="color:var(--primary);" id="unitPriceDisplay">R$ 0,00</strong></div>
+                <div>Subtotal Item: <strong style="color:var(--accent);" id="totalPriceDisplay">R$ 0,00</strong></div>
+                <div>Custo Unit&aacute;rio: <strong id="unitCostDisplay">R$ 0,00</strong></div>
+                <div>Lucro do Item: <strong style="color:var(--primary);" id="netProfitDisplay">R$ 0,00</strong></div>
               </div>
             </div>
 
             <ul class="breakdown-list">
-              <li><span>Filamento Total Pedido (<span id="partWeightSummary">0g</span>)</span><strong id="partFilCostDisplay">R$ 0,00</strong></li>
-              <li><span>Energia Pedido (<span id="kwhSummary">0,00 kWh</span>)</span><strong id="energyCostDisplay">R$ 0,00</strong></li>
-              <li><span>Manuten&ccedil;&atilde;o A1 Pedido</span><strong id="maintCostDisplay">R$ 0,00</strong></li>
-              <li><span>Deprecia&ccedil;&atilde;o A1 + AMS Pedido</span><strong id="deprecCostDisplay">R$ 0,00</strong></li>
-              <li><span>Acabamento + Insumos Extras</span><strong id="laborExtraDisplay">R$ 0,00</strong></li>
-              <li><span>Taxa Canal / Maquininha</span><strong id="channelFeeDisplay">R$ 0,00</strong></li>
+              <li><span>Filamento total (<strong id="partWeightSummary">0g</strong>)</span> <strong id="partFilCostDisplay">R$ 0,00</strong></li>
+              <li><span>Energia el&eacute;trica (<strong id="kwhSummary">0,00 kWh</strong>)</span> <strong id="energyCostDisplay">R$ 0,00</strong></li>
+              <li><span>Manuten&ccedil;&atilde;o / Consum&iacute;veis</span> <strong id="maintCostDisplay">R$ 0,00</strong></li>
+              <li><span>Deprecia&ccedil;&atilde;o A1 + AMS</span> <strong id="deprecCostDisplay">R$ 0,00</strong></li>
+              <li><span>M&atilde;o de obra + Insumos extras</span> <strong id="laborExtraDisplay">R$ 0,00</strong></li>
+              <li><span>Taxa do canal de venda</span> <strong id="channelFeeDisplay">R$ 0,00</strong></li>
             </ul>
 
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px;">
-              <button class="btn btn-primary" onclick="sendWhatsAppQuote()">&#128242; Enviar WhatsApp</button>
-              <button class="btn btn-accent" onclick="openQuoteOptionsModal()">&#128424;&#65039; PDF / Proposta</button>
-              <button class="btn btn-primary" style="background:#0ea5e9; color:#fff;" onclick="registerSaleFromCurrent()">&#9989; Registrar Venda</button>
-              <button class="btn btn-secondary" onclick="saveCurrentProject()">&#128190; Salvar Projeto / Pedido</button>
-              <button class="btn btn-warn full" onclick="deductStockFromCurrent()">&#128201; Abater Estoque do Pedido</button>
+            <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:16px;">
+              <button class="btn btn-primary" onclick="openQuoteOptionsModal()">&#128196; Gerar Or&ccedil;amento / WhatsApp</button>
+              <button class="btn btn-accent" onclick="registerSaleFromCurrent()">&#128176; Registrar Venda deste Pedido</button>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <button class="btn btn-secondary" onclick="saveCurrentProject()">&#128190; Salvar Pedido</button>
+                <button class="btn btn-secondary" onclick="deductStockFromCurrent()">&#128230; Abater Estoque</button>
+              </div>
             </div>
-          </div>
 
-          <div class="card">
-            <div class="card-title"><span>&#128202; Escala do Item em Edi&ccedil;&atilde;o (Lote)</span></div>
+            <div class="card-title" style="font-size:0.85rem;"><span>&#128200; Escala de Quantidade (Pe&ccedil;a Atual)</span></div>
             <table>
               <thead>
                 <tr>
                   <th>Qtd.</th>
-                  <th>Custo Unit.</th>
-                  <th>Pre&ccedil;o Unit.</th>
-                  <th>Total</th>
+                  <th>Custo Un.</th>
+                  <th>Venda Un.</th>
+                  <th>Total Lote</th>
                 </tr>
               </thead>
               <tbody id="scaleTableBody"></tbody>
@@ -717,89 +654,91 @@
       </div>
     </section>
 
-    <!-- ABA 2: VENDAS & RELATORIOS -->
+    <!-- ==================== ABA 2: VENDAS ==================== -->
     <section id="tab-sales" class="tab-panel">
-      <div class="sales-kpi-grid">
-        <div class="sales-kpi-card">
-          <div class="kpi-sub">Faturamento (Filtro Atual)</div>
-          <div id="salesTotalRevenue" class="sales-kpi-val" style="color:var(--accent);">R$ 0,00</div>
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <span>Faturamento (Filtro Atual)</span>
+          <strong id="salesTotalRevenue" style="color:var(--accent);">R$ 0,00</strong>
         </div>
-        <div class="sales-kpi-card">
-          <div class="kpi-sub">Custo Total (Produ&ccedil;&atilde;o + Taxas)</div>
-          <div id="salesTotalCost" class="sales-kpi-val" style="color:#fbbf24;">R$ 0,00</div>
+        <div class="kpi-card">
+          <span>Custo Total (Filtro Atual)</span>
+          <strong id="salesTotalCost" style="color:#fbbf24;">R$ 0,00</strong>
         </div>
-        <div class="sales-kpi-card">
-          <div class="kpi-sub">Lucro L&iacute;quido (Filtro Atual)</div>
-          <div id="salesTotalProfit" class="sales-kpi-val" style="color:var(--primary);">R$ 0,00</div>
+        <div class="kpi-card">
+          <span>Lucro L&iacute;quido (Filtro Atual)</span>
+          <strong id="salesTotalProfit" style="color:var(--primary);">R$ 0,00</strong>
         </div>
-        <div class="sales-kpi-card">
-          <div class="kpi-sub">Vendas / Pe&ccedil;as no Filtro</div>
-          <div id="salesFilteredCountVal" class="sales-kpi-val" style="color:#e2e8f0;">0 (0 un.)</div>
+        <div class="kpi-card">
+          <span>Vendas / Pe&ccedil;as Listadas</span>
+          <strong id="salesFilteredCountVal">0 (0 un.)</strong>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-title"><span id="saleFormTitle">&#10133; Registrar / Editar Venda</span></div>
-        <input type="hidden" id="editSaleId" />
-        <div class="form-grid-4">
+        <div class="card-title">
+          <span id="saleFormTitle">&#10133; Registrar / Editar Venda &mdash; Orbe 3D</span>
+          <button class="btn btn-secondary btn-sm" onclick="resetSaleForm()">Limpar</button>
+        </div>
+        <input type="hidden" id="editSaleId" value="" />
+        <div class="form-grid">
           <div>
-            <label>Data</label>
+            <label>Data da Venda</label>
             <input type="date" id="saleDate" />
           </div>
           <div>
-            <label>Cliente</label>
-            <input type="text" id="saleClientName" placeholder="Nome do cliente" />
+            <label>Nome do Cliente</label>
+            <input type="text" id="saleClientName" placeholder="Ex.: Jo&atilde;o Pereira" />
           </div>
           <div>
-            <label>WhatsApp / Telefone</label>
+            <label>Telefone / WhatsApp</label>
             <input type="text" id="saleClientPhone" placeholder="(65) 99999-9999" oninput="maskPhone(this)" />
           </div>
           <div>
-            <label>Status do Pagamento</label>
+            <label>Status</label>
             <select id="saleStatus">
               <option value="Pago">Pago</option>
               <option value="Sinal 50%">Sinal 50%</option>
               <option value="Pendente">Pendente</option>
             </select>
           </div>
-          <div class="full">
+          <div style="grid-column: span 2;">
             <label>Produto / Pedido Vendido</label>
-            <input type="text" id="saleProduct" placeholder="Ex.: 10x Chaveiro + 2x Suporte" />
+            <input type="text" id="saleProduct" placeholder="Ex.: Kit 10 Chaveiros + Suporte" />
           </div>
           <div>
-            <label>Pe&ccedil;as Totais</label>
-            <input type="number" id="saleQty" value="1" min="1" step="1" />
+            <label>Quantidade Total</label>
+            <input type="number" id="saleQty" min="1" value="1" />
           </div>
           <div>
             <label>Custo Total (R$)</label>
-            <input type="number" id="saleTotalCost" value="0.00" min="0" step="0.01" oninput="updateSaleFormProfitPreview()" />
+            <input type="number" id="saleTotalCost" step="0.01" min="0" value="0.00" oninput="updateSaleFormProfitPreview()" />
           </div>
           <div>
-            <label>Valor Vendido Total (R$)</label>
-            <input type="number" id="saleTotalPrice" value="0.00" min="0" step="0.01" oninput="updateSaleFormProfitPreview()" />
+            <label>Valor Total Vendido (R$)</label>
+            <input type="number" id="saleTotalPrice" step="0.01" min="0" value="0.00" oninput="updateSaleFormProfitPreview()" />
           </div>
           <div>
             <label>Lucro Calculado</label>
             <input type="text" id="saleProfitPreview" value="R$ 0,00" readonly style="color:var(--primary); font-weight:700;" />
           </div>
-          <div class="full" style="display:flex; gap:8px; justify-content:flex-end;">
-            <button class="btn btn-secondary" onclick="resetSaleForm()">Limpar</button>
-            <button class="btn btn-primary" onclick="saveSaleRecord()">&#128190; Salvar Venda</button>
-          </div>
+        </div>
+        <div style="margin-top:12px;">
+          <button class="btn btn-primary" onclick="saveSaleRecord()">&#128190; Salvar Registro de Venda</button>
         </div>
       </div>
 
-      <!-- FILTROS E GERADOR DE RELATORIO DE VENDAS -->
       <div class="card">
         <div class="card-title">
-          <span>&#128202; Relat&oacute;rio &amp; Hist&oacute;rico de Vendas</span>
+          <span>&#128203; Hist&oacute;rico de Vendas &amp; Relat&oacute;rios</span>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="btn btn-secondary btn-sm" onclick="clearSalesFilters()">&#128260; Limpar Filtros</button>
-            <button class="btn btn-accent btn-sm" onclick="printSalesReport()">&#128424;&#65039; Gerar Relat&oacute;rio (PDF / Impress&atilde;o)</button>
+            <button class="btn btn-accent btn-sm" onclick="printSalesReport()">&#128424;&#65039; Imprimir / Gerar Relat&oacute;rio PDF</button>
           </div>
         </div>
 
-        <div class="form-grid-5" style="margin-bottom:12px; padding-bottom:12px; border-bottom:1px solid var(--border);">
+        <!-- Barra de Filtros -->
+        <div class="form-grid" style="background:var(--bg-input); padding:12px; border-radius:10px; border:1px solid var(--border); margin-bottom:14px;">
           <div>
             <label>Data Inicial</label>
             <input type="date" id="filterSaleDateFrom" onchange="renderSales()" />
@@ -817,7 +756,7 @@
             <input type="text" id="filterSaleProduct" placeholder="Nome da pe&ccedil;a/pedido..." oninput="renderSales()" />
           </div>
           <div>
-            <label>Status de Pagamento</label>
+            <label>Status do Pagamento</label>
             <select id="filterSaleStatus" onchange="renderSales()">
               <option value="">Todos os Status</option>
               <option value="Pago">Pago</option>
@@ -833,11 +772,11 @@
               <tr>
                 <th>Data</th>
                 <th>Cliente</th>
-                <th>Contato</th>
+                <th>Telefone</th>
                 <th>Produto / Pedido</th>
                 <th>Qtd.</th>
-                <th>Custo</th>
-                <th>Venda</th>
+                <th>Custo Total</th>
+                <th>Valor Vendido</th>
                 <th>Lucro</th>
                 <th>Status</th>
                 <th>A&ccedil;&otilde;es</th>
@@ -849,159 +788,169 @@
       </div>
     </section>
 
-    <!-- ABA 3: FILAMENTOS & INSUMOS EXTRAS -->
+    <!-- ==================== ABA 3: FILAMENTOS & INSUMOS EXTRAS ==================== -->
     <section id="tab-filaments" class="tab-panel">
+      <!-- Cadastro de Filamentos -->
       <div class="card">
-        <div class="card-title"><span id="filamentFormTitle">&#10133; Cadastrar Filamento (Rolo)</span></div>
-        <input type="hidden" id="editFilamentId" />
-        <div class="form-grid-4">
+        <div class="card-title">
+          <span id="filamentFormTitle">&#10133; Cadastrar Filamento (Rolo) &mdash; Orbe 3D</span>
+          <button class="btn btn-secondary btn-sm" onclick="resetFilamentForm()">Limpar</button>
+        </div>
+        <input type="hidden" id="editFilamentId" value="" />
+        <div class="form-grid">
           <div>
-            <label>Data Compra / Cadastro</label>
+            <label>Data de Cadastro / Compra</label>
             <input type="date" id="filDate" />
           </div>
           <div>
-            <label>Cor / Nome</label>
-            <input type="text" id="filName" placeholder="Ex.: Branco Neve" />
+            <label>Cor / Identifica&ccedil;&atilde;o</label>
+            <input type="text" id="filName" placeholder="Ex.: Vermelho Ferrari" />
           </div>
           <div>
             <label>Material</label>
             <select id="filMaterial">
-              <option value="PLA">PLA</option>
-              <option value="PLA Silk">PLA Silk</option>
-              <option value="PETG">PETG</option>
-              <option value="ABS">ABS</option>
-              <option value="ASA">ASA</option>
-              <option value="TPU">TPU</option>
+              <option>PLA</option>
+              <option>PLA Silk</option>
+              <option>PLA Matte</option>
+              <option>PETG</option>
+              <option>TPU</option>
+              <option>ABS</option>
             </select>
           </div>
           <div>
-            <label>Valor do Rolo (R$)</label>
-            <input type="number" id="filRollPrice" value="110.00" min="0" step="0.01" />
+            <label>Cor Visual</label>
+            <input type="color" id="filColor" value="#ef4444" style="height:36px; padding:2px;" />
+          </div>
+          <div>
+            <label>Pre&ccedil;o Pago no Rolo (R$)</label>
+            <input type="number" id="filRollPrice" step="0.01" value="110.00" />
           </div>
           <div>
             <label>Peso do Rolo (g)</label>
-            <input type="number" id="filRollWeight" value="1000" min="1" />
+            <input type="number" id="filRollWeight" value="1000" />
           </div>
           <div>
             <label>Saldo em Estoque (g)</label>
-            <input type="number" id="filStockGrams" value="1000" min="0" />
+            <input type="number" id="filStockGrams" value="1000" />
           </div>
-          <div style="grid-column: span 2; display:flex; gap:8px; align-items:flex-end;">
-            <input type="color" id="filColor" value="#10b981" style="width:48px; height:38px; padding:2px;" title="Cor" />
-            <button class="btn btn-primary" style="flex:1;" onclick="saveFilament()">&#128190; Salvar</button>
-            <button class="btn btn-secondary" onclick="resetFilamentForm()">Limpar</button>
-          </div>
+        </div>
+        <div style="margin-top:12px;">
+          <button class="btn btn-primary" onclick="saveFilament()">&#128190; Salvar Filamento</button>
         </div>
       </div>
 
       <div class="card">
         <div class="card-title">
-          <span>&#129525; Filamentos Cadastrados</span>
-          <input type="text" id="searchFilament" placeholder="Filtrar filamentos..." style="max-width:220px;" oninput="renderFilaments()" />
+          <span>&#129525; Filamentos em Estoque</span>
+          <input type="text" id="searchFilament" placeholder="Buscar filamento..." style="max-width:240px;" oninput="renderFilaments()" />
         </div>
-        <div id="filamentsGrid" class="cards-grid"></div>
+        <div id="filamentsGrid" class="grid-cards"></div>
       </div>
 
-      <!-- CADASTRO DE DESPESAS EXTRAS / INSUMOS (ARGOLAS, EMBALAGENS, COLA...) -->
+      <!-- Cadastro de Itens de Despesa Extra / Insumos -->
       <div class="card">
-        <div class="card-title"><span id="extraFormTitle">&#128230; Cadastrar Item de Despesa Extra / Insumo (Argolas, Embalagens, Cola...)</span></div>
-        <input type="hidden" id="editExtraId" />
-        <div class="form-grid-4">
+        <div class="card-title">
+          <span id="extraFormTitle">&#128230; Cadastrar Item de Despesa Extra / Insumo (Argolas, Embalagens, Cola...)</span>
+          <button class="btn btn-secondary btn-sm" onclick="resetExtraForm()">Limpar</button>
+        </div>
+        <input type="hidden" id="editExtraId" value="" />
+        <div class="form-grid">
           <div>
-            <label>Data Compra / Cadastro</label>
+            <label>Data de Cadastro / Compra</label>
             <input type="date" id="extDate" />
           </div>
-          <div>
-            <label>Nome do Item</label>
-            <input type="text" id="extName" placeholder="Ex.: Argola Chaveiro c/ Corrente" />
+          <div style="grid-column: span 2;">
+            <label>Nome do Insumo / Item</label>
+            <input type="text" id="extName" placeholder="Ex.: Argola de Chaveiro c/ Corrente, Saquinho Celofane, Im&atilde; Neod&iacute;mio..." />
           </div>
           <div>
             <label>Categoria</label>
             <select id="extCategory">
-              <option value="Ferragens / Argolas">Ferragens / Argolas</option>
-              <option value="Embalagem / Saquinho">Embalagem / Saquinho</option>
-              <option value="Cola / Qu&iacute;micos">Cola / Qu&iacute;micos</option>
-              <option value="&Iacute;m&atilde;s / Eletr&ocirc;nicos">&Iacute;m&atilde;s / Eletr&ocirc;nicos</option>
-              <option value="Outros Insumos">Outros Insumos</option>
+              <option>Ferragens / Argolas</option>
+              <option>Embalagem / Saquinho</option>
+              <option>Cola / Qu&iacute;micos</option>
+              <option>Im&atilde;s / Eletr&ocirc;nica</option>
+              <option>Acabamento / Lixa</option>
+              <option>Outros</option>
             </select>
           </div>
           <div>
-            <label>Unidade de Medida</label>
+            <label>Unidade de Uso</label>
             <select id="extUnit">
               <option value="un.">Unidade (un.)</option>
-              <option value="ml">Mililitros (ml)</option>
-              <option value="g">Gramas (g)</option>
-              <option value="cm">Cent&iacute;metros (cm)</option>
+              <option value="ml">Mililitro (ml)</option>
+              <option value="g">Grama (g)</option>
+              <option value="cm">Cent&iacute;metro (cm)</option>
             </select>
           </div>
           <div>
-            <label>Valor Pago no Pacote / Compra (R$)</label>
-            <input type="number" id="extPackPrice" value="25.00" min="0" step="0.01" />
+            <label>Valor Pago no Pacote (R$)</label>
+            <input type="number" id="extPackPrice" step="0.01" min="0" value="25.00" />
           </div>
           <div>
-            <label>Qtd. no Pacote (un. / ml / g)</label>
-            <input type="number" id="extPackQty" value="100" min="0.01" step="0.01" />
+            <label>Qtd. no Pacote</label>
+            <input type="number" id="extPackQty" step="0.1" min="0.01" value="100" />
           </div>
           <div>
-            <label>Saldo em Estoque</label>
-            <input type="number" id="extStockQty" value="100" min="0" step="0.1" />
+            <label>Saldo Atual em Estoque</label>
+            <input type="number" id="extStockQty" step="0.1" min="0" value="100" />
           </div>
-          <div style="display:flex; gap:8px; align-items:flex-end;">
-            <button class="btn btn-secondary" onclick="resetExtraForm()">Limpar</button>
-            <button class="btn btn-primary" style="flex:1;" onclick="saveExtraItem()">&#128190; Salvar Insumo</button>
-          </div>
+        </div>
+        <div style="margin-top:12px;">
+          <button class="btn btn-primary" onclick="saveExtraItem()">&#128190; Salvar Insumo Extra</button>
         </div>
       </div>
 
       <div class="card">
         <div class="card-title">
-          <span>&#128230; Insumos &amp; Despesas Extras Cadastrados (<span id="extraCountBadge">0</span>)</span>
-          <input type="text" id="searchExtra" placeholder="Filtrar insumos..." style="max-width:220px;" oninput="renderExtras()" />
+          <span>&#128736;&#65039; Insumos Extras Cadastrados <span id="extraCountBadge" class="badge-accent">0</span></span>
+          <input type="text" id="searchExtra" placeholder="Buscar insumo..." style="max-width:240px;" oninput="renderExtras()" />
         </div>
-        <div id="extrasGrid" class="cards-grid"></div>
+        <div id="extrasGrid" class="grid-cards"></div>
       </div>
     </section>
 
-    <!-- ABA 4: PROJETOS SALVOS -->
+    <!-- ==================== ABA 4: PROJETOS SALVOS ==================== -->
     <section id="tab-projects" class="tab-panel">
       <div class="card">
         <div class="card-title">
-          <span>&#128193; Projetos &amp; Pedidos Salvos (Cat&aacute;logo com C&oacute;digo)</span>
-          <input type="text" id="searchProject" placeholder="Buscar por c&oacute;digo (#P-...), pe&ccedil;a ou cliente..." style="max-width:280px;" oninput="renderProjects()" />
+          <span>&#128193; Projetos &amp; Pedidos Salvos &mdash; Orbe 3D</span>
+          <input type="text" id="searchProject" placeholder="Buscar por c&oacute;digo (#P-...), pe&ccedil;a ou cliente..." style="max-width:300px;" oninput="renderProjects()" />
         </div>
-        <div id="projectsGrid" class="cards-grid"></div>
+        <div id="projectsGrid" class="grid-cards"></div>
       </div>
     </section>
-  </div>
+  </main>
 
-  <!-- Modal Importar Item / Projeto Salvo para o Pedido -->
+  <!-- Modal Importar Item Salvo por Codigo ou Nome -->
   <div id="savedItemsModal" class="modal-backdrop">
     <div class="modal-box">
       <div class="card-title">
-        <span>&#128194; Inserir Item / Projeto Salvo no Pedido</span>
+        <span>&#128194; Importar Item Salvo por C&oacute;digo ou Nome</span>
         <button class="btn btn-secondary btn-sm" onclick="closeSavedItemsModal()">&#10005;</button>
       </div>
-      <div style="margin-bottom:10px;">
-        <input type="text" id="searchSavedPickInput" placeholder="Digite o c&oacute;digo (ex.: #P-A1B2) ou nome da pe&ccedil;a..." oninput="renderSavedItemsPicker()" />
-      </div>
-      <div id="savedItemsPickerList" style="max-height:58vh; overflow-y:auto;"></div>
+      <p style="font-size:0.79rem; color:var(--text-muted); margin-bottom:10px;">
+        Digite o <strong>c&oacute;digo</strong> (ex.: <code>P-4821</code>) ou o <strong>nome da pe&ccedil;a</strong> para incluir direto no pedido atual ou carregar nos campos:
+      </p>
+      <input type="text" id="searchSavedPickInput" placeholder="Buscar por c&oacute;digo #P-... ou nome do projeto..." oninput="renderSavedItemsPicker()" style="margin-bottom:12px;" />
+      <div id="savedItemsPickerList" style="max-height:360px; overflow-y:auto;"></div>
     </div>
   </div>
 
-  <!-- Modal Configuracao Nuvem Google Sheets -->
+  <!-- Modal Sincronizacao Nuvem Google Sheets -->
   <div id="cloudModal" class="modal-backdrop">
     <div class="modal-box">
       <div class="card-title">
-        <span>&#9729;&#65039; Sincroniza&ccedil;&atilde;o na Nuvem (Google Sheets)</span>
+        <span>&#9729;&#65039; Sincroniza&ccedil;&atilde;o em Nuvem &mdash; Orbe 3D</span>
         <button class="btn btn-secondary btn-sm" onclick="closeCloudModal()">&#10005;</button>
       </div>
       <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">
-        A URL do Google Apps Script j&aacute; est&aacute; fixa no c&oacute;digo. Caso queira usar outra planilha temporariamente neste navegador, cole abaixo:
+        Seu sistema est&aacute; pr&eacute;-configurado com a URL fixa da sua Planilha Google para sincronizar automaticamente entre computador e celular.
       </p>
-      <label>URL do Google Apps Script</label>
-      <input type="url" id="cloudScriptUrlInput" placeholder="https://script.google.com/macros/s/...../exec" style="margin-bottom:12px;" />
+      <label>URL do Web App (Google Apps Script /exec)</label>
+      <input type="url" id="cloudScriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec" style="margin-bottom:12px;" />
       <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between;">
-        <button class="btn btn-danger btn-sm" onclick="resetToDefaultCloud()">Restaurar URL Padr&atilde;o</button>
+        <button class="btn btn-secondary btn-sm" onclick="resetToDefaultCloud()">Restaurar URL Padr&atilde;o</button>
         <div style="display:flex; gap:8px;">
           <button class="btn btn-secondary" onclick="pushAllToCloud()">&#11014;&#65039; Enviar Dados Atuais</button>
           <button class="btn btn-primary" onclick="connectAndSyncCloud()">Conectar &amp; Baixar</button>
@@ -1032,12 +981,12 @@
   <div id="quoteModal" class="modal-backdrop">
     <div class="modal-box">
       <div class="card-title">
-        <span>&#128196; Gerar Proposta Comercial</span>
+        <span>&#128196; Gerar Proposta Comercial &mdash; Orbe 3D</span>
         <button class="btn btn-secondary btn-sm" onclick="closeQuoteModal()">&#10005;</button>
       </div>
       <div class="form-grid" style="margin-bottom:12px;">
         <div>
-          <label>Nome do Seu Est&uacute;dio</label>
+          <label>Nome da Loja / Est&uacute;dio</label>
           <input type="text" id="studioName" value="Orbe 3D" oninput="saveMachineSettings()" />
         </div>
         <div>
@@ -1067,6 +1016,7 @@
     // =========================================================================
     // 1. BANCO INDEXEDDB LOCAL + SINCRONIZACAO NUVEM (GOOGLE APPS SCRIPT)
     // =========================================================================
+    const STORE_BRAND = "Orbe 3D";
     const DB_NAME = "Precifica3D_DB";
     const DB_VERSION = 1;
     const STORE_PROJECTS = "projects";
@@ -1228,6 +1178,15 @@
       });
     }
 
+    function syncBrandLabels(brandName) {
+      const name = (brandName || STORE_BRAND).trim() || STORE_BRAND;
+      const hTitle = document.getElementById("headerBrandTitle");
+      const sBrand = document.getElementById("summaryBrandName");
+      if (hTitle) hTitle.textContent = name;
+      if (sBrand) sBrand.textContent = name;
+      document.title = `${name} \u2014 Precifica3D (Bambu Lab A1 + AMS)`;
+    }
+
     // =========================================================================
     // 2. NUVEM GOOGLE SHEETS (SYNC GET & POST)
     // =========================================================================
@@ -1336,7 +1295,7 @@
         maintenanceRate: parseFloat(document.getElementById("maintenanceRate").value) || 0.80,
         depreciationRate: parseFloat(document.getElementById("depreciationRate").value) || 0.95,
         laborHourRate: parseFloat(document.getElementById("laborHourRate").value) || 25,
-        studioName: document.getElementById("studioName").value || "Orbe 3D"
+        studioName: document.getElementById("studioName").value.trim() || STORE_BRAND
       };
       try {
         await fetch(url, {
@@ -1371,7 +1330,9 @@
       if (s.maintenanceRate !== undefined) document.getElementById("maintenanceRate").value = s.maintenanceRate;
       if (s.depreciationRate !== undefined) document.getElementById("depreciationRate").value = s.depreciationRate;
       if (s.laborHourRate !== undefined) document.getElementById("laborHourRate").value = s.laborHourRate;
-      if (s.studioName) document.getElementById("studioName").value = s.studioName;
+      const brand = s.studioName || STORE_BRAND;
+      document.getElementById("studioName").value = brand;
+      syncBrandLabels(brand);
       updateFixedSummaryLabel();
     }
 
@@ -1404,7 +1365,8 @@
       try {
         const rawSet = localStorage.getItem(STORAGE_SETTINGS_KEY);
         if (rawSet) applySettingsObject(JSON.parse(rawSet));
-      } catch (e) {}
+        else syncBrandLabels(STORE_BRAND);
+      } catch (e) { syncBrandLabels(STORE_BRAND); }
       updateFixedSummaryLabel();
 
       try {
@@ -1418,6 +1380,8 @@
     }
 
     function saveMachineSettings() {
+      const studioVal = document.getElementById("studioName").value.trim() || STORE_BRAND;
+      syncBrandLabels(studioVal);
       try {
         const data = {
           printerWatts: parseFloat(document.getElementById("printerWatts").value) || 100,
@@ -1425,7 +1389,7 @@
           maintenanceRate: parseFloat(document.getElementById("maintenanceRate").value) || 0.80,
           depreciationRate: parseFloat(document.getElementById("depreciationRate").value) || 0.95,
           laborHourRate: parseFloat(document.getElementById("laborHourRate").value) || 25,
-          studioName: document.getElementById("studioName").value || "Orbe 3D"
+          studioName: studioVal
         };
         localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(data));
       } catch (e) {}
@@ -2197,7 +2161,7 @@
       document.getElementById("saleTotalCost").value = "0.00";
       document.getElementById("saleTotalPrice").value = "0.00";
       document.getElementById("saleProfitPreview").value = "R$ 0,00";
-      document.getElementById("saleFormTitle").textContent = "\u2795 Registrar / Editar Venda";
+      document.getElementById("saleFormTitle").textContent = "\u2795 Registrar / Editar Venda \u2014 Orbe 3D";
     }
 
     function getOrderSummaryLabel(items) {
@@ -2385,7 +2349,7 @@
     }
 
     function printSalesReport() {
-      const studio = document.getElementById("studioName").value.trim() || "Orbe 3D";
+      const studio = document.getElementById("studioName").value.trim() || STORE_BRAND;
       const { filtered, sumRev, sumCost, sumProfit, sumPieces, paidTotal, pendingTotal, filtersMeta } = getFilteredSalesData();
 
       if (!filtered.length) {
@@ -2519,7 +2483,7 @@
         const blob = new Blob([reportHtml], { type: "text/html;charset=utf-8" });
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
-        a.download = `relatorio_vendas_${todayISO()}.html`;
+        a.download = `relatorio_vendas_orbe3d_${todayISO()}.html`;
         a.click();
         showToast("Relat\u00f3rio baixado em HTML.");
       }
@@ -2720,7 +2684,7 @@
       document.getElementById("filRollPrice").value = "110.00";
       document.getElementById("filRollWeight").value = "1000";
       document.getElementById("filStockGrams").value = "1000";
-      document.getElementById("filamentFormTitle").textContent = "\u2795 Cadastrar Filamento (Rolo)";
+      document.getElementById("filamentFormTitle").textContent = "\u2795 Cadastrar Filamento (Rolo) \u2014 Orbe 3D";
     }
 
     function renderFilaments() {
@@ -3100,7 +3064,7 @@
     function closeQuoteModal() { document.getElementById("quoteModal").classList.remove("open"); }
 
     function buildQuoteData() {
-      const studio = document.getElementById("studioName").value.trim() || "Orbe 3D";
+      const studio = document.getElementById("studioName").value.trim() || STORE_BRAND;
       const clientName = document.getElementById("clientName").value.trim();
       const clientPhone = document.getElementById("clientPhone").value.trim();
       const delivery = document.getElementById("deliveryDays").value.trim() || "3 dias \u00fateis";
@@ -3126,7 +3090,7 @@
         };
       });
 
-      const greeting = clientName ? `Ol\u00e1, *${clientName}*! Segue o or\u00e7amento:` : `Ol\u00e1! Segue o or\u00e7amento:`;
+      const greeting = clientName ? `Ol\u00e1, *${clientName}*! Segue o or\u00e7amento da *${studio}*:` : `Ol\u00e1! Segue o or\u00e7amento da *${studio}*:`;
       const itemsLines = enrichedItems.length === 1
         ? [
             `\u{1F4E6} *Item:* ${enrichedItems[0].name}`,
@@ -3221,7 +3185,7 @@
         <html lang="pt-BR">
         <head>
           <meta charset="UTF-8" />
-          <title>Or&ccedil;amento - ${escapeHtml(q.orderTitle)}</title>
+          <title>Or&ccedil;amento ${escapeHtml(q.studio)} - ${escapeHtml(q.orderTitle)}</title>
           <style>
             body { font-family: Arial, sans-serif; color: #1e293b; padding: 34px; max-width: 760px; margin: 0 auto; }
             .top { display: flex; justify-content: space-between; border-bottom: 2px solid #10b981; padding-bottom: 12px; margin-bottom: 18px; }
@@ -3258,7 +3222,7 @@
         const blob = new Blob([htmlDoc], { type: "text/html;charset=utf-8" });
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
-        a.download = `orcamento_${q.orderTitle.toLowerCase().replace(/\s+/g, "_")}.html`;
+        a.download = `orcamento_orbe3d_${q.orderTitle.toLowerCase().replace(/\s+/g, "_")}.html`;
         a.click();
         showToast("Proposta baixada em HTML.");
       }
@@ -3268,13 +3232,13 @@
     // 11. BACKUP JSON & BOOTSTRAP
     // =========================================================================
     function exportBackup() {
-      const payload = { version: "6.3-suggested-price-dates", exportedAt: new Date().toISOString(), filaments, extras: extraItems, sales: salesRecords, projects };
+      const payload = { version: "6.4-orbe3d", store: STORE_BRAND, exportedAt: new Date().toISOString(), filaments, extras: extraItems, sales: salesRecords, projects };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = `backup_precifica3d_${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `backup_orbe3d_${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
-      showToast("Backup exportado!");
+      showToast("Backup da Orbe 3D exportado!");
     }
 
     function importBackup(event) {
