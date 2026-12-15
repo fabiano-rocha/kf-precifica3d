@@ -153,6 +153,8 @@
       font-family: inherit;
     }
     input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+    input.suggested-price-input { border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; font-weight: 700; }
+    input.suggested-price-input:focus { border-color: var(--primary); }
     textarea.internal-note { border-color: rgba(245, 158, 11, 0.35); }
     textarea.internal-note:focus { border-color: var(--warn); }
 
@@ -543,7 +545,7 @@
             </div>
 
             <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
-              <div class="card-title" style="margin-bottom:8px;"><span>&#9201;&#65039; Tempo, Acabamento &amp; Margem desta Pe&ccedil;a</span></div>
+              <div class="card-title" style="margin-bottom:8px;"><span>&#9201;&#65039; Tempo, Acabamento &amp; Precifica&ccedil;&atilde;o desta Pe&ccedil;a</span></div>
               <div class="form-grid-3">
                 <div>
                   <label>Horas</label>
@@ -557,9 +559,16 @@
                   <label>Acabamento Manual (min)</label>
                   <input type="number" id="laborMinutes" value="5" min="0" step="1" oninput="calculate()" />
                 </div>
+              </div>
+
+              <div class="form-grid" style="margin-top:10px;">
                 <div>
-                  <label>Margem de Lucro (%)</label>
-                  <input type="number" id="profitMargin" value="100" min="0" step="5" oninput="calculate()" />
+                  <label>Margem / Acr&eacute;scimo s/ Custo (%)</label>
+                  <input type="number" id="profitMargin" value="100" step="1" oninput="calculate()" />
+                </div>
+                <div>
+                  <label>Pre&ccedil;o Unit&aacute;rio Sugerido (R$)</label>
+                  <input type="number" id="suggestedUnitPrice" class="suggested-price-input" value="0.00" min="0" step="0.10" oninput="onSuggestedPriceInput()" />
                 </div>
                 <div class="full">
                   <label>Canal / Forma de Pagamento do Pedido</label>
@@ -845,7 +854,11 @@
       <div class="card">
         <div class="card-title"><span id="filamentFormTitle">&#10133; Cadastrar Filamento (Rolo)</span></div>
         <input type="hidden" id="editFilamentId" />
-        <div class="form-grid-3">
+        <div class="form-grid-4">
+          <div>
+            <label>Data Compra / Cadastro</label>
+            <input type="date" id="filDate" />
+          </div>
           <div>
             <label>Cor / Nome</label>
             <input type="text" id="filName" placeholder="Ex.: Branco Neve" />
@@ -873,7 +886,7 @@
             <label>Saldo em Estoque (g)</label>
             <input type="number" id="filStockGrams" value="1000" min="0" />
           </div>
-          <div style="display:flex; gap:8px; align-items:flex-end;">
+          <div style="grid-column: span 2; display:flex; gap:8px; align-items:flex-end;">
             <input type="color" id="filColor" value="#10b981" style="width:48px; height:38px; padding:2px;" title="Cor" />
             <button class="btn btn-primary" style="flex:1;" onclick="saveFilament()">&#128190; Salvar</button>
             <button class="btn btn-secondary" onclick="resetFilamentForm()">Limpar</button>
@@ -893,7 +906,11 @@
       <div class="card">
         <div class="card-title"><span id="extraFormTitle">&#128230; Cadastrar Item de Despesa Extra / Insumo (Argolas, Embalagens, Cola...)</span></div>
         <input type="hidden" id="editExtraId" />
-        <div class="form-grid-3">
+        <div class="form-grid-4">
+          <div>
+            <label>Data Compra / Cadastro</label>
+            <input type="date" id="extDate" />
+          </div>
           <div>
             <label>Nome do Item</label>
             <input type="text" id="extName" placeholder="Ex.: Argola Chaveiro c/ Corrente" />
@@ -929,9 +946,9 @@
             <label>Saldo em Estoque</label>
             <input type="number" id="extStockQty" value="100" min="0" step="0.1" />
           </div>
-          <div class="full" style="display:flex; gap:8px; justify-content:flex-end;">
+          <div style="display:flex; gap:8px; align-items:flex-end;">
             <button class="btn btn-secondary" onclick="resetExtraForm()">Limpar</button>
-            <button class="btn btn-primary" onclick="saveExtraItem()">&#128190; Salvar Insumo</button>
+            <button class="btn btn-primary" style="flex:1;" onclick="saveExtraItem()">&#128190; Salvar Insumo</button>
           </div>
         </div>
       </div>
@@ -1129,16 +1146,16 @@
     })();
 
     const DEFAULT_FILAMENTS = [
-      { id: "fil_1", name: "Branco Neve", material: "PLA", color: "#f8fafc", rollWeight: 1000, rollPrice: 109.90, stockGrams: 1000 },
-      { id: "fil_2", name: "Preto Fosco", material: "PLA", color: "#1e293b", rollWeight: 1000, rollPrice: 115.00, stockGrams: 1000 },
-      { id: "fil_3", name: "Vermelho", material: "PLA", color: "#ef4444", rollWeight: 1000, rollPrice: 129.00, stockGrams: 1000 },
-      { id: "fil_4", name: "Cinza Tecnico", material: "PETG", color: "#64748b", rollWeight: 1000, rollPrice: 124.00, stockGrams: 1000 }
+      { id: "fil_1", date: "", name: "Branco Neve", material: "PLA", color: "#f8fafc", rollWeight: 1000, rollPrice: 109.90, stockGrams: 1000 },
+      { id: "fil_2", date: "", name: "Preto Fosco", material: "PLA", color: "#1e293b", rollWeight: 1000, rollPrice: 115.00, stockGrams: 1000 },
+      { id: "fil_3", date: "", name: "Vermelho", material: "PLA", color: "#ef4444", rollWeight: 1000, rollPrice: 129.00, stockGrams: 1000 },
+      { id: "fil_4", date: "", name: "Cinza Tecnico", material: "PETG", color: "#64748b", rollWeight: 1000, rollPrice: 124.00, stockGrams: 1000 }
     ];
 
     const DEFAULT_EXTRAS = [
-      { id: "ext_1", name: "Argola Chaveiro c/ Corrente", category: "Ferragens / Argolas", unit: "un.", packPrice: 25.00, packQty: 100, stockQty: 100 },
-      { id: "ext_2", name: "Saquinho Celofane Transparente", category: "Embalagem / Saquinho", unit: "un.", packPrice: 15.00, packQty: 100, stockQty: 100 },
-      { id: "ext_3", name: "Cola Instant\u00e2nea (por gota/uso)", category: "Cola / Qu\u00edmicos", unit: "un.", packPrice: 12.00, packQty: 60, stockQty: 60 }
+      { id: "ext_1", date: "", name: "Argola Chaveiro c/ Corrente", category: "Ferragens / Argolas", unit: "un.", packPrice: 25.00, packQty: 100, stockQty: 100 },
+      { id: "ext_2", date: "", name: "Saquinho Celofane Transparente", category: "Embalagem / Saquinho", unit: "un.", packPrice: 15.00, packQty: 100, stockQty: 100 },
+      { id: "ext_3", date: "", name: "Cola Instant\u00e2nea (por gota/uso)", category: "Cola / Qu\u00edmicos", unit: "un.", packPrice: 12.00, packQty: 60, stockQty: 60 }
     ];
 
     let filaments = [];
@@ -1458,6 +1475,7 @@
       if (!found && filId) {
         found = {
           id: filId,
+          date: todayISO(),
           name: fallbackName,
           material: "PLA",
           color: "#94a3b8",
@@ -1652,11 +1670,12 @@
       const totalBatchCost = scaledFilCost + totalEnergyCost + totalMaintCost + totalDeprecCost + totalLaborExtra;
       const unitCost = totalBatchCost / batchQty;
 
-      const marginPct = Math.max(0, parseFloat(itemCfg.profitMargin) || 0);
+      const marginPct = parseFloat(itemCfg.profitMargin);
+      const safeMarginPct = Number.isFinite(marginPct) ? marginPct : 100;
       const channelPct = Math.max(0, parseFloat(document.getElementById("salesChannel").value) || 0);
 
-      const priceBeforeFee = unitCost * (1 + marginPct / 100);
-      const unitFinalPrice = priceBeforeFee / Math.max(0.1, 1 - channelPct / 100);
+      const priceBeforeFee = unitCost * (1 + safeMarginPct / 100);
+      const unitFinalPrice = Math.max(0, priceBeforeFee / Math.max(0.1, 1 - channelPct / 100));
       const totalFinalPrice = unitFinalPrice * batchQty;
       const totalChannelFee = (unitFinalPrice - priceBeforeFee) * batchQty;
       const netProfitTotal = totalFinalPrice - totalBatchCost - totalChannelFee;
@@ -1680,6 +1699,7 @@
     }
 
     function readCurrentFormAsItemObject(forcedId = null, existingSourceCode = "") {
+      const rawMargin = parseFloat(document.getElementById("profitMargin").value);
       return {
         id: forcedId || document.getElementById("editingOrderItemId").value || ("item_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5)),
         sourceCode: existingSourceCode || "",
@@ -1710,7 +1730,7 @@
         printMinutes: parseInt(document.getElementById("printMinutes").value, 10) || 0,
         laborMinutes: parseFloat(document.getElementById("laborMinutes").value) || 0,
         extraCost: parseFloat(document.getElementById("extraCost").value) || 0,
-        profitMargin: parseFloat(document.getElementById("profitMargin").value) || 100
+        profitMargin: Number.isFinite(rawMargin) ? rawMargin : 100
       };
     }
 
@@ -1722,10 +1742,36 @@
       return orderItems.map(it => (editingId && it.id === editingId) ? readCurrentFormAsItemObject(editingId, it.sourceCode) : it);
     }
 
-    function calculate() {
+    // Quando o usuario digita o Preco Unitario Sugerido (ex: 12.00), recalcula automaticamente o % sobre o custo
+    function onSuggestedPriceInput() {
+      const desiredUnitPrice = Math.max(0, parseFloat(document.getElementById("suggestedUnitPrice").value) || 0);
+      const currentDraft = readCurrentFormAsItemObject();
+      const baseMetrics = computeItemMetrics(currentDraft);
+      const unitCost = baseMetrics.unitCost;
+      const channelPct = Math.max(0, parseFloat(document.getElementById("salesChannel").value) || 0);
+
+      if (unitCost > 0) {
+        const netRevenueBeforeFee = desiredUnitPrice * Math.max(0.1, 1 - channelPct / 100);
+        const impliedMarginPct = ((netRevenueBeforeFee / unitCost) - 1) * 100;
+        document.getElementById("profitMargin").value = Number(impliedMarginPct.toFixed(2));
+      } else {
+        document.getElementById("profitMargin").value = 0;
+      }
+
+      calculate(true);
+    }
+
+    function calculate(skipSuggestedInputSync = false) {
       const currentDraft = readCurrentFormAsItemObject();
       const res = computeItemMetrics(currentDraft);
       lastCalc = res;
+
+      if (!skipSuggestedInputSync) {
+        const sugEl = document.getElementById("suggestedUnitPrice");
+        if (sugEl && document.activeElement !== sugEl) {
+          sugEl.value = res.unitFinalPrice.toFixed(2);
+        }
+      }
 
       document.getElementById("batchQtyLabel").textContent = res.batchQty;
       document.getElementById("unitPriceDisplay").textContent = formatBRL(res.unitFinalPrice);
@@ -1857,6 +1903,7 @@
       document.getElementById("printMinutes").value = 0;
       document.getElementById("laborMinutes").value = 5;
       document.getElementById("extraCost").value = "0.00";
+      document.getElementById("profitMargin").value = 100;
       updateOrderItemButtonsLabel(false);
       renderOrderItemsList();
       calculate();
@@ -1890,7 +1937,7 @@
       document.getElementById("printMinutes").value = item.printMinutes || 0;
       document.getElementById("laborMinutes").value = item.laborMinutes || 0;
       document.getElementById("extraCost").value = item.extraCost || 0;
-      document.getElementById("profitMargin").value = item.profitMargin || 100;
+      document.getElementById("profitMargin").value = item.profitMargin !== undefined ? item.profitMargin : 100;
 
       updateOrderItemButtonsLabel(true);
       renderOrderItemsList();
@@ -2021,7 +2068,7 @@
         printMinutes: proj.printMinutes || 0,
         laborMinutes: proj.laborMinutes || 0,
         extraCost: proj.extraCost || 0,
-        profitMargin: proj.profitMargin || 100
+        profitMargin: proj.profitMargin !== undefined ? proj.profitMargin : 100
       }];
     }
 
@@ -2058,7 +2105,7 @@
         document.getElementById("printMinutes").value = first.printMinutes || 0;
         document.getElementById("laborMinutes").value = first.laborMinutes || 0;
         document.getElementById("extraCost").value = first.extraCost || 0;
-        document.getElementById("profitMargin").value = first.profitMargin || 100;
+        document.getElementById("profitMargin").value = first.profitMargin !== undefined ? first.profitMargin : 100;
 
         updateOrderItemButtonsLabel(false);
         calculate();
@@ -2612,10 +2659,11 @@
     }
 
     // =========================================================================
-    // 8. FILAMENTOS & INSUMOS EXTRAS (CADASTRO E ESTOQUE)
+    // 8. FILAMENTOS & INSUMOS EXTRAS (CADASTRO E ESTOQUE COM DATA)
     // =========================================================================
     function saveFilament() {
       const id = document.getElementById("editFilamentId").value;
+      const date = document.getElementById("filDate").value || todayISO();
       const name = document.getElementById("filName").value.trim();
       const material = document.getElementById("filMaterial").value;
       const color = document.getElementById("filColor").value;
@@ -2627,9 +2675,9 @@
 
       if (id) {
         const idx = filaments.findIndex(f => f.id === id);
-        if (idx !== -1) filaments[idx] = { id, name, material, color, rollWeight, rollPrice, stockGrams };
+        if (idx !== -1) filaments[idx] = { id, date, name, material, color, rollWeight, rollPrice, stockGrams };
       } else {
-        filaments.push({ id: "fil_" + Date.now(), name, material, color, rollWeight, rollPrice, stockGrams });
+        filaments.push({ id: "fil_" + Date.now(), date, name, material, color, rollWeight, rollPrice, stockGrams });
       }
       persistFilaments();
       resetFilamentForm();
@@ -2644,6 +2692,7 @@
       const f = filaments.find(x => x.id === id);
       if (!f) return;
       document.getElementById("editFilamentId").value = f.id;
+      document.getElementById("filDate").value = f.date || todayISO();
       document.getElementById("filName").value = f.name;
       document.getElementById("filMaterial").value = f.material;
       document.getElementById("filColor").value = f.color;
@@ -2666,6 +2715,7 @@
 
     function resetFilamentForm() {
       document.getElementById("editFilamentId").value = "";
+      document.getElementById("filDate").value = todayISO();
       document.getElementById("filName").value = "";
       document.getElementById("filRollPrice").value = "110.00";
       document.getElementById("filRollWeight").value = "1000";
@@ -2678,18 +2728,20 @@
       const grid = document.getElementById("filamentsGrid");
       grid.innerHTML = "";
       filaments
-        .filter(f => `${f.name} ${f.material}`.toLowerCase().includes(q))
+        .filter(f => `${f.name} ${f.material} ${f.date || ""}`.toLowerCase().includes(q))
         .forEach(f => {
           const perKg = f.rollWeight > 0 ? (f.rollPrice / (f.rollWeight / 1000)) : 0;
+          const dateLabel = f.date ? `\u{1F4C5} ${escapeHtml(formatDateBR(f.date))}` : "";
           const card = document.createElement("div");
           card.className = "item-card";
           card.innerHTML = `
             <div>
-              <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
                 <strong><span class="color-dot" style="background:${f.color}; margin-right:6px;"></span>${escapeHtml(f.name)}</strong>
                 <span class="badge">${escapeHtml(f.material)}</span>
               </div>
-              <div style="font-size:0.82rem; color:var(--text-muted); margin-top:5px;">
+              ${dateLabel ? `<div style="font-size:0.74rem; color:var(--accent); margin-top:4px;">${dateLabel}</div>` : ""}
+              <div style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;">
                 Rolo ${f.rollWeight}g: <strong>${formatBRL(f.rollPrice)}</strong> (${formatBRL(perKg)}/kg)
               </div>
               <div style="font-size:0.8rem; margin-top:4px; color:${f.stockGrams <= 150 ? "#fbbf24" : "#94a3b8"};">
@@ -2707,6 +2759,7 @@
 
     function saveExtraItem() {
       const id = document.getElementById("editExtraId").value;
+      const date = document.getElementById("extDate").value || todayISO();
       const name = document.getElementById("extName").value.trim();
       const category = document.getElementById("extCategory").value;
       const unit = document.getElementById("extUnit").value;
@@ -2718,9 +2771,9 @@
 
       if (id) {
         const idx = extraItems.findIndex(x => x.id === id);
-        if (idx !== -1) extraItems[idx] = { id, name, category, unit, packPrice, packQty, stockQty };
+        if (idx !== -1) extraItems[idx] = { id, date, name, category, unit, packPrice, packQty, stockQty };
       } else {
-        extraItems.push({ id: "ext_" + Date.now(), name, category, unit, packPrice, packQty, stockQty });
+        extraItems.push({ id: "ext_" + Date.now(), date, name, category, unit, packPrice, packQty, stockQty });
       }
       persistExtras();
       resetExtraForm();
@@ -2735,6 +2788,7 @@
       const item = extraItems.find(x => x.id === id);
       if (!item) return;
       document.getElementById("editExtraId").value = item.id;
+      document.getElementById("extDate").value = item.date || todayISO();
       document.getElementById("extName").value = item.name;
       document.getElementById("extCategory").value = item.category;
       document.getElementById("extUnit").value = item.unit;
@@ -2757,6 +2811,7 @@
 
     function resetExtraForm() {
       document.getElementById("editExtraId").value = "";
+      document.getElementById("extDate").value = todayISO();
       document.getElementById("extName").value = "";
       document.getElementById("extPackPrice").value = "25.00";
       document.getElementById("extPackQty").value = "100";
@@ -2768,13 +2823,14 @@
       const q = (document.getElementById("searchExtra").value || "").toLowerCase();
       const grid = document.getElementById("extrasGrid");
       grid.innerHTML = "";
-      const list = extraItems.filter(x => `${x.name} ${x.category}`.toLowerCase().includes(q));
+      const list = extraItems.filter(x => `${x.name} ${x.category} ${x.date || ""}`.toLowerCase().includes(q));
       if (!list.length) {
         grid.innerHTML = `<p style="color:var(--text-muted); font-size:0.85rem;">Nenhum insumo extra cadastrado.</p>`;
         return;
       }
       list.forEach(item => {
         const unitCost = item.packQty > 0 ? (item.packPrice / item.packQty) : 0;
+        const dateLabel = item.date ? `\u{1F4C5} ${escapeHtml(formatDateBR(item.date))}` : "";
         const card = document.createElement("div");
         card.className = "item-card";
         card.innerHTML = `
@@ -2783,7 +2839,8 @@
               <strong>${escapeHtml(item.name)}</strong>
               <span class="badge-accent">${escapeHtml(item.category)}</span>
             </div>
-            <div style="font-size:0.82rem; color:var(--text-muted); margin-top:5px;">
+            ${dateLabel ? `<div style="font-size:0.74rem; color:var(--accent); margin-top:4px;">${dateLabel}</div>` : ""}
+            <div style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;">
               Pacote (${item.packQty} ${escapeHtml(item.unit)}): <strong>${formatBRL(item.packPrice)}</strong> &bull; Unit.: <strong style="color:var(--primary);">${formatBRL(unitCost)}</strong>
             </div>
             <div style="font-size:0.8rem; margin-top:4px; color:${item.stockQty <= 10 ? "#fbbf24" : "#94a3b8"};">
@@ -2969,7 +3026,7 @@
         document.getElementById("printMinutes").value = p.printMinutes || 0;
         document.getElementById("laborMinutes").value = p.laborMinutes || 0;
         document.getElementById("extraCost").value = p.extraCost || 0;
-        document.getElementById("profitMargin").value = p.profitMargin || 100;
+        document.getElementById("profitMargin").value = p.profitMargin !== undefined ? p.profitMargin : 100;
         updateOrderItemButtonsLabel(false);
         calculate();
       }
@@ -3211,7 +3268,7 @@
     // 11. BACKUP JSON & BOOTSTRAP
     // =========================================================================
     function exportBackup() {
-      const payload = { version: "6.2-deprec-report-pay", exportedAt: new Date().toISOString(), filaments, extras: extraItems, sales: salesRecords, projects };
+      const payload = { version: "6.3-suggested-price-dates", exportedAt: new Date().toISOString(), filaments, extras: extraItems, sales: salesRecords, projects };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
@@ -3262,7 +3319,10 @@
 
     document.addEventListener("DOMContentLoaded", async () => {
       await loadLocalState();
-      document.getElementById("saleDate").value = todayISO();
+      const today = todayISO();
+      document.getElementById("saleDate").value = today;
+      document.getElementById("filDate").value = today;
+      document.getElementById("extDate").value = today;
       addAmsRow(filaments[0].id, 30);
       renderExtraItemRows();
       renderOrderItemsList();
