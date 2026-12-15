@@ -32,7 +32,7 @@
       padding-bottom: 28px;
     }
 
-    .container { max-width: 1160px; margin: 0 auto; padding: 14px; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 14px; }
 
     header {
       background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
@@ -56,14 +56,34 @@
       border-radius: 999px;
       font-weight: 600;
     }
-    .badge-internal {
+    .badge-warn {
       background: rgba(245, 158, 11, 0.16);
       color: #fbbf24;
       border: 1px solid rgba(245, 158, 11, 0.35);
-      font-size: 0.7rem;
-      padding: 1px 7px;
+      font-size: 0.72rem;
+      padding: 2px 8px;
       border-radius: 999px;
       font-weight: 600;
+    }
+    .badge-accent {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .code-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: rgba(148, 163, 184, 0.16);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      font-size: 0.72rem;
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
     }
     .header-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
@@ -114,7 +134,10 @@
 
     .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    @media (max-width: 580px) { .form-grid, .form-grid-3 { grid-template-columns: 1fr; } }
+    .form-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .form-grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    @media (max-width: 820px) { .form-grid-5 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 680px) { .form-grid, .form-grid-3, .form-grid-4, .form-grid-5 { grid-template-columns: 1fr; } }
     .full { grid-column: 1 / -1; }
 
     label { display: block; font-size: 0.76rem; color: var(--text-muted); margin-bottom: 4px; font-weight: 600; }
@@ -193,6 +216,43 @@
     }
     @media (max-width: 500px) { .ams-row { grid-template-columns: 1fr 86px auto; } }
 
+    .order-item-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .order-item-card.editing {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.07);
+    }
+    .order-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .fil-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .fil-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
     details.settings-box {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -209,6 +269,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     details.settings-box summary::-webkit-details-marker { display: none; }
     details.settings-box[open] summary { color: var(--text); margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
@@ -221,9 +283,32 @@
       padding: 14px;
       margin-bottom: 12px;
     }
+    .kpi-hero-order {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(16, 185, 129, 0.16));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
     .kpi-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .kpi-price { font-size: 1.75rem; font-weight: 800; color: var(--primary); }
+    .kpi-price { font-size: 1.65rem; font-weight: 800; color: var(--primary); }
     .kpi-sub { font-size: 0.78rem; color: var(--text-muted); }
+
+    .sales-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 820px) { .sales-kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .sales-kpi-grid { grid-template-columns: 1fr; } }
+    .sales-kpi-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .sales-kpi-val { font-size: 1.3rem; font-weight: 800; margin-top: 4px; }
 
     .breakdown-list { list-style: none; font-size: 0.83rem; }
     .breakdown-list li {
@@ -234,8 +319,8 @@
     }
     .breakdown-list li:last-child { border-bottom: none; }
 
-    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
-    th, td { padding: 7px 6px; text-align: left; border-bottom: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.81rem; }
+    th, td { padding: 8px 6px; text-align: left; border-bottom: 1px solid var(--border); }
     th { color: var(--text-muted); font-weight: 600; }
 
     .cards-grid {
@@ -254,13 +339,12 @@
       gap: 10px;
     }
     .color-dot {
-      width: 13px;
-      height: 13px;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
       display: inline-block;
       border: 1px solid rgba(255,255,255,0.4);
       vertical-align: middle;
-      margin-right: 6px;
     }
 
     .internal-preview-box {
@@ -289,12 +373,26 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      max-width: 540px;
+      max-width: 620px;
       width: 100%;
       max-height: 90vh;
       overflow-y: auto;
       padding: 18px;
     }
+
+    .saved-pick-row {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .saved-pick-row:hover { border-color: var(--accent); }
 
     .toast {
       position: fixed;
@@ -334,12 +432,13 @@
     </header>
 
     <nav class="tabs">
-      <button class="tab-btn active" data-tab="calc" onclick="switchTab('calc')">&#129518; Calculadora</button>
-      <button class="tab-btn" data-tab="filaments" onclick="switchTab('filaments')">&#129525; Filamentos (<span id="filamentCountBadge">0</span>)</button>
+      <button class="tab-btn active" data-tab="calc" onclick="switchTab('calc')">&#129518; Calculadora &amp; Pedido</button>
+      <button class="tab-btn" data-tab="sales" onclick="switchTab('sales')">&#128176; Vendas &amp; Relat&oacute;rios (<span id="salesCountBadge">0</span>)</button>
+      <button class="tab-btn" data-tab="filaments" onclick="switchTab('filaments')">&#129525; Insumos &amp; Filamentos (<span id="filamentCountBadge">0</span>)</button>
       <button class="tab-btn" data-tab="projects" onclick="switchTab('projects')">&#128193; Projetos (<span id="projectCountBadge">0</span>)</button>
     </nav>
 
-    <!-- ABA 1: CALCULADORA -->
+    <!-- ABA 1: CALCULADORA & PEDIDO MULTI-ITEM -->
     <section id="tab-calc" class="tab-panel active">
       <div class="grid-main">
         <div>
@@ -350,20 +449,17 @@
             <input type="file" id="3mfFileInput" accept=".3mf" style="display:none;" onchange="handle3mfFile(event.target.files[0])" />
           </div>
 
+          <!-- DADOS DO PEDIDO / CLIENTE -->
           <div class="card">
             <div class="card-title">
-              <span>&#128230; Projeto &amp; Cliente</span>
-              <div style="display:flex; gap:6px;">
-                <button class="btn btn-secondary btn-sm" onclick="resetCalculatorForm()">&#127381; Novo</button>
-                <button class="btn btn-secondary btn-sm" onclick="document.getElementById('imgFileInput').click()">&#128247; Anexar Foto (ou Ctrl+V)</button>
-              </div>
-              <input type="file" id="imgFileInput" accept="image/*" style="display:none;" onchange="handleImageFile(event.target.files[0])" />
+              <span>&#128100; Dados do Pedido &amp; Cliente</span>
+              <button class="btn btn-secondary btn-sm" onclick="resetCalculatorForm()">&#127381; Novo Pedido</button>
             </div>
             <input type="hidden" id="editingProjectId" />
             <div class="form-grid">
               <div class="full">
-                <label>Nome da Pe&ccedil;a / Projeto</label>
-                <input type="text" id="projectName" placeholder="Ex.: Chaveiro Personalizado" oninput="calculate()" />
+                <label>T&iacute;tulo do Pedido (Opcional &mdash; ex.: Kit Anivers&aacute;rio / Pedido Empresa X)</label>
+                <input type="text" id="orderTitle" placeholder="Se vazio, usa o nome do(s) item(ns)" oninput="calculate()" />
               </div>
               <div>
                 <label>Cliente</label>
@@ -374,63 +470,113 @@
                 <input type="text" id="clientPhone" placeholder="(65) 99999-9999" oninput="maskPhone(this)" />
               </div>
             </div>
+          </div>
+
+          <!-- LISTA DE ITENS JA ADICIONADOS AO PEDIDO -->
+          <div class="card" id="orderItemsCard">
+            <div class="card-title">
+              <span>&#128722; Itens do Pedido (<span id="orderItemsCount">0</span>)</span>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn btn-accent btn-sm" onclick="openSavedItemsModal()">&#128194; Importar Item Salvo</button>
+                <button class="btn btn-secondary btn-sm" onclick="prepareNewItemInOrder()">+ Limpar p/ Pr&oacute;ximo</button>
+                <button class="btn btn-primary btn-sm" id="addOrUpdateOrderItemBtn" onclick="addOrUpdateCurrentItemInOrder()">&#10133; Adicionar Item Atual</button>
+              </div>
+            </div>
+            <div id="orderItemsList">
+              <p style="font-size:0.8rem; color:var(--text-muted);">
+                Configure a pe&ccedil;a abaixo e clique em <strong>Adicionar Item Atual</strong>, ou clique em <strong>&#128194; Importar Item Salvo</strong> para puxar uma pe&ccedil;a/projeto j&aacute; cadastrado pelo c&oacute;digo ou nome.
+              </p>
+            </div>
+          </div>
+
+          <!-- CONFIGURACAO DO ITEM ATUAL (FILAMENTOS, EXTRAS E TEMPO PROPRIOS) -->
+          <div class="card" style="border-color: rgba(56, 189, 248, 0.38);">
+            <div class="card-title">
+              <span id="currentItemFormTitle">&#128230; Pe&ccedil;a / Item em Configura&ccedil;&atilde;o</span>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn btn-accent btn-sm" onclick="openSavedItemsModal()">&#128194; Puxar Salvo</button>
+                <button class="btn btn-secondary btn-sm" onclick="document.getElementById('imgFileInput').click()">&#128247; Foto da Pe&ccedil;a</button>
+              </div>
+              <input type="file" id="imgFileInput" accept="image/*" style="display:none;" onchange="handleImageFile(event.target.files[0])" />
+            </div>
+            <input type="hidden" id="editingOrderItemId" />
+            <div class="form-grid">
+              <div class="full">
+                <label>Nome desta Pe&ccedil;a / Item</label>
+                <input type="text" id="projectName" placeholder="Ex.: Chaveiro Personalizado" oninput="calculate()" />
+              </div>
+            </div>
             <div id="imgChip" class="img-chip">
               <img id="imgPreview" src="" alt="Preview" onclick="openLightbox(this.src)" />
-              <span style="flex:1; font-size:0.78rem; color:var(--text-muted);">Foto otimizada para sincroniza&ccedil;&atilde;o na nuvem</span>
+              <span style="flex:1; font-size:0.78rem; color:var(--text-muted);">Foto individual desta pe&ccedil;a</span>
               <button class="btn btn-danger btn-sm" onclick="removeProjectImage()">&#10005;</button>
             </div>
-          </div>
 
-          <div class="card">
-            <div class="card-title">
-              <span>&#127912; Filamentos Usados por Cor (Pe&ccedil;a + Purga/Torre em g)</span>
-              <button class="btn btn-secondary btn-sm" onclick="addAmsRow()">+ Cor</button>
-            </div>
-            <div id="amsRowsContainer"></div>
-            <div class="form-grid" style="margin-top:10px;">
-              <div>
-                <label>Margem Extra de Perda/Purga (%)</label>
-                <input type="number" id="extraWastePct" value="0" min="0" step="5" oninput="calculate()" />
+            <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
+              <div class="card-title" style="margin-bottom:8px;">
+                <span>&#127912; Filamentos desta Pe&ccedil;a (Pe&ccedil;a + Purga/Torre em g)</span>
+                <button class="btn btn-secondary btn-sm" onclick="addAmsRow()">+ Cor</button>
               </div>
-              <div>
-                <label>Pe&ccedil;as na Mesa (Lote)</label>
-                <input type="number" id="batchQty" value="1" min="1" step="1" oninput="calculate()" />
+              <div id="amsRowsContainer"></div>
+              <div class="form-grid" style="margin-top:10px;">
+                <div>
+                  <label>Margem Extra de Perda/Purga (%)</label>
+                  <input type="number" id="extraWastePct" value="0" min="0" step="5" oninput="calculate()" />
+                </div>
+                <div>
+                  <label>Quantidade desta Pe&ccedil;a (Lote)</label>
+                  <input type="number" id="batchQty" value="1" min="1" step="1" oninput="calculate()" />
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="card">
-            <div class="card-title"><span>&#9201;&#65039; Tempo, Acabamento &amp; Venda</span></div>
-            <div class="form-grid-3">
-              <div>
-                <label>Horas</label>
-                <input type="number" id="printHours" value="2" min="0" step="1" oninput="calculate()" />
+            <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
+              <div class="card-title" style="margin-bottom:8px;">
+                <span>&#128297; Insumos Extras desta Pe&ccedil;a (Argolas, Embalagens, Cola...)</span>
+                <button class="btn btn-secondary btn-sm" onclick="addExtraItemRow()">+ Item Extra</button>
               </div>
-              <div>
-                <label>Minutos</label>
-                <input type="number" id="printMinutes" value="0" min="0" max="59" step="1" oninput="calculate()" />
-              </div>
-              <div>
-                <label>Acabamento Manual (min)</label>
-                <input type="number" id="laborMinutes" value="5" min="0" step="1" oninput="calculate()" />
-              </div>
-              <div>
-                <label>Extras Unit. (Argola/Caixa R$)</label>
+              <div id="extraItemsRowsContainer"></div>
+              <div style="margin-top:8px;">
+                <label>Despesa Extra Avulsa por Unidade desta Pe&ccedil;a (R$)</label>
                 <input type="number" id="extraCost" value="0.00" min="0" step="0.1" oninput="calculate()" />
               </div>
-              <div>
-                <label>Margem de Lucro (%)</label>
-                <input type="number" id="profitMargin" value="100" min="0" step="5" oninput="calculate()" />
+            </div>
+
+            <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
+              <div class="card-title" style="margin-bottom:8px;"><span>&#9201;&#65039; Tempo, Acabamento &amp; Margem desta Pe&ccedil;a</span></div>
+              <div class="form-grid-3">
+                <div>
+                  <label>Horas</label>
+                  <input type="number" id="printHours" value="2" min="0" step="1" oninput="calculate()" />
+                </div>
+                <div>
+                  <label>Minutos</label>
+                  <input type="number" id="printMinutes" value="0" min="0" max="59" step="1" oninput="calculate()" />
+                </div>
+                <div>
+                  <label>Acabamento Manual (min)</label>
+                  <input type="number" id="laborMinutes" value="5" min="0" step="1" oninput="calculate()" />
+                </div>
+                <div>
+                  <label>Margem de Lucro (%)</label>
+                  <input type="number" id="profitMargin" value="100" min="0" step="5" oninput="calculate()" />
+                </div>
+                <div class="full">
+                  <label>Canal / Forma de Pagamento do Pedido</label>
+                  <select id="salesChannel" onchange="calculate()">
+                    <option value="0" data-label="Pix / Dinheiro">Pix / Dinheiro (0%)</option>
+                    <option value="0" data-label="Cr&eacute;dito (0%)">Cr&eacute;dito &mdash; Sem Taxa (0%)</option>
+                    <option value="0" data-label="D&eacute;bito (0%)">D&eacute;bito &mdash; Sem Taxa (0%)</option>
+                    <option value="4.5" data-label="Cart&atilde;o (~4,5%)">Cart&atilde;o (~4,5%)</option>
+                    <option value="14" data-label="Mercado Livre (~14%)">Mercado Livre (~14%)</option>
+                    <option value="20" data-label="Shopee (~20%)">Shopee (~20%)</option>
+                  </select>
+                </div>
               </div>
-              <div>
-                <label>Canal de Venda</label>
-                <select id="salesChannel" onchange="calculate()">
-                  <option value="0">Pix / Direto (0%)</option>
-                  <option value="4.5">Cart&atilde;o (~4,5%)</option>
-                  <option value="14">Mercado Livre (~14%)</option>
-                  <option value="20">Shopee (~20%)</option>
-                </select>
-              </div>
+            </div>
+
+            <div style="margin-top:12px; display:flex; gap:8px; justify-content:flex-end;">
+              <button class="btn btn-primary" style="width:100%;" id="addOrUpdateOrderItemBtnBottom" onclick="addOrUpdateCurrentItemInOrder()">&#10133; Incluir este Item no Pedido</button>
             </div>
           </div>
 
@@ -443,16 +589,17 @@
                 <textarea id="quoteNotes" rows="2">Pagamento via Pix (50% no pedido e 50% na entrega) ou cart&atilde;o.</textarea>
               </div>
               <div class="full">
-                <label>Observa&ccedil;&otilde;es Internas <span class="badge-internal" style="margin-left:4px;">Somente interno &bull; n&atilde;o vai ao cliente</span></label>
+                <label>Observa&ccedil;&otilde;es Internas <span class="badge-warn" style="margin-left:4px;">Somente interno &bull; n&atilde;o vai ao cliente</span></label>
                 <textarea id="internalNotes" class="internal-note" rows="2" placeholder="Anota&ccedil;&otilde;es internas de produ&ccedil;&atilde;o, fatiamento, bico, suportes ou detalhes do pedido..."></textarea>
               </div>
             </div>
           </div>
 
+          <!-- AJUSTES FIXOS DA BAMBU A1 + AMS (COM SEPARACAO MANUTENCAO X DEPRECIACAO) -->
           <details class="settings-box">
             <summary>
-              <span>&#9881;&#65039; Ajustes Fixos da Bambu A1 &amp; Energia MT</span>
-              <span id="fixedSummaryLabel" style="color:var(--accent); font-size:0.78rem;">100W &bull; R$ 1,19/kWh &bull; Manut. R$ 0,80/h</span>
+              <span>&#9881;&#65039; Ajustes Fixos da Bambu A1 + AMS &amp; Energia MT</span>
+              <span id="fixedSummaryLabel" style="color:var(--accent); font-size:0.78rem;">100W &bull; R$ 1,19/kWh &bull; Manut. R$ 0,80/h &bull; Deprec. R$ 0,95/h</span>
             </summary>
             <div class="form-grid">
               <div>
@@ -464,55 +611,87 @@
                 <input type="number" id="kwhPrice" value="1.19" min="0" step="0.01" oninput="saveMachineSettings(); calculate();" />
               </div>
               <div>
-                <label>Manuten&ccedil;&atilde;o / Bico (R$/h)</label>
-                <input type="number" id="maintenanceRate" value="0.80" min="0" step="0.1" oninput="saveMachineSettings(); calculate();" />
+                <label>Manuten&ccedil;&atilde;o / Bico / Pe&ccedil;as (R$/h)</label>
+                <input type="number" id="maintenanceRate" value="0.80" min="0" step="0.05" oninput="saveMachineSettings(); calculate();" />
               </div>
               <div>
-                <label>Hora T&eacute;cnica Acabamento (R$)</label>
+                <label>Deprecia&ccedil;&atilde;o A1 + AMS (R$/h)</label>
+                <input type="number" id="depreciationRate" value="0.95" min="0" step="0.05" oninput="saveMachineSettings(); calculate();" />
+              </div>
+              <div class="full">
+                <label>Hora T&eacute;cnica Acabamento Manual (R$/h)</label>
                 <input type="number" id="laborHourRate" value="25.00" min="0" step="1" oninput="saveMachineSettings(); calculate();" />
               </div>
             </div>
+            <p style="font-size:0.74rem; color:var(--text-muted); margin-top:8px;">
+              Dica: para deprecia&ccedil;&atilde;o da A1 + AMS, divida o valor do equipamento pela vida &uacute;til estimada (ex.: R$ 3.800 &divide; 4.000h = <strong>R$ 0,95/h</strong>).
+            </p>
           </details>
         </div>
 
         <div class="sticky-panel">
           <div class="card">
-            <div class="card-title"><span>&#128176; Resumo &amp; Or&ccedil;amento</span></div>
-            <div class="kpi-hero">
+            <div class="card-title">
+              <span>&#128176; Resumo do Or&ccedil;amento</span>
+              <span id="orderModeBadge" class="badge">Item &Uacute;nico</span>
+            </div>
+
+            <!-- TOTAL CONSOLIDADO DO PEDIDO -->
+            <div class="kpi-hero-order">
               <div class="kpi-row">
                 <div>
-                  <div class="kpi-sub">Pre&ccedil;o Unit&aacute;rio</div>
-                  <div id="unitPriceDisplay" class="kpi-price">R$ 0,00</div>
+                  <div class="kpi-sub">Total do Pedido (<span id="orderTotalPiecesLabel">1</span> pe&ccedil;as)</div>
+                  <div id="orderGrandTotalDisplay" class="kpi-price">R$ 0,00</div>
                 </div>
                 <div style="text-align:right;">
-                  <div class="kpi-sub">Total (<span id="batchQtyLabel">1</span>x)</div>
-                  <div id="totalPriceDisplay" style="font-size:1.25rem; font-weight:700; color:#38bdf8;">R$ 0,00</div>
+                  <div class="kpi-sub">Lucro L&iacute;quido Pedido</div>
+                  <div id="orderGrandProfitDisplay" style="font-size:1.15rem; font-weight:700; color:#10b981;">R$ 0,00</div>
                 </div>
               </div>
-              <div class="kpi-row" style="margin-top:8px; padding-top:8px; border-top:1px solid rgba(255,255,255,0.1);">
+              <div class="kpi-row" style="margin-top:6px; padding-top:6px; border-top:1px solid rgba(255,255,255,0.1);">
+                <span class="kpi-sub">Custo Total Pedido: <strong id="orderGrandCostDisplay" style="color:#f1f5f9;">R$ 0,00</strong></span>
+                <span class="kpi-sub">Itens: <strong id="orderDistinctItemsDisplay" style="color:var(--accent);">1</strong></span>
+              </div>
+            </div>
+
+            <!-- DETALHE DO ITEM ATUAL EM EDICAO -->
+            <div class="kpi-hero" style="padding:10px 12px;">
+              <div class="kpi-row">
+                <div>
+                  <div class="kpi-sub">Item em Edi&ccedil;&atilde;o &bull; Unit&aacute;rio</div>
+                  <div id="unitPriceDisplay" style="font-size:1.25rem; font-weight:800; color:var(--primary);">R$ 0,00</div>
+                </div>
+                <div style="text-align:right;">
+                  <div class="kpi-sub">Subtotal Item (<span id="batchQtyLabel">1</span>x)</div>
+                  <div id="totalPriceDisplay" style="font-size:1.1rem; font-weight:700; color:#38bdf8;">R$ 0,00</div>
+                </div>
+              </div>
+              <div class="kpi-row" style="margin-top:6px; padding-top:6px; border-top:1px solid rgba(255,255,255,0.1);">
                 <span class="kpi-sub">Custo Unit.: <strong id="unitCostDisplay" style="color:#f1f5f9;">R$ 0,00</strong></span>
-                <span class="kpi-sub">Lucro L&iacute;quido: <strong id="netProfitDisplay" style="color:#10b981;">R$ 0,00</strong></span>
+                <span class="kpi-sub">Lucro Item: <strong id="netProfitDisplay" style="color:#10b981;">R$ 0,00</strong></span>
               </div>
             </div>
 
             <ul class="breakdown-list">
-              <li><span>Filamento Total (<span id="partWeightSummary">0g</span>)</span><strong id="partFilCostDisplay">R$ 0,00</strong></li>
-              <li><span>Energia (<span id="kwhSummary">0,00 kWh</span>)</span><strong id="energyCostDisplay">R$ 0,00</strong></li>
-              <li><span>Manuten&ccedil;&atilde;o A1</span><strong id="maintCostDisplay">R$ 0,00</strong></li>
-              <li><span>Acabamento + Extras</span><strong id="laborExtraDisplay">R$ 0,00</strong></li>
+              <li><span>Filamento Total Pedido (<span id="partWeightSummary">0g</span>)</span><strong id="partFilCostDisplay">R$ 0,00</strong></li>
+              <li><span>Energia Pedido (<span id="kwhSummary">0,00 kWh</span>)</span><strong id="energyCostDisplay">R$ 0,00</strong></li>
+              <li><span>Manuten&ccedil;&atilde;o A1 Pedido</span><strong id="maintCostDisplay">R$ 0,00</strong></li>
+              <li><span>Deprecia&ccedil;&atilde;o A1 + AMS Pedido</span><strong id="deprecCostDisplay">R$ 0,00</strong></li>
+              <li><span>Acabamento + Insumos Extras</span><strong id="laborExtraDisplay">R$ 0,00</strong></li>
               <li><span>Taxa Canal / Maquininha</span><strong id="channelFeeDisplay">R$ 0,00</strong></li>
             </ul>
 
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px;">
               <button class="btn btn-primary" onclick="sendWhatsAppQuote()">&#128242; Enviar WhatsApp</button>
               <button class="btn btn-accent" onclick="openQuoteOptionsModal()">&#128424;&#65039; PDF / Proposta</button>
-              <button class="btn btn-secondary" onclick="saveCurrentProject()">&#128190; Salvar Projeto</button>
-              <button class="btn btn-warn" onclick="deductStockFromCurrent()">&#128201; Abater Estoque</button>
+              <button class="btn btn-primary" style="background:#0ea5e9; color:#fff;" onclick="registerSaleFromCurrent()">&#9989; Registrar Venda</button>
+              <button class="btn btn-secondary" onclick="saveCurrentProject()">&#128190; Salvar Projeto / Pedido</button>
+              <button class="btn btn-warn full" onclick="deductStockFromCurrent()">&#128201; Abater Estoque do Pedido</button>
             </div>
           </div>
 
           <div class="card">
-            <div class="card-title"><span>&#128202; Pre&ccedil;o por Quantidade (Lote)</span></div>
+            <div class="card-title"><span>&#128202; Escala do Item em Edi&ccedil;&atilde;o (Lote)</span></div>
             <table>
               <thead>
                 <tr>
@@ -529,10 +708,142 @@
       </div>
     </section>
 
-    <!-- ABA 2: FILAMENTOS -->
+    <!-- ABA 2: VENDAS & RELATORIOS -->
+    <section id="tab-sales" class="tab-panel">
+      <div class="sales-kpi-grid">
+        <div class="sales-kpi-card">
+          <div class="kpi-sub">Faturamento (Filtro Atual)</div>
+          <div id="salesTotalRevenue" class="sales-kpi-val" style="color:var(--accent);">R$ 0,00</div>
+        </div>
+        <div class="sales-kpi-card">
+          <div class="kpi-sub">Custo Total (Produ&ccedil;&atilde;o + Taxas)</div>
+          <div id="salesTotalCost" class="sales-kpi-val" style="color:#fbbf24;">R$ 0,00</div>
+        </div>
+        <div class="sales-kpi-card">
+          <div class="kpi-sub">Lucro L&iacute;quido (Filtro Atual)</div>
+          <div id="salesTotalProfit" class="sales-kpi-val" style="color:var(--primary);">R$ 0,00</div>
+        </div>
+        <div class="sales-kpi-card">
+          <div class="kpi-sub">Vendas / Pe&ccedil;as no Filtro</div>
+          <div id="salesFilteredCountVal" class="sales-kpi-val" style="color:#e2e8f0;">0 (0 un.)</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span id="saleFormTitle">&#10133; Registrar / Editar Venda</span></div>
+        <input type="hidden" id="editSaleId" />
+        <div class="form-grid-4">
+          <div>
+            <label>Data</label>
+            <input type="date" id="saleDate" />
+          </div>
+          <div>
+            <label>Cliente</label>
+            <input type="text" id="saleClientName" placeholder="Nome do cliente" />
+          </div>
+          <div>
+            <label>WhatsApp / Telefone</label>
+            <input type="text" id="saleClientPhone" placeholder="(65) 99999-9999" oninput="maskPhone(this)" />
+          </div>
+          <div>
+            <label>Status do Pagamento</label>
+            <select id="saleStatus">
+              <option value="Pago">Pago</option>
+              <option value="Sinal 50%">Sinal 50%</option>
+              <option value="Pendente">Pendente</option>
+            </select>
+          </div>
+          <div class="full">
+            <label>Produto / Pedido Vendido</label>
+            <input type="text" id="saleProduct" placeholder="Ex.: 10x Chaveiro + 2x Suporte" />
+          </div>
+          <div>
+            <label>Pe&ccedil;as Totais</label>
+            <input type="number" id="saleQty" value="1" min="1" step="1" />
+          </div>
+          <div>
+            <label>Custo Total (R$)</label>
+            <input type="number" id="saleTotalCost" value="0.00" min="0" step="0.01" oninput="updateSaleFormProfitPreview()" />
+          </div>
+          <div>
+            <label>Valor Vendido Total (R$)</label>
+            <input type="number" id="saleTotalPrice" value="0.00" min="0" step="0.01" oninput="updateSaleFormProfitPreview()" />
+          </div>
+          <div>
+            <label>Lucro Calculado</label>
+            <input type="text" id="saleProfitPreview" value="R$ 0,00" readonly style="color:var(--primary); font-weight:700;" />
+          </div>
+          <div class="full" style="display:flex; gap:8px; justify-content:flex-end;">
+            <button class="btn btn-secondary" onclick="resetSaleForm()">Limpar</button>
+            <button class="btn btn-primary" onclick="saveSaleRecord()">&#128190; Salvar Venda</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FILTROS E GERADOR DE RELATORIO DE VENDAS -->
+      <div class="card">
+        <div class="card-title">
+          <span>&#128202; Relat&oacute;rio &amp; Hist&oacute;rico de Vendas</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-secondary btn-sm" onclick="clearSalesFilters()">&#128260; Limpar Filtros</button>
+            <button class="btn btn-accent btn-sm" onclick="printSalesReport()">&#128424;&#65039; Gerar Relat&oacute;rio (PDF / Impress&atilde;o)</button>
+          </div>
+        </div>
+
+        <div class="form-grid-5" style="margin-bottom:12px; padding-bottom:12px; border-bottom:1px solid var(--border);">
+          <div>
+            <label>Data Inicial</label>
+            <input type="date" id="filterSaleDateFrom" onchange="renderSales()" />
+          </div>
+          <div>
+            <label>Data Final</label>
+            <input type="date" id="filterSaleDateTo" onchange="renderSales()" />
+          </div>
+          <div>
+            <label>Filtrar por Cliente</label>
+            <input type="text" id="filterSaleClient" placeholder="Nome ou telefone..." oninput="renderSales()" />
+          </div>
+          <div>
+            <label>Filtrar por Produto</label>
+            <input type="text" id="filterSaleProduct" placeholder="Nome da pe&ccedil;a/pedido..." oninput="renderSales()" />
+          </div>
+          <div>
+            <label>Status de Pagamento</label>
+            <select id="filterSaleStatus" onchange="renderSales()">
+              <option value="">Todos os Status</option>
+              <option value="Pago">Pago</option>
+              <option value="Sinal 50%">Sinal 50%</option>
+              <option value="Pendente">Pendente</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Cliente</th>
+                <th>Contato</th>
+                <th>Produto / Pedido</th>
+                <th>Qtd.</th>
+                <th>Custo</th>
+                <th>Venda</th>
+                <th>Lucro</th>
+                <th>Status</th>
+                <th>A&ccedil;&otilde;es</th>
+              </tr>
+            </thead>
+            <tbody id="salesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 3: FILAMENTOS & INSUMOS EXTRAS -->
     <section id="tab-filaments" class="tab-panel">
       <div class="card">
-        <div class="card-title"><span id="filamentFormTitle">&#10133; Cadastrar Rolo de Filamento (1 kg)</span></div>
+        <div class="card-title"><span id="filamentFormTitle">&#10133; Cadastrar Filamento (Rolo)</span></div>
         <input type="hidden" id="editFilamentId" />
         <div class="form-grid-3">
           <div>
@@ -572,23 +883,92 @@
 
       <div class="card">
         <div class="card-title">
-          <span>&#129525; Rolos Cadastrados</span>
-          <input type="text" id="searchFilament" placeholder="Filtrar..." style="max-width:220px;" oninput="renderFilaments()" />
+          <span>&#129525; Filamentos Cadastrados</span>
+          <input type="text" id="searchFilament" placeholder="Filtrar filamentos..." style="max-width:220px;" oninput="renderFilaments()" />
         </div>
         <div id="filamentsGrid" class="cards-grid"></div>
       </div>
+
+      <!-- CADASTRO DE DESPESAS EXTRAS / INSUMOS (ARGOLAS, EMBALAGENS, COLA...) -->
+      <div class="card">
+        <div class="card-title"><span id="extraFormTitle">&#128230; Cadastrar Item de Despesa Extra / Insumo (Argolas, Embalagens, Cola...)</span></div>
+        <input type="hidden" id="editExtraId" />
+        <div class="form-grid-3">
+          <div>
+            <label>Nome do Item</label>
+            <input type="text" id="extName" placeholder="Ex.: Argola Chaveiro c/ Corrente" />
+          </div>
+          <div>
+            <label>Categoria</label>
+            <select id="extCategory">
+              <option value="Ferragens / Argolas">Ferragens / Argolas</option>
+              <option value="Embalagem / Saquinho">Embalagem / Saquinho</option>
+              <option value="Cola / Qu&iacute;micos">Cola / Qu&iacute;micos</option>
+              <option value="&Iacute;m&atilde;s / Eletr&ocirc;nicos">&Iacute;m&atilde;s / Eletr&ocirc;nicos</option>
+              <option value="Outros Insumos">Outros Insumos</option>
+            </select>
+          </div>
+          <div>
+            <label>Unidade de Medida</label>
+            <select id="extUnit">
+              <option value="un.">Unidade (un.)</option>
+              <option value="ml">Mililitros (ml)</option>
+              <option value="g">Gramas (g)</option>
+              <option value="cm">Cent&iacute;metros (cm)</option>
+            </select>
+          </div>
+          <div>
+            <label>Valor Pago no Pacote / Compra (R$)</label>
+            <input type="number" id="extPackPrice" value="25.00" min="0" step="0.01" />
+          </div>
+          <div>
+            <label>Qtd. no Pacote (un. / ml / g)</label>
+            <input type="number" id="extPackQty" value="100" min="0.01" step="0.01" />
+          </div>
+          <div>
+            <label>Saldo em Estoque</label>
+            <input type="number" id="extStockQty" value="100" min="0" step="0.1" />
+          </div>
+          <div class="full" style="display:flex; gap:8px; justify-content:flex-end;">
+            <button class="btn btn-secondary" onclick="resetExtraForm()">Limpar</button>
+            <button class="btn btn-primary" onclick="saveExtraItem()">&#128190; Salvar Insumo</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>&#128230; Insumos &amp; Despesas Extras Cadastrados (<span id="extraCountBadge">0</span>)</span>
+          <input type="text" id="searchExtra" placeholder="Filtrar insumos..." style="max-width:220px;" oninput="renderExtras()" />
+        </div>
+        <div id="extrasGrid" class="cards-grid"></div>
+      </div>
     </section>
 
-    <!-- ABA 3: PROJETOS SALVOS -->
+    <!-- ABA 4: PROJETOS SALVOS -->
     <section id="tab-projects" class="tab-panel">
       <div class="card">
         <div class="card-title">
-          <span>&#128193; Projetos Salvos</span>
-          <input type="text" id="searchProject" placeholder="Buscar projeto, cliente ou nota interna..." style="max-width:260px;" oninput="renderProjects()" />
+          <span>&#128193; Projetos &amp; Pedidos Salvos (Cat&aacute;logo com C&oacute;digo)</span>
+          <input type="text" id="searchProject" placeholder="Buscar por c&oacute;digo (#P-...), pe&ccedil;a ou cliente..." style="max-width:280px;" oninput="renderProjects()" />
         </div>
         <div id="projectsGrid" class="cards-grid"></div>
       </div>
     </section>
+  </div>
+
+  <!-- Modal Importar Item / Projeto Salvo para o Pedido -->
+  <div id="savedItemsModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="card-title">
+        <span>&#128194; Inserir Item / Projeto Salvo no Pedido</span>
+        <button class="btn btn-secondary btn-sm" onclick="closeSavedItemsModal()">&#10005;</button>
+      </div>
+      <div style="margin-bottom:10px;">
+        <input type="text" id="searchSavedPickInput" placeholder="Digite o c&oacute;digo (ex.: #P-A1B2) ou nome da pe&ccedil;a..." oninput="renderSavedItemsPicker()" />
+      </div>
+      <div id="savedItemsPickerList" style="max-height:58vh; overflow-y:auto;"></div>
+    </div>
   </div>
 
   <!-- Modal Configuracao Nuvem Google Sheets -->
@@ -641,7 +1021,7 @@
       <div class="form-grid" style="margin-bottom:12px;">
         <div>
           <label>Nome do Seu Est&uacute;dio</label>
-          <input type="text" id="studioName" value="Impress&atilde;o 3D" oninput="saveMachineSettings()" />
+          <input type="text" id="studioName" value="Orbe 3D" oninput="saveMachineSettings()" />
         </div>
         <div>
           <label>Prazo de Entrega</label>
@@ -649,7 +1029,7 @@
         </div>
       </div>
       <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:12px;">
-        As <strong>Observa&ccedil;&otilde;es / Pagamento</strong> da tela principal ser&atilde;o inclu&iacute;das automaticamente. As <em>Observa&ccedil;&otilde;es Internas</em> permanecem ocultas.
+        Todos os itens do pedido e as <strong>Observa&ccedil;&otilde;es / Pagamento</strong> ser&atilde;o inclu&iacute;dos automaticamente. As <em>Observa&ccedil;&otilde;es Internas</em> permanecem ocultas.
       </p>
       <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end;">
         <button class="btn btn-secondary" onclick="copyWhatsAppText()">&#128203; Copiar Texto</button>
@@ -675,6 +1055,8 @@
     const STORE_PROJECTS = "projects";
 
     const STORAGE_FILAMENTS_KEY = "precifica3d_filaments_v1";
+    const STORAGE_EXTRAS_KEY = "precifica3d_extras_v1";
+    const STORAGE_SALES_KEY = "precifica3d_sales_v1";
     const STORAGE_SETTINGS_KEY = "precifica3d_settings_v1";
     const STORAGE_CLOUD_URL_KEY = "precifica3d_cloud_url_v1";
 
@@ -753,11 +1135,24 @@
       { id: "fil_4", name: "Cinza Tecnico", material: "PETG", color: "#64748b", rollWeight: 1000, rollPrice: 124.00, stockGrams: 1000 }
     ];
 
+    const DEFAULT_EXTRAS = [
+      { id: "ext_1", name: "Argola Chaveiro c/ Corrente", category: "Ferragens / Argolas", unit: "un.", packPrice: 25.00, packQty: 100, stockQty: 100 },
+      { id: "ext_2", name: "Saquinho Celofane Transparente", category: "Embalagem / Saquinho", unit: "un.", packPrice: 15.00, packQty: 100, stockQty: 100 },
+      { id: "ext_3", name: "Cola Instant\u00e2nea (por gota/uso)", category: "Cola / Qu\u00edmicos", unit: "un.", packPrice: 12.00, packQty: 60, stockQty: 60 }
+    ];
+
     let filaments = [];
+    let extraItems = [];
+    let salesRecords = [];
     let projects = [];
+
     let amsRows = [];
+    let calcExtraRows = [];
     let currentProjectImage = "";
+    let orderItems = [];
+
     let lastCalc = {};
+    let lastOrderTotals = {};
     let isPushingCloud = false;
 
     function showToast(msg) {
@@ -788,6 +1183,32 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    function todayISO() {
+      const d = new Date();
+      const off = d.getTimezoneOffset();
+      const local = new Date(d.getTime() - off * 60000);
+      return local.toISOString().slice(0, 10);
+    }
+
+    function formatDateBR(isoStr) {
+      if (!isoStr) return new Date().toLocaleDateString("pt-BR");
+      const parts = isoStr.split("-");
+      return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : isoStr;
+    }
+
+    function getProjectCode(proj) {
+      if (proj && proj.code) return proj.code;
+      const raw = String((proj && proj.id) || Date.now()).replace(/[^a-zA-Z0-9]/g, "");
+      const suffix = raw.slice(-4).toUpperCase().padStart(4, "0");
+      return "P-" + suffix;
+    }
+
+    function normalizeProjectCodes() {
+      projects.forEach(p => {
+        if (!p.code) p.code = getProjectCode(p);
+      });
     }
 
     // =========================================================================
@@ -848,8 +1269,17 @@
             filaments = data.filaments;
             localStorage.setItem(STORAGE_FILAMENTS_KEY, JSON.stringify(filaments));
           }
+          if (Array.isArray(data.extras) && data.extras.length > 0) {
+            extraItems = data.extras;
+            localStorage.setItem(STORAGE_EXTRAS_KEY, JSON.stringify(extraItems));
+          }
+          if (Array.isArray(data.sales)) {
+            salesRecords = data.sales;
+            localStorage.setItem(STORAGE_SALES_KEY, JSON.stringify(salesRecords));
+          }
           if (Array.isArray(data.projects)) {
             projects = data.projects;
+            normalizeProjectCodes();
             projects.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
             try { await ProjectDB.clearAndBulkPut(projects); } catch (e) {}
           }
@@ -857,11 +1287,14 @@
             applySettingsObject(data.settings);
             localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(data.settings));
           }
-          document.getElementById("filamentCountBadge").textContent = filaments.length;
-          document.getElementById("projectCountBadge").textContent = projects.length;
+          updateAllBadges();
           renderFilaments();
+          renderExtras();
+          renderSales();
           renderProjects();
           renderAmsRows();
+          renderExtraItemRows();
+          renderOrderItemsList();
           calculate();
           updateCloudBadge("\u{2601}\u{FE0F} Nuvem Sincronizada", true);
           if (notify) showToast("Dados sincronizados com a Planilha Google!");
@@ -884,8 +1317,9 @@
         printerWatts: parseFloat(document.getElementById("printerWatts").value) || 100,
         kwhPrice: parseFloat(document.getElementById("kwhPrice").value) || 1.19,
         maintenanceRate: parseFloat(document.getElementById("maintenanceRate").value) || 0.80,
+        depreciationRate: parseFloat(document.getElementById("depreciationRate").value) || 0.95,
         laborHourRate: parseFloat(document.getElementById("laborHourRate").value) || 25,
-        studioName: document.getElementById("studioName").value || "Impress\u00e3o 3D"
+        studioName: document.getElementById("studioName").value || "Orbe 3D"
       };
       try {
         await fetch(url, {
@@ -894,6 +1328,8 @@
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
             filaments,
+            extras: extraItems,
+            sales: salesRecords,
             projects,
             settings: settingsObj
           })
@@ -913,12 +1349,20 @@
     // =========================================================================
     function applySettingsObject(s) {
       if (!s) return;
-      if (s.printerWatts) document.getElementById("printerWatts").value = s.printerWatts;
-      if (s.kwhPrice) document.getElementById("kwhPrice").value = s.kwhPrice;
-      if (s.maintenanceRate) document.getElementById("maintenanceRate").value = s.maintenanceRate;
-      if (s.laborHourRate) document.getElementById("laborHourRate").value = s.laborHourRate;
+      if (s.printerWatts !== undefined) document.getElementById("printerWatts").value = s.printerWatts;
+      if (s.kwhPrice !== undefined) document.getElementById("kwhPrice").value = s.kwhPrice;
+      if (s.maintenanceRate !== undefined) document.getElementById("maintenanceRate").value = s.maintenanceRate;
+      if (s.depreciationRate !== undefined) document.getElementById("depreciationRate").value = s.depreciationRate;
+      if (s.laborHourRate !== undefined) document.getElementById("laborHourRate").value = s.laborHourRate;
       if (s.studioName) document.getElementById("studioName").value = s.studioName;
       updateFixedSummaryLabel();
+    }
+
+    function updateAllBadges() {
+      document.getElementById("filamentCountBadge").textContent = filaments.length + extraItems.length;
+      document.getElementById("extraCountBadge").textContent = extraItems.length;
+      document.getElementById("salesCountBadge").textContent = salesRecords.length;
+      document.getElementById("projectCountBadge").textContent = projects.length;
     }
 
     async function loadLocalState() {
@@ -929,6 +1373,18 @@
       } catch (e) { filaments = [...DEFAULT_FILAMENTS]; }
 
       try {
+        const rawExt = localStorage.getItem(STORAGE_EXTRAS_KEY);
+        extraItems = rawExt ? JSON.parse(rawExt) : [...DEFAULT_EXTRAS];
+        if (!Array.isArray(extraItems)) extraItems = [...DEFAULT_EXTRAS];
+      } catch (e) { extraItems = [...DEFAULT_EXTRAS]; }
+
+      try {
+        const rawSales = localStorage.getItem(STORAGE_SALES_KEY);
+        salesRecords = rawSales ? JSON.parse(rawSales) : [];
+        if (!Array.isArray(salesRecords)) salesRecords = [];
+      } catch (e) { salesRecords = []; }
+
+      try {
         const rawSet = localStorage.getItem(STORAGE_SETTINGS_KEY);
         if (rawSet) applySettingsObject(JSON.parse(rawSet));
       } catch (e) {}
@@ -936,12 +1392,12 @@
 
       try {
         projects = await ProjectDB.getAll();
+        normalizeProjectCodes();
       } catch (err) {
         projects = [];
       }
 
-      document.getElementById("filamentCountBadge").textContent = filaments.length;
-      document.getElementById("projectCountBadge").textContent = projects.length;
+      updateAllBadges();
     }
 
     function saveMachineSettings() {
@@ -950,8 +1406,9 @@
           printerWatts: parseFloat(document.getElementById("printerWatts").value) || 100,
           kwhPrice: parseFloat(document.getElementById("kwhPrice").value) || 1.19,
           maintenanceRate: parseFloat(document.getElementById("maintenanceRate").value) || 0.80,
+          depreciationRate: parseFloat(document.getElementById("depreciationRate").value) || 0.95,
           laborHourRate: parseFloat(document.getElementById("laborHourRate").value) || 25,
-          studioName: document.getElementById("studioName").value || "Impress\u00e3o 3D"
+          studioName: document.getElementById("studioName").value || "Orbe 3D"
         };
         localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(data));
       } catch (e) {}
@@ -963,24 +1420,38 @@
       const w = document.getElementById("printerWatts").value || 100;
       const kwh = parseFloat(document.getElementById("kwhPrice").value || 1.19).toFixed(2).replace(".", ",");
       const m = parseFloat(document.getElementById("maintenanceRate").value || 0.80).toFixed(2).replace(".", ",");
-      document.getElementById("fixedSummaryLabel").textContent = `${w}W \u2022 R$ ${kwh}/kWh \u2022 Manut. R$ ${m}/h`;
+      const d = parseFloat(document.getElementById("depreciationRate").value || 0.95).toFixed(2).replace(".", ",");
+      document.getElementById("fixedSummaryLabel").textContent = `${w}W \u2022 R$ ${kwh}/kWh \u2022 Manut. R$ ${m}/h \u2022 Deprec. R$ ${d}/h`;
     }
 
     function persistFilaments() {
       try { localStorage.setItem(STORAGE_FILAMENTS_KEY, JSON.stringify(filaments)); } catch (e) {}
-      document.getElementById("filamentCountBadge").textContent = filaments.length;
+      updateAllBadges();
+      pushAllToCloud(true);
+    }
+
+    function persistExtras() {
+      try { localStorage.setItem(STORAGE_EXTRAS_KEY, JSON.stringify(extraItems)); } catch (e) {}
+      updateAllBadges();
+      pushAllToCloud(true);
+    }
+
+    function persistSales() {
+      try { localStorage.setItem(STORAGE_SALES_KEY, JSON.stringify(salesRecords)); } catch (e) {}
+      updateAllBadges();
       pushAllToCloud(true);
     }
 
     function switchTab(tab) {
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + tab));
-      if (tab === "filaments") renderFilaments();
+      if (tab === "sales") renderSales();
+      if (tab === "filaments") { renderFilaments(); renderExtras(); }
       if (tab === "projects") renderProjects();
     }
 
     // =========================================================================
-    // 4. LINHAS AMS & CALCULOS
+    // 4. LINHAS AMS, INSUMOS EXTRAS & CALCULOS POR ITEM E POR PEDIDO
     // =========================================================================
     function ensureFilamentExists(filId, fallbackName = "Filamento Restaurado", fallbackCostPerGram = 0.11) {
       let found = filaments.find(f => f.id === filId);
@@ -1055,22 +1526,92 @@
       });
     }
 
+    function getExtraUnitCost(extraId) {
+      const item = extraItems.find(x => x.id === extraId);
+      return (item && item.packQty > 0) ? (item.packPrice / item.packQty) : 0;
+    }
+
+    function addExtraItemRow(extraId = null, qty = 1) {
+      if (!extraItems.length) {
+        showToast("Cadastre um insumo na aba 'Insumos & Filamentos' primeiro.");
+        return;
+      }
+      calcExtraRows.push({
+        uid: "ex_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        extraId: extraId || extraItems[0].id,
+        qty
+      });
+      renderExtraItemRows();
+      calculate();
+    }
+
+    function removeExtraItemRow(uid) {
+      calcExtraRows = calcExtraRows.filter(r => r.uid !== uid);
+      renderExtraItemRows();
+      calculate();
+    }
+
+    function renderExtraItemRows() {
+      const container = document.getElementById("extraItemsRowsContainer");
+      container.innerHTML = "";
+      if (!calcExtraRows.length) {
+        container.innerHTML = `<p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:4px;">Nenhum insumo cadastrado vinculado a esta pe&ccedil;a. Clique em <strong>+ Item Extra</strong> para incluir argolas, saquinhos, cola etc.</p>`;
+        return;
+      }
+      calcExtraRows.forEach(row => {
+        const div = document.createElement("div");
+        div.className = "ams-row";
+
+        const sel = document.createElement("select");
+        extraItems.forEach(item => {
+          const opt = document.createElement("option");
+          opt.value = item.id;
+          const unitVal = item.packQty > 0 ? (item.packPrice / item.packQty) : 0;
+          opt.textContent = `${item.name} (${formatBRL(unitVal)}/${item.unit})`;
+          if (item.id === row.extraId) opt.selected = true;
+          sel.appendChild(opt);
+        });
+        sel.onchange = (e) => { row.extraId = e.target.value; calculate(); };
+
+        const inp = document.createElement("input");
+        inp.type = "number";
+        inp.min = "0";
+        inp.step = "0.5";
+        inp.value = row.qty;
+        inp.placeholder = "Qtd/un.";
+        inp.oninput = (e) => { row.qty = parseFloat(e.target.value) || 0; calculate(); };
+
+        const btn = document.createElement("button");
+        btn.className = "btn btn-danger btn-sm";
+        btn.textContent = "\u2715";
+        btn.onclick = () => removeExtraItemRow(row.uid);
+
+        div.appendChild(sel);
+        div.appendChild(inp);
+        div.appendChild(btn);
+        container.appendChild(div);
+      });
+    }
+
     function getCostPerGram(filamentId) {
       const f = filaments.find(x => x.id === filamentId) || filaments[0];
       return (f && f.rollWeight > 0) ? (f.rollPrice / f.rollWeight) : 0;
     }
 
-    function computeForBatch(qty) {
-      const batchQty = Math.max(1, parseInt(qty, 10) || 1);
-      const currentBatch = Math.max(1, parseInt(document.getElementById("batchQty").value, 10) || 1);
-      const wasteFactor = 1 + (Math.max(0, parseFloat(document.getElementById("extraWastePct").value) || 0) / 100);
+    function computeItemMetrics(itemCfg, targetQtyOverride = null) {
+      const currentBatch = Math.max(1, parseInt(itemCfg.batchQty, 10) || 1);
+      const batchQty = targetQtyOverride !== null ? Math.max(1, parseInt(targetQtyOverride, 10) || 1) : currentBatch;
+      const wasteFactor = 1 + (Math.max(0, parseFloat(itemCfg.extraWastePct) || 0) / 100);
 
       let tableGrams = 0;
       let tableFilCost = 0;
-      amsRows.forEach(r => {
+      (itemCfg.amsRows || []).forEach(r => {
         const g = Math.max(0, parseFloat(r.grams) || 0) * wasteFactor;
+        const cpg = filaments.some(f => f.id === r.filamentId)
+          ? getCostPerGram(r.filamentId)
+          : (parseFloat(r.costPerGram) || 0);
         tableGrams += g;
-        tableFilCost += g * getCostPerGram(r.filamentId);
+        tableFilCost += g * cpg;
       });
 
       const unitGrams = tableGrams / currentBatch;
@@ -1078,8 +1619,7 @@
       const scaledGrams = unitGrams * batchQty;
       const scaledFilCost = unitFilCost * batchQty;
 
-      const baseHours = (parseFloat(document.getElementById("printHours").value) || 0) +
-                        ((parseFloat(document.getElementById("printMinutes").value) || 0) / 60);
+      const baseHours = (parseFloat(itemCfg.printHours) || 0) + ((parseFloat(itemCfg.printMinutes) || 0) / 60);
       const setupHours = Math.min(baseHours * 0.15, 0.15);
       const varHoursPerUnit = Math.max(0, (baseHours - setupHours) / currentBatch);
       const scaledHours = batchQty === currentBatch ? baseHours : (setupHours + varHoursPerUnit * batchQty);
@@ -1089,19 +1629,30 @@
       const totalKwh = (watts / 1000) * scaledHours;
       const totalEnergyCost = totalKwh * kwhPrice;
 
+      // Separacao explicita entre Manutencao e Depreciacao da A1 + AMS
       const maintRate = Math.max(0, parseFloat(document.getElementById("maintenanceRate").value) || 0);
+      const deprecRate = Math.max(0, parseFloat(document.getElementById("depreciationRate").value) || 0);
       const totalMaintCost = scaledHours * maintRate;
+      const totalDeprecCost = scaledHours * deprecRate;
 
-      const laborMinUnit = Math.max(0, parseFloat(document.getElementById("laborMinutes").value) || 0);
+      const laborMinUnit = Math.max(0, parseFloat(itemCfg.laborMinutes) || 0);
       const laborRate = Math.max(0, parseFloat(document.getElementById("laborHourRate").value) || 0);
       const unitLaborCost = (laborMinUnit / 60) * laborRate;
-      const unitExtraCost = Math.max(0, parseFloat(document.getElementById("extraCost").value) || 0);
-      const totalLaborExtra = (unitLaborCost + unitExtraCost) * batchQty;
 
-      const totalBatchCost = scaledFilCost + totalEnergyCost + totalMaintCost + totalLaborExtra;
+      let registeredExtrasUnitCost = 0;
+      (itemCfg.calcExtraRows || []).forEach(r => {
+        const unitCost = extraItems.some(x => x.id === r.extraId)
+          ? getExtraUnitCost(r.extraId)
+          : (parseFloat(r.unitCost) || 0);
+        registeredExtrasUnitCost += (Math.max(0, parseFloat(r.qty) || 0) * unitCost);
+      });
+      const manualExtraUnitCost = Math.max(0, parseFloat(itemCfg.extraCost) || 0);
+      const totalLaborExtra = (unitLaborCost + registeredExtrasUnitCost + manualExtraUnitCost) * batchQty;
+
+      const totalBatchCost = scaledFilCost + totalEnergyCost + totalMaintCost + totalDeprecCost + totalLaborExtra;
       const unitCost = totalBatchCost / batchQty;
 
-      const marginPct = Math.max(0, parseFloat(document.getElementById("profitMargin").value) || 0);
+      const marginPct = Math.max(0, parseFloat(itemCfg.profitMargin) || 0);
       const channelPct = Math.max(0, parseFloat(document.getElementById("salesChannel").value) || 0);
 
       const priceBeforeFee = unitCost * (1 + marginPct / 100);
@@ -1117,8 +1668,10 @@
         totalKwh,
         totalEnergyCost,
         totalMaintCost,
+        totalDeprecCost,
         totalLaborExtra,
         totalChannelFee,
+        totalBatchCost,
         unitCost,
         unitFinalPrice,
         totalFinalPrice,
@@ -1126,9 +1679,52 @@
       };
     }
 
+    function readCurrentFormAsItemObject(forcedId = null, existingSourceCode = "") {
+      return {
+        id: forcedId || document.getElementById("editingOrderItemId").value || ("item_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5)),
+        sourceCode: existingSourceCode || "",
+        name: document.getElementById("projectName").value.trim() || "Pe\u00e7a 3D",
+        image: currentProjectImage,
+        amsRows: amsRows.map(r => {
+          const f = filaments.find(x => x.id === r.filamentId);
+          return {
+            filamentId: r.filamentId,
+            filamentName: f ? f.name : "Filamento",
+            filamentColor: f ? f.color : "#94a3b8",
+            costPerGram: getCostPerGram(r.filamentId),
+            grams: parseFloat(r.grams) || 0
+          };
+        }),
+        calcExtraRows: calcExtraRows.map(r => {
+          const ex = extraItems.find(x => x.id === r.extraId);
+          return {
+            extraId: r.extraId,
+            extraName: ex ? ex.name : "Insumo",
+            unitCost: getExtraUnitCost(r.extraId),
+            qty: parseFloat(r.qty) || 0
+          };
+        }),
+        extraWastePct: parseFloat(document.getElementById("extraWastePct").value) || 0,
+        batchQty: Math.max(1, parseInt(document.getElementById("batchQty").value, 10) || 1),
+        printHours: parseInt(document.getElementById("printHours").value, 10) || 0,
+        printMinutes: parseInt(document.getElementById("printMinutes").value, 10) || 0,
+        laborMinutes: parseFloat(document.getElementById("laborMinutes").value) || 0,
+        extraCost: parseFloat(document.getElementById("extraCost").value) || 0,
+        profitMargin: parseFloat(document.getElementById("profitMargin").value) || 100
+      };
+    }
+
+    function getEffectiveOrderItems() {
+      const editingId = document.getElementById("editingOrderItemId").value;
+      if (orderItems.length === 0) {
+        return [readCurrentFormAsItemObject("temp_single")];
+      }
+      return orderItems.map(it => (editingId && it.id === editingId) ? readCurrentFormAsItemObject(editingId, it.sourceCode) : it);
+    }
+
     function calculate() {
-      const qty = Math.max(1, parseInt(document.getElementById("batchQty").value, 10) || 1);
-      const res = computeForBatch(qty);
+      const currentDraft = readCurrentFormAsItemObject();
+      const res = computeItemMetrics(currentDraft);
       lastCalc = res;
 
       document.getElementById("batchQtyLabel").textContent = res.batchQty;
@@ -1137,18 +1733,66 @@
       document.getElementById("unitCostDisplay").textContent = formatBRL(res.unitCost);
       document.getElementById("netProfitDisplay").textContent = formatBRL(res.netProfitTotal);
 
-      document.getElementById("partWeightSummary").textContent = `${res.scaledGrams.toFixed(1)}g`;
-      document.getElementById("partFilCostDisplay").textContent = formatBRL(res.scaledFilCost);
-      document.getElementById("kwhSummary").textContent = `${res.totalKwh.toFixed(2)} kWh`;
-      document.getElementById("energyCostDisplay").textContent = formatBRL(res.totalEnergyCost);
-      document.getElementById("maintCostDisplay").textContent = formatBRL(res.totalMaintCost);
-      document.getElementById("laborExtraDisplay").textContent = formatBRL(res.totalLaborExtra);
-      document.getElementById("channelFeeDisplay").textContent = formatBRL(res.totalChannelFee);
+      const effectiveItems = getEffectiveOrderItems();
+      let grandPrice = 0, grandCost = 0, grandProfit = 0, grandPieces = 0;
+      let sumGrams = 0, sumFilCost = 0, sumKwh = 0, sumEnergyCost = 0, sumMaintCost = 0, sumDeprecCost = 0, sumLaborExtra = 0, sumChannelFee = 0;
+
+      effectiveItems.forEach(it => {
+        const m = computeItemMetrics(it);
+        grandPieces += m.batchQty;
+        grandPrice += m.totalFinalPrice;
+        grandCost += (m.totalBatchCost + m.totalChannelFee);
+        grandProfit += m.netProfitTotal;
+        sumGrams += m.scaledGrams;
+        sumFilCost += m.scaledFilCost;
+        sumKwh += m.totalKwh;
+        sumEnergyCost += m.totalEnergyCost;
+        sumMaintCost += m.totalMaintCost;
+        sumDeprecCost += m.totalDeprecCost;
+        sumLaborExtra += m.totalLaborExtra;
+        sumChannelFee += m.totalChannelFee;
+      });
+
+      lastOrderTotals = {
+        itemsCount: effectiveItems.length,
+        totalPieces: grandPieces,
+        grandPrice,
+        grandCost,
+        grandProfit,
+        sumGrams,
+        sumFilCost,
+        sumKwh,
+        sumEnergyCost,
+        sumMaintCost,
+        sumDeprecCost,
+        sumLaborExtra,
+        sumChannelFee
+      };
+
+      const isMulti = orderItems.length > 0;
+      const badge = document.getElementById("orderModeBadge");
+      badge.textContent = isMulti ? `Pedido Multi-Item (${orderItems.length})` : "Item \u00danico";
+      badge.className = isMulti ? "badge-accent" : "badge";
+
+      document.getElementById("orderTotalPiecesLabel").textContent = grandPieces;
+      document.getElementById("orderGrandTotalDisplay").textContent = formatBRL(grandPrice);
+      document.getElementById("orderGrandProfitDisplay").textContent = formatBRL(grandProfit);
+      document.getElementById("orderGrandCostDisplay").textContent = formatBRL(grandCost);
+      document.getElementById("orderDistinctItemsDisplay").textContent = effectiveItems.length;
+
+      document.getElementById("partWeightSummary").textContent = `${sumGrams.toFixed(1)}g`;
+      document.getElementById("partFilCostDisplay").textContent = formatBRL(sumFilCost);
+      document.getElementById("kwhSummary").textContent = `${sumKwh.toFixed(2)} kWh`;
+      document.getElementById("energyCostDisplay").textContent = formatBRL(sumEnergyCost);
+      document.getElementById("maintCostDisplay").textContent = formatBRL(sumMaintCost);
+      document.getElementById("deprecCostDisplay").textContent = formatBRL(sumDeprecCost);
+      document.getElementById("laborExtraDisplay").textContent = formatBRL(sumLaborExtra);
+      document.getElementById("channelFeeDisplay").textContent = formatBRL(sumChannelFee);
 
       const tbody = document.getElementById("scaleTableBody");
       tbody.innerHTML = "";
       [1, 5, 10, 25].forEach(q => {
-        const s = computeForBatch(q);
+        const s = computeItemMetrics(currentDraft, q);
         const tr = document.createElement("tr");
         tr.innerHTML = `
           <td><strong>${q}x</strong></td>
@@ -1161,7 +1805,681 @@
     }
 
     // =========================================================================
-    // 5. COMPRESSAO DE IMAGEM PARA GOOGLE SHEETS (<= 360PX, ~15-22 KB)
+    // 5. GERENCIAMENTO DE MULTIPLOS ITENS & IMPORTACAO DE SALVOS POR CODIGO
+    // =========================================================================
+    function updateOrderItemButtonsLabel(isEditing) {
+      const topBtn = document.getElementById("addOrUpdateOrderItemBtn");
+      const botBtn = document.getElementById("addOrUpdateOrderItemBtnBottom");
+      const titleEl = document.getElementById("currentItemFormTitle");
+      if (isEditing) {
+        topBtn.innerHTML = "&#128190; Atualizar Item";
+        botBtn.innerHTML = "&#128190; Salvar Altera&ccedil;&otilde;es deste Item no Pedido";
+        titleEl.innerHTML = "&#9999;&#65039; Editando Item do Pedido";
+      } else {
+        topBtn.innerHTML = "&#10133; Adicionar Item Atual";
+        botBtn.innerHTML = "&#10133; Incluir este Item no Pedido";
+        titleEl.innerHTML = "&#128230; Pe&ccedil;a / Item em Configura&ccedil;&atilde;o";
+      }
+    }
+
+    function addOrUpdateCurrentItemInOrder() {
+      const editingId = document.getElementById("editingOrderItemId").value;
+      const prev = editingId ? orderItems.find(x => x.id === editingId) : null;
+      const itemObj = readCurrentFormAsItemObject(editingId || null, prev ? prev.sourceCode : "");
+
+      if (editingId) {
+        const idx = orderItems.findIndex(x => x.id === editingId);
+        if (idx !== -1) orderItems[idx] = itemObj;
+        else orderItems.push(itemObj);
+        showToast(`Item "${itemObj.name}" atualizado no pedido!`);
+      } else {
+        orderItems.push(itemObj);
+        showToast(`Item "${itemObj.name}" adicionado ao pedido!`);
+      }
+
+      document.getElementById("editingOrderItemId").value = "";
+      updateOrderItemButtonsLabel(false);
+      renderOrderItemsList();
+      calculate();
+    }
+
+    function prepareNewItemInOrder() {
+      document.getElementById("editingOrderItemId").value = "";
+      document.getElementById("projectName").value = "";
+      setProjectImage("");
+      amsRows = [];
+      addAmsRow(filaments[0].id, 25);
+      calcExtraRows = [];
+      renderExtraItemRows();
+      document.getElementById("extraWastePct").value = 0;
+      document.getElementById("batchQty").value = 1;
+      document.getElementById("printHours").value = 1;
+      document.getElementById("printMinutes").value = 0;
+      document.getElementById("laborMinutes").value = 5;
+      document.getElementById("extraCost").value = "0.00";
+      updateOrderItemButtonsLabel(false);
+      renderOrderItemsList();
+      calculate();
+      document.getElementById("projectName").focus();
+      showToast("Campos prontos para configurar o pr\u00f3ximo item.");
+    }
+
+    function loadOrderItemToForm(itemId) {
+      const item = orderItems.find(x => x.id === itemId);
+      if (!item) return;
+
+      document.getElementById("editingOrderItemId").value = item.id;
+      document.getElementById("projectName").value = item.name || "";
+      setProjectImage(item.image || "");
+
+      amsRows = (item.amsRows || []).map((r, i) => {
+        const valid = ensureFilamentExists(r.filamentId, r.filamentName, r.costPerGram);
+        return { uid: "oi_" + i + "_" + Date.now(), filamentId: valid.id, grams: r.grams };
+      });
+      if (!amsRows.length) addAmsRow(null, 20);
+      renderAmsRows();
+
+      calcExtraRows = (item.calcExtraRows || [])
+        .filter(r => extraItems.some(x => x.id === r.extraId))
+        .map((r, i) => ({ uid: "oex_" + i + "_" + Date.now(), extraId: r.extraId, qty: r.qty }));
+      renderExtraItemRows();
+
+      document.getElementById("extraWastePct").value = item.extraWastePct || 0;
+      document.getElementById("batchQty").value = item.batchQty || 1;
+      document.getElementById("printHours").value = item.printHours || 0;
+      document.getElementById("printMinutes").value = item.printMinutes || 0;
+      document.getElementById("laborMinutes").value = item.laborMinutes || 0;
+      document.getElementById("extraCost").value = item.extraCost || 0;
+      document.getElementById("profitMargin").value = item.profitMargin || 100;
+
+      updateOrderItemButtonsLabel(true);
+      renderOrderItemsList();
+      calculate();
+      showToast(`Editando "${item.name}".`);
+    }
+
+    function removeOrderItem(itemId) {
+      orderItems = orderItems.filter(x => x.id !== itemId);
+      if (document.getElementById("editingOrderItemId").value === itemId) {
+        document.getElementById("editingOrderItemId").value = "";
+        updateOrderItemButtonsLabel(false);
+      }
+      renderOrderItemsList();
+      calculate();
+      showToast("Item removido do pedido.");
+    }
+
+    function renderOrderItemsList() {
+      const container = document.getElementById("orderItemsList");
+      const countBadge = document.getElementById("orderItemsCount");
+      const editingId = document.getElementById("editingOrderItemId").value;
+      countBadge.textContent = orderItems.length;
+
+      if (!orderItems.length) {
+        container.innerHTML = `<p style="font-size:0.8rem; color:var(--text-muted);">
+          Configure a pe&ccedil;a abaixo e clique em <strong>Adicionar Item Atual</strong>, ou clique em <strong>&#128194; Importar Item Salvo</strong> para puxar uma pe&ccedil;a/projeto j&aacute; cadastrado pelo c&oacute;digo ou nome.
+        </p>`;
+        return;
+      }
+
+      container.innerHTML = "";
+      orderItems.forEach((it, idx) => {
+        const m = computeItemMetrics(it);
+        const card = document.createElement("div");
+        card.className = "order-item-card" + (it.id === editingId ? " editing" : "");
+
+        const pillsHtml = (it.amsRows || []).map(r => {
+          const f = filaments.find(x => x.id === r.filamentId);
+          const color = f ? f.color : (r.filamentColor || "#94a3b8");
+          const fname = f ? f.name : (r.filamentName || "Filamento");
+          return `<span class="fil-pill"><span class="color-dot" style="background:${color}"></span>${escapeHtml(fname)}: <strong>${Number(r.grams || 0).toFixed(1)}g</strong></span>`;
+        }).join("");
+
+        const extrasHtml = (it.calcExtraRows || []).map(r => {
+          const ex = extraItems.find(x => x.id === r.extraId);
+          const ename = ex ? ex.name : (r.extraName || "Insumo");
+          return `<span class="fil-pill" style="border-color:rgba(56,189,248,0.35);">+ ${r.qty}x ${escapeHtml(ename)}</span>`;
+        }).join("");
+
+        card.innerHTML = `
+          <div class="order-item-top">
+            <div style="display:flex; gap:10px; align-items:center;">
+              ${it.image ? `<img src="${it.image}" onclick="openLightbox(this.src)" style="width:44px; height:44px; object-fit:cover; border-radius:6px; cursor:zoom-in;" />` : ""}
+              <div>
+                <div style="font-size:0.88rem; font-weight:700;">
+                  #${idx + 1} &bull; ${escapeHtml(it.name)}
+                  ${it.sourceCode ? `<span class="code-tag" style="margin-left:5px;">#${escapeHtml(it.sourceCode)}</span>` : ""}
+                  ${it.id === editingId ? `<span class="badge-accent" style="margin-left:6px;">Em edi&ccedil;&atilde;o</span>` : ""}
+                </div>
+                <div style="font-size:0.78rem; color:var(--text-muted);">
+                  ${it.batchQty} un. &times; ${formatBRL(m.unitFinalPrice)} = <strong style="color:var(--primary);">${formatBRL(m.totalFinalPrice)}</strong>
+                  <span style="margin-left:6px;">(Custo: ${formatBRL(m.totalBatchCost + m.totalChannelFee)})</span>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex; gap:5px;">
+              <button class="btn btn-secondary btn-sm" onclick="loadOrderItemToForm('${it.id}')" title="Editar filamentos e valores deste item">&#9999;&#65039; Editar</button>
+              <button class="btn btn-danger btn-sm" onclick="removeOrderItem('${it.id}')" title="Remover do pedido">&#128465;&#65039;</button>
+            </div>
+          </div>
+          <div class="fil-pills">${pillsHtml}${extrasHtml}</div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function openSavedItemsModal() {
+      document.getElementById("searchSavedPickInput").value = "";
+      renderSavedItemsPicker();
+      document.getElementById("savedItemsModal").classList.add("open");
+      setTimeout(() => document.getElementById("searchSavedPickInput").focus(), 50);
+    }
+
+    function closeSavedItemsModal() {
+      document.getElementById("savedItemsModal").classList.remove("open");
+    }
+
+    function extractItemsFromSavedProject(proj) {
+      const code = getProjectCode(proj);
+      if (Array.isArray(proj.orderItems) && proj.orderItems.length > 0) {
+        return proj.orderItems.map((it, idx) => ({
+          ...it,
+          id: "imp_" + Date.now() + "_" + idx + "_" + Math.random().toString(36).slice(2, 5),
+          sourceCode: code,
+          amsRows: (it.amsRows || []).map(r => {
+            const valid = ensureFilamentExists(r.filamentId, r.filamentName, r.costPerGram);
+            return {
+              filamentId: valid.id,
+              filamentName: valid.name,
+              filamentColor: valid.color,
+              costPerGram: getCostPerGram(valid.id),
+              grams: parseFloat(r.grams) || 0
+            };
+          }),
+          calcExtraRows: (it.calcExtraRows || []).filter(r => extraItems.some(x => x.id === r.extraId))
+        }));
+      }
+      return [{
+        id: "imp_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+        sourceCode: code,
+        name: proj.name || "Pe\u00e7a 3D",
+        image: proj.image || "",
+        amsRows: (proj.amsRows || []).map(r => {
+          const valid = ensureFilamentExists(r.filamentId, r.filamentName, r.costPerGram);
+          return {
+            filamentId: valid.id,
+            filamentName: valid.name,
+            filamentColor: valid.color,
+            costPerGram: getCostPerGram(valid.id),
+            grams: parseFloat(r.grams) || 0
+          };
+        }),
+        calcExtraRows: (proj.calcExtraRows || []).filter(r => extraItems.some(x => x.id === r.extraId)),
+        extraWastePct: proj.extraWastePct || 0,
+        batchQty: proj.batchQty || 1,
+        printHours: proj.printHours || 0,
+        printMinutes: proj.printMinutes || 0,
+        laborMinutes: proj.laborMinutes || 0,
+        extraCost: proj.extraCost || 0,
+        profitMargin: proj.profitMargin || 100
+      }];
+    }
+
+    function importSavedProjectIntoOrder(projId, loadIntoFormInstead = false) {
+      const proj = projects.find(p => p.id === projId);
+      if (!proj) return;
+
+      const importedList = extractItemsFromSavedProject(proj);
+
+      if (loadIntoFormInstead) {
+        const first = importedList[0];
+        document.getElementById("editingOrderItemId").value = "";
+        document.getElementById("projectName").value = first.name || "";
+        setProjectImage(first.image || "");
+
+        amsRows = (first.amsRows || []).map((r, i) => ({
+          uid: "pf_" + i + "_" + Date.now(),
+          filamentId: r.filamentId,
+          grams: r.grams
+        }));
+        if (!amsRows.length) addAmsRow(null, 20);
+        renderAmsRows();
+
+        calcExtraRows = (first.calcExtraRows || []).map((r, i) => ({
+          uid: "pfe_" + i + "_" + Date.now(),
+          extraId: r.extraId,
+          qty: r.qty
+        }));
+        renderExtraItemRows();
+
+        document.getElementById("extraWastePct").value = first.extraWastePct || 0;
+        document.getElementById("batchQty").value = first.batchQty || 1;
+        document.getElementById("printHours").value = first.printHours || 0;
+        document.getElementById("printMinutes").value = first.printMinutes || 0;
+        document.getElementById("laborMinutes").value = first.laborMinutes || 0;
+        document.getElementById("extraCost").value = first.extraCost || 0;
+        document.getElementById("profitMargin").value = first.profitMargin || 100;
+
+        updateOrderItemButtonsLabel(false);
+        calculate();
+        closeSavedItemsModal();
+        showToast(`"${first.name}" (#${getProjectCode(proj)}) carregado nos campos!`);
+        return;
+      }
+
+      importedList.forEach(item => orderItems.push(item));
+      document.getElementById("editingOrderItemId").value = "";
+      updateOrderItemButtonsLabel(false);
+      renderOrderItemsList();
+      calculate();
+      closeSavedItemsModal();
+      showToast(`${importedList.length} item(ns) de #${getProjectCode(proj)} adicionado(s) ao pedido!`);
+    }
+
+    function renderSavedItemsPicker() {
+      const q = (document.getElementById("searchSavedPickInput").value || "").trim().toLowerCase().replace(/^#/, "");
+      const container = document.getElementById("savedItemsPickerList");
+      container.innerHTML = "";
+
+      if (!projects.length) {
+        container.innerHTML = `<p style="color:var(--text-muted); font-size:0.84rem; padding:10px 0;">Nenhum projeto ou item salvo ainda. Salve uma pe&ccedil;a primeiro para ela ganhar um c&oacute;digo <strong>#P-XXXX</strong>.</p>`;
+        return;
+      }
+
+      const filtered = projects.filter(p => {
+        const code = getProjectCode(p).toLowerCase();
+        const subNames = Array.isArray(p.orderItems) ? p.orderItems.map(i => i.name).join(" ") : "";
+        return `${code} ${p.name} ${subNames} ${p.clientName || ""}`.toLowerCase().includes(q);
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<p style="color:var(--text-muted); font-size:0.84rem; padding:10px 0;">Nenhum item encontrado para essa busca.</p>`;
+        return;
+      }
+
+      filtered.forEach(p => {
+        const code = getProjectCode(p);
+        const subCount = Array.isArray(p.orderItems) ? p.orderItems.length : 1;
+        const filSummary = (p.amsRows || []).map(r => {
+          const f = filaments.find(x => x.id === r.filamentId);
+          return `${f ? f.name : (r.filamentName || "Fil.")} (${Number(r.grams || 0).toFixed(0)}g)`;
+        }).join(", ");
+
+        const row = document.createElement("div");
+        row.className = "saved-pick-row";
+        row.innerHTML = `
+          <div style="display:flex; gap:10px; align-items:center; flex:1; min-width:220px;">
+            ${p.image ? `<img src="${p.image}" style="width:44px; height:44px; object-fit:cover; border-radius:6px;" />` : ""}
+            <div>
+              <div>
+                <span class="code-tag">#${escapeHtml(code)}</span>
+                <strong style="margin-left:6px; font-size:0.88rem;">${escapeHtml(p.name)}</strong>
+              </div>
+              <div style="font-size:0.76rem; color:var(--text-muted); margin-top:2px;">
+                ${subCount > 1 ? `${subCount} itens &bull; ` : ""}${p.batchQty || 1} un. &bull; <strong style="color:var(--primary);">${formatBRL(p.totalFinalPrice)}</strong>
+                ${filSummary ? ` &bull; ${escapeHtml(filSummary)}` : ""}
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-secondary btn-sm" onclick="importSavedProjectIntoOrder('${p.id}', true)" title="Carregar nos campos para ajustar antes">Carregar</button>
+            <button class="btn btn-primary btn-sm" onclick="importSavedProjectIntoOrder('${p.id}', false)">&#10133; Incluir no Pedido</button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    // =========================================================================
+    // 6. ABA VENDAS (REGISTRO, EDICAO, FILTROS & RELATORIO PDF/IMPRESSAO)
+    // =========================================================================
+    function updateSaleFormProfitPreview() {
+      const cost = parseFloat(document.getElementById("saleTotalCost").value) || 0;
+      const price = parseFloat(document.getElementById("saleTotalPrice").value) || 0;
+      document.getElementById("saleProfitPreview").value = formatBRL(price - cost);
+    }
+
+    function resetSaleForm() {
+      document.getElementById("editSaleId").value = "";
+      document.getElementById("saleDate").value = todayISO();
+      document.getElementById("saleClientName").value = "";
+      document.getElementById("saleClientPhone").value = "";
+      document.getElementById("saleStatus").value = "Pago";
+      document.getElementById("saleProduct").value = "";
+      document.getElementById("saleQty").value = 1;
+      document.getElementById("saleTotalCost").value = "0.00";
+      document.getElementById("saleTotalPrice").value = "0.00";
+      document.getElementById("saleProfitPreview").value = "R$ 0,00";
+      document.getElementById("saleFormTitle").textContent = "\u2795 Registrar / Editar Venda";
+    }
+
+    function getOrderSummaryLabel(items) {
+      const customTitle = document.getElementById("orderTitle").value.trim();
+      if (customTitle) return customTitle;
+      if (items.length === 1) return items[0].name;
+      return items.map(it => `${it.batchQty}x ${it.name}`).join(" + ");
+    }
+
+    function registerSaleFromCurrent() {
+      const items = getEffectiveOrderItems();
+      const totalPieces = lastOrderTotals.totalPieces || 1;
+      const totalCostWithFees = Number((lastOrderTotals.grandCost || 0).toFixed(2));
+      const totalSold = Number((lastOrderTotals.grandPrice || 0).toFixed(2));
+      const profit = Number((totalSold - totalCostWithFees).toFixed(2));
+
+      const sale = {
+        id: "sale_" + Date.now(),
+        date: todayISO(),
+        clientName: document.getElementById("clientName").value.trim() || "Cliente Balc\u00e3o",
+        clientPhone: document.getElementById("clientPhone").value.trim(),
+        product: getOrderSummaryLabel(items),
+        qty: totalPieces,
+        totalCost: totalCostWithFees,
+        totalPrice: totalSold,
+        profit,
+        status: "Pago"
+      };
+
+      salesRecords.unshift(sale);
+      persistSales();
+      renderSales();
+      switchTab("sales");
+      showToast("Venda do pedido registrada com sucesso!");
+    }
+
+    function saveSaleRecord() {
+      const id = document.getElementById("editSaleId").value;
+      const date = document.getElementById("saleDate").value || todayISO();
+      const clientName = document.getElementById("saleClientName").value.trim() || "Cliente";
+      const clientPhone = document.getElementById("saleClientPhone").value.trim();
+      const status = document.getElementById("saleStatus").value;
+      const product = document.getElementById("saleProduct").value.trim();
+      const qty = Math.max(1, parseInt(document.getElementById("saleQty").value, 10) || 1);
+      const totalCost = Math.max(0, parseFloat(document.getElementById("saleTotalCost").value) || 0);
+      const totalPrice = Math.max(0, parseFloat(document.getElementById("saleTotalPrice").value) || 0);
+      const profit = Number((totalPrice - totalCost).toFixed(2));
+
+      if (!product) { showToast("Informe o produto vendido."); return; }
+
+      const record = { id: id || ("sale_" + Date.now()), date, clientName, clientPhone, product, qty, totalCost, totalPrice, profit, status };
+      if (id) {
+        const idx = salesRecords.findIndex(s => s.id === id);
+        if (idx !== -1) salesRecords[idx] = record;
+      } else {
+        salesRecords.unshift(record);
+      }
+
+      persistSales();
+      resetSaleForm();
+      renderSales();
+      showToast("Venda salva!");
+    }
+
+    function editSaleRecord(id) {
+      const s = salesRecords.find(x => x.id === id);
+      if (!s) return;
+      document.getElementById("editSaleId").value = s.id;
+      document.getElementById("saleDate").value = s.date || todayISO();
+      document.getElementById("saleClientName").value = s.clientName || "";
+      document.getElementById("saleClientPhone").value = s.clientPhone || "";
+      document.getElementById("saleStatus").value = s.status || "Pago";
+      document.getElementById("saleProduct").value = s.product || "";
+      document.getElementById("saleQty").value = s.qty || 1;
+      document.getElementById("saleTotalCost").value = Number(s.totalCost || 0).toFixed(2);
+      document.getElementById("saleTotalPrice").value = Number(s.totalPrice || 0).toFixed(2);
+      updateSaleFormProfitPreview();
+      document.getElementById("saleFormTitle").textContent = "\u270F\uFE0F Editando Venda: " + s.product;
+    }
+
+    function deleteSaleRecord(id) {
+      salesRecords = salesRecords.filter(s => s.id !== id);
+      persistSales();
+      renderSales();
+      showToast("Registro de venda exclu\u00eddo.");
+    }
+
+    function normalizeSaleISO(dateStr) {
+      if (!dateStr) return "";
+      if (/^\d{4}-\d{2}-\d{2}/.test(dateStr)) return dateStr.slice(0, 10);
+      const br = dateStr.match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+      if (br) return `${br[3]}-${br[2]}-${br[1]}`;
+      return "";
+    }
+
+    function getFilteredSalesData() {
+      const dateFrom = document.getElementById("filterSaleDateFrom")?.value || "";
+      const dateTo = document.getElementById("filterSaleDateTo")?.value || "";
+      const clientQ = (document.getElementById("filterSaleClient")?.value || "").trim().toLowerCase();
+      const productQ = (document.getElementById("filterSaleProduct")?.value || "").trim().toLowerCase();
+      const statusQ = document.getElementById("filterSaleStatus")?.value || "";
+
+      const filtered = salesRecords.filter(s => {
+        const sIso = normalizeSaleISO(s.date);
+        if (dateFrom && sIso && sIso < dateFrom) return false;
+        if (dateTo && sIso && sIso > dateTo) return false;
+        if (clientQ && !`${s.clientName || ""} ${s.clientPhone || ""}`.toLowerCase().includes(clientQ)) return false;
+        if (productQ && !(s.product || "").toLowerCase().includes(productQ)) return false;
+        if (statusQ && (s.status || "") !== statusQ) return false;
+        return true;
+      });
+
+      let sumRev = 0, sumCost = 0, sumProfit = 0, sumPieces = 0;
+      let paidTotal = 0, pendingTotal = 0;
+
+      filtered.forEach(s => {
+        const price = Number(s.totalPrice || 0);
+        const cost = Number(s.totalCost || 0);
+        sumRev += price;
+        sumCost += cost;
+        sumProfit += (price - cost);
+        sumPieces += Number(s.qty || 0);
+        if (s.status === "Pago") paidTotal += price;
+        else pendingTotal += price;
+      });
+
+      return {
+        filtered,
+        sumRev,
+        sumCost,
+        sumProfit,
+        sumPieces,
+        paidTotal,
+        pendingTotal,
+        filtersMeta: { dateFrom, dateTo, clientQ, productQ, statusQ }
+      };
+    }
+
+    function clearSalesFilters() {
+      document.getElementById("filterSaleDateFrom").value = "";
+      document.getElementById("filterSaleDateTo").value = "";
+      document.getElementById("filterSaleClient").value = "";
+      document.getElementById("filterSaleProduct").value = "";
+      document.getElementById("filterSaleStatus").value = "";
+      renderSales();
+      showToast("Filtros de vendas limpos.");
+    }
+
+    function renderSales() {
+      const { filtered, sumRev, sumCost, sumProfit, sumPieces } = getFilteredSalesData();
+      const tbody = document.getElementById("salesTableBody");
+      tbody.innerHTML = "";
+
+      document.getElementById("salesTotalRevenue").textContent = formatBRL(sumRev);
+      document.getElementById("salesTotalCost").textContent = formatBRL(sumCost);
+      document.getElementById("salesTotalProfit").textContent = formatBRL(sumProfit);
+      document.getElementById("salesFilteredCountVal").textContent = `${filtered.length} (${sumPieces} un.)`;
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="10" style="color:var(--text-muted); text-align:center; padding:14px;">Nenhuma venda encontrada para os filtros selecionados.</td></tr>`;
+        return;
+      }
+
+      filtered.forEach(s => {
+        const profit = Number((s.totalPrice || 0) - (s.totalCost || 0));
+        const badgeCls = s.status === "Pago" ? "badge" : (s.status === "Sinal 50%" ? "badge-accent" : "badge-warn");
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${escapeHtml(formatDateBR(s.date))}</td>
+          <td><strong>${escapeHtml(s.clientName)}</strong></td>
+          <td>${escapeHtml(s.clientPhone || "-")}</td>
+          <td>${escapeHtml(s.product)}</td>
+          <td>${s.qty}x</td>
+          <td style="color:#fbbf24;">${formatBRL(s.totalCost)}</td>
+          <td style="color:var(--accent); font-weight:600;">${formatBRL(s.totalPrice)}</td>
+          <td style="color:${profit >= 0 ? "var(--primary)" : "var(--danger)"}; font-weight:700;">${formatBRL(profit)}</td>
+          <td><span class="${badgeCls}">${escapeHtml(s.status)}</span></td>
+          <td style="white-space:nowrap;">
+            <button class="btn btn-secondary btn-sm" onclick="editSaleRecord('${s.id}')" title="Editar">\u270F\uFE0F</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteSaleRecord('${s.id}')" title="Excluir">\u{1F5D1}\uFE0F</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function printSalesReport() {
+      const studio = document.getElementById("studioName").value.trim() || "Orbe 3D";
+      const { filtered, sumRev, sumCost, sumProfit, sumPieces, paidTotal, pendingTotal, filtersMeta } = getFilteredSalesData();
+
+      if (!filtered.length) {
+        showToast("Nenhuma venda no filtro atual para gerar relat\u00f3rio.");
+        return;
+      }
+
+      const activeFilters = [];
+      if (filtersMeta.dateFrom || filtersMeta.dateTo) {
+        const d1 = filtersMeta.dateFrom ? formatDateBR(filtersMeta.dateFrom) : "In\u00edcio";
+        const d2 = filtersMeta.dateTo ? formatDateBR(filtersMeta.dateTo) : "Hoje";
+        activeFilters.push(`Per\u00edodo: ${d1} at\u00e9 ${d2}`);
+      }
+      if (filtersMeta.clientQ) activeFilters.push(`Cliente: "${filtersMeta.clientQ}"`);
+      if (filtersMeta.productQ) activeFilters.push(`Produto: "${filtersMeta.productQ}"`);
+      if (filtersMeta.statusQ) activeFilters.push(`Status: ${filtersMeta.statusQ}`);
+
+      const filterSummaryStr = activeFilters.length ? activeFilters.join(" | ") : "Todos os registros (sem filtro)";
+
+      const rowsHtml = filtered.map(s => {
+        const profit = Number((s.totalPrice || 0) - (s.totalCost || 0));
+        return `
+          <tr>
+            <td>${escapeHtml(formatDateBR(s.date))}</td>
+            <td>${escapeHtml(s.clientName)}${s.clientPhone ? `<br/><span style="font-size:10px; color:#64748b;">${escapeHtml(s.clientPhone)}</span>` : ""}</td>
+            <td>${escapeHtml(s.product)}</td>
+            <td style="text-align:center;">${s.qty}</td>
+            <td style="text-align:right;">${formatBRL(s.totalCost)}</td>
+            <td style="text-align:right;"><strong>${formatBRL(s.totalPrice)}</strong></td>
+            <td style="text-align:right; color:${profit >= 0 ? "#059669" : "#dc2626"}; font-weight:bold;">${formatBRL(profit)}</td>
+            <td>${escapeHtml(s.status)}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const reportHtml = `
+        <!DOCTYPE html>
+        <html lang="pt-BR">
+        <head>
+          <meta charset="UTF-8" />
+          <title>Relat&oacute;rio de Vendas - ${escapeHtml(studio)}</title>
+          <style>
+            body { font-family: Arial, sans-serif; color: #1e293b; padding: 28px; max-width: 900px; margin: 0 auto; font-size: 12px; }
+            .header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #10b981; padding-bottom: 10px; margin-bottom: 14px; }
+            h1 { margin: 0; font-size: 20px; }
+            .filters-bar { background: #f8fafc; border: 1px solid #cbd5e1; padding: 8px 12px; border-radius: 6px; margin-bottom: 14px; font-size: 11.5px; color: #334155; }
+            .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+            .kpi-box { border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; background: #ffffff; }
+            .kpi-label { font-size: 10.5px; color: #64748b; text-transform: uppercase; font-weight: bold; }
+            .kpi-value { font-size: 16px; font-weight: bold; margin-top: 4px; }
+            table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+            th, td { border: 1px solid #cbd5e1; padding: 7px 8px; text-align: left; }
+            th { background: #f1f5f9; font-weight: bold; }
+            tfoot td { background: #f8fafc; font-weight: bold; }
+          </style>
+        </head>
+        <body>
+          <div class="header">
+            <div>
+              <h1>${escapeHtml(studio)} &mdash; Relat&oacute;rio de Vendas</h1>
+              <div style="color:#64748b; font-size:11px;">Emitido em ${new Date().toLocaleDateString("pt-BR")} &agrave;s ${new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}</div>
+            </div>
+            <div style="text-align:right; font-size:11px;">
+              <strong>Pedidos:</strong> ${filtered.length} &bull; <strong>Pe&ccedil;as:</strong> ${sumPieces} un.
+            </div>
+          </div>
+
+          <div class="filters-bar">
+            <strong>Filtros Aplicados:</strong> ${escapeHtml(filterSummaryStr)}
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-label">Faturamento Bruto</div>
+              <div class="kpi-value" style="color:#0284c7;">${formatBRL(sumRev)}</div>
+              <div style="font-size:10px; color:#64748b; margin-top:2px;">Recebido (Pago): ${formatBRL(paidTotal)}</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Custo Total</div>
+              <div class="kpi-value" style="color:#d97706;">${formatBRL(sumCost)}</div>
+              <div style="font-size:10px; color:#64748b; margin-top:2px;">Produ&ccedil;&atilde;o + Taxas</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Lucro L&iacute;quido</div>
+              <div class="kpi-value" style="color:#059669;">${formatBRL(sumProfit)}</div>
+              <div style="font-size:10px; color:#64748b; margin-top:2px;">Margem: ${sumRev > 0 ? ((sumProfit / sumRev) * 100).toFixed(1) : "0,0"}%</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">A Receber (Pendente/Sinal)</div>
+              <div class="kpi-value" style="color:#475569;">${formatBRL(pendingTotal)}</div>
+              <div style="font-size:10px; color:#64748b; margin-top:2px;">Saldo em aberto</div>
+            </div>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Cliente</th>
+                <th>Produto / Pedido</th>
+                <th style="text-align:center;">Qtd.</th>
+                <th style="text-align:right;">Custo</th>
+                <th style="text-align:right;">Venda</th>
+                <th style="text-align:right;">Lucro</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+            <tfoot>
+              <tr>
+                <td colspan="3">TOTAIS DO RELAT&Oacute;RIO</td>
+                <td style="text-align:center;">${sumPieces}</td>
+                <td style="text-align:right;">${formatBRL(sumCost)}</td>
+                <td style="text-align:right;">${formatBRL(sumRev)}</td>
+                <td style="text-align:right; color:#059669;">${formatBRL(sumProfit)}</td>
+                <td>-</td>
+              </tr>
+            </tfoot>
+          </table>
+          <script>window.onload = function() { window.print(); };<\/script>
+        </body>
+        </html>
+      `;
+
+      const win = window.open("", "_blank");
+      if (win) {
+        win.document.open();
+        win.document.write(reportHtml);
+        win.document.close();
+      } else {
+        const blob = new Blob([reportHtml], { type: "text/html;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `relatorio_vendas_${todayISO()}.html`;
+        a.click();
+        showToast("Relat\u00f3rio baixado em HTML.");
+      }
+    }
+
+    // =========================================================================
+    // 7. COMPRESSAO DE IMAGEM PARA GOOGLE SHEETS & LEITURA .3MF
     // =========================================================================
     function compressImageDataUrl(dataUrl, maxDim = 360, quality = 0.65) {
       return new Promise((resolve, reject) => {
@@ -1205,6 +2523,7 @@
         img.src = "";
         chip.classList.remove("show");
       }
+      calculate();
     }
 
     function removeProjectImage() {
@@ -1293,7 +2612,7 @@
     }
 
     // =========================================================================
-    // 6. FILAMENTOS & ESTOQUE
+    // 8. FILAMENTOS & INSUMOS EXTRAS (CADASTRO E ESTOQUE)
     // =========================================================================
     function saveFilament() {
       const id = document.getElementById("editFilamentId").value;
@@ -1316,6 +2635,7 @@
       resetFilamentForm();
       renderFilaments();
       renderAmsRows();
+      renderOrderItemsList();
       calculate();
       showToast("Filamento salvo!");
     }
@@ -1330,7 +2650,7 @@
       document.getElementById("filRollWeight").value = f.rollWeight;
       document.getElementById("filRollPrice").value = f.rollPrice;
       document.getElementById("filStockGrams").value = f.stockGrams;
-      document.getElementById("filamentFormTitle").textContent = "\u270F\uFE0F Editando: " + f.name;
+      document.getElementById("filamentFormTitle").textContent = "\u270F\uFE0F Editando Filamento: " + f.name;
     }
 
     function deleteFilament(id) {
@@ -1339,6 +2659,7 @@
       persistFilaments();
       renderFilaments();
       renderAmsRows();
+      renderOrderItemsList();
       calculate();
       showToast("Filamento exclu\u00eddo.");
     }
@@ -1349,7 +2670,7 @@
       document.getElementById("filRollPrice").value = "110.00";
       document.getElementById("filRollWeight").value = "1000";
       document.getElementById("filStockGrams").value = "1000";
-      document.getElementById("filamentFormTitle").textContent = "\u2795 Cadastrar Rolo de Filamento (1 kg)";
+      document.getElementById("filamentFormTitle").textContent = "\u2795 Cadastrar Filamento (Rolo)";
     }
 
     function renderFilaments() {
@@ -1365,7 +2686,7 @@
           card.innerHTML = `
             <div>
               <div style="display:flex; justify-content:space-between; align-items:center;">
-                <strong><span class="color-dot" style="background:${f.color}"></span>${escapeHtml(f.name)}</strong>
+                <strong><span class="color-dot" style="background:${f.color}; margin-right:6px;"></span>${escapeHtml(f.name)}</strong>
                 <span class="badge">${escapeHtml(f.material)}</span>
               </div>
               <div style="font-size:0.82rem; color:var(--text-muted); margin-top:5px;">
@@ -1384,28 +2705,140 @@
         });
     }
 
-    function deductStockFromCurrent() {
-      const wasteFactor = 1 + (Math.max(0, parseFloat(document.getElementById("extraWastePct").value) || 0) / 100);
-      amsRows.forEach(r => {
-        const f = filaments.find(x => x.id === r.filamentId);
-        if (f) f.stockGrams = Math.max(0, f.stockGrams - ((parseFloat(r.grams) || 0) * wasteFactor));
+    function saveExtraItem() {
+      const id = document.getElementById("editExtraId").value;
+      const name = document.getElementById("extName").value.trim();
+      const category = document.getElementById("extCategory").value;
+      const unit = document.getElementById("extUnit").value;
+      const packPrice = Math.max(0, parseFloat(document.getElementById("extPackPrice").value) || 0);
+      const packQty = Math.max(0.01, parseFloat(document.getElementById("extPackQty").value) || 1);
+      const stockQty = Math.max(0, parseFloat(document.getElementById("extStockQty").value) || 0);
+
+      if (!name) { showToast("Informe o nome do insumo/item."); return; }
+
+      if (id) {
+        const idx = extraItems.findIndex(x => x.id === id);
+        if (idx !== -1) extraItems[idx] = { id, name, category, unit, packPrice, packQty, stockQty };
+      } else {
+        extraItems.push({ id: "ext_" + Date.now(), name, category, unit, packPrice, packQty, stockQty });
+      }
+      persistExtras();
+      resetExtraForm();
+      renderExtras();
+      renderExtraItemRows();
+      renderOrderItemsList();
+      calculate();
+      showToast("Insumo extra salvo!");
+    }
+
+    function editExtraItem(id) {
+      const item = extraItems.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById("editExtraId").value = item.id;
+      document.getElementById("extName").value = item.name;
+      document.getElementById("extCategory").value = item.category;
+      document.getElementById("extUnit").value = item.unit;
+      document.getElementById("extPackPrice").value = item.packPrice;
+      document.getElementById("extPackQty").value = item.packQty;
+      document.getElementById("extStockQty").value = item.stockQty;
+      document.getElementById("extraFormTitle").textContent = "\u270F\uFE0F Editando Insumo: " + item.name;
+    }
+
+    function deleteExtraItem(id) {
+      extraItems = extraItems.filter(x => x.id !== id);
+      calcExtraRows = calcExtraRows.filter(r => r.extraId !== id);
+      persistExtras();
+      renderExtras();
+      renderExtraItemRows();
+      renderOrderItemsList();
+      calculate();
+      showToast("Insumo exclu\u00eddo.");
+    }
+
+    function resetExtraForm() {
+      document.getElementById("editExtraId").value = "";
+      document.getElementById("extName").value = "";
+      document.getElementById("extPackPrice").value = "25.00";
+      document.getElementById("extPackQty").value = "100";
+      document.getElementById("extStockQty").value = "100";
+      document.getElementById("extraFormTitle").textContent = "\u{1F4E6} Cadastrar Item de Despesa Extra / Insumo (Argolas, Embalagens, Cola...)";
+    }
+
+    function renderExtras() {
+      const q = (document.getElementById("searchExtra").value || "").toLowerCase();
+      const grid = document.getElementById("extrasGrid");
+      grid.innerHTML = "";
+      const list = extraItems.filter(x => `${x.name} ${x.category}`.toLowerCase().includes(q));
+      if (!list.length) {
+        grid.innerHTML = `<p style="color:var(--text-muted); font-size:0.85rem;">Nenhum insumo extra cadastrado.</p>`;
+        return;
+      }
+      list.forEach(item => {
+        const unitCost = item.packQty > 0 ? (item.packPrice / item.packQty) : 0;
+        const card = document.createElement("div");
+        card.className = "item-card";
+        card.innerHTML = `
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+              <strong>${escapeHtml(item.name)}</strong>
+              <span class="badge-accent">${escapeHtml(item.category)}</span>
+            </div>
+            <div style="font-size:0.82rem; color:var(--text-muted); margin-top:5px;">
+              Pacote (${item.packQty} ${escapeHtml(item.unit)}): <strong>${formatBRL(item.packPrice)}</strong> &bull; Unit.: <strong style="color:var(--primary);">${formatBRL(unitCost)}</strong>
+            </div>
+            <div style="font-size:0.8rem; margin-top:4px; color:${item.stockQty <= 10 ? "#fbbf24" : "#94a3b8"};">
+              Saldo em estoque: <strong>${item.stockQty} ${escapeHtml(item.unit)}</strong>
+            </div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-secondary btn-sm" style="flex:1;" onclick="editExtraItem('${item.id}')">\u270F\uFE0F Editar</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteExtraItem('${item.id}')">\u{1F5D1}\uFE0F</button>
+          </div>
+        `;
+        grid.appendChild(card);
       });
+    }
+
+    function deductStockFromCurrent() {
+      const items = getEffectiveOrderItems();
+      items.forEach(it => {
+        const wasteFactor = 1 + (Math.max(0, parseFloat(it.extraWastePct) || 0) / 100);
+        const batchQty = Math.max(1, parseInt(it.batchQty, 10) || 1);
+
+        (it.amsRows || []).forEach(r => {
+          const f = filaments.find(x => x.id === r.filamentId);
+          if (f) f.stockGrams = Math.max(0, f.stockGrams - ((parseFloat(r.grams) || 0) * wasteFactor));
+        });
+
+        (it.calcExtraRows || []).forEach(r => {
+          const item = extraItems.find(x => x.id === r.extraId);
+          if (item) item.stockQty = Math.max(0, Number((item.stockQty - ((parseFloat(r.qty) || 0) * batchQty)).toFixed(2)));
+        });
+      });
+
       persistFilaments();
+      persistExtras();
       renderFilaments();
-      showToast("Estoque atualizado!");
+      renderExtras();
+      showToast(`Estoque abatido para ${items.length} item(ns) do pedido!`);
     }
 
     // =========================================================================
-    // 7. PROJETOS SALVOS (LOCAL + NUVEM)
+    // 9. PROJETOS / PEDIDOS SALVOS (LOCAL + NUVEM)
     // =========================================================================
     function resetCalculatorForm() {
       document.getElementById("editingProjectId").value = "";
+      document.getElementById("editingOrderItemId").value = "";
+      document.getElementById("orderTitle").value = "";
       document.getElementById("projectName").value = "";
       document.getElementById("clientName").value = "";
       document.getElementById("clientPhone").value = "";
       setProjectImage("");
+      orderItems = [];
       amsRows = [];
       addAmsRow(filaments[0].id, 25);
+      calcExtraRows = [];
+      renderExtraItemRows();
       document.getElementById("extraWastePct").value = 0;
       document.getElementById("batchQty").value = 1;
       document.getElementById("printHours").value = 2;
@@ -1413,52 +2846,61 @@
       document.getElementById("laborMinutes").value = 5;
       document.getElementById("extraCost").value = "0.00";
       document.getElementById("profitMargin").value = 100;
-      document.getElementById("salesChannel").value = "0";
+      document.getElementById("salesChannel").selectedIndex = 0;
       document.getElementById("quoteNotes").value = DEFAULT_QUOTE_NOTES;
       document.getElementById("internalNotes").value = "";
+      updateOrderItemButtonsLabel(false);
+      renderOrderItemsList();
       calculate();
-      showToast("Formul\u00e1rio limpo para novo projeto.");
+      showToast("Formul\u00e1rio limpo para novo pedido.");
     }
 
     async function saveCurrentProject() {
       const existingId = document.getElementById("editingProjectId").value;
+      const existingProj = existingId ? projects.find(p => p.id === existingId) : null;
       const projId = existingId || ("proj_" + Date.now());
       const now = Date.now();
+      const projCode = existingProj ? getProjectCode(existingProj) : getProjectCode({ id: projId });
+
+      const effectiveItems = getEffectiveOrderItems();
+      const firstItem = effectiveItems[0];
+      const channelSel = document.getElementById("salesChannel");
 
       const snapshot = {
         id: projId,
+        code: projCode,
         updatedAt: now,
-        createdAt: new Date().toLocaleDateString("pt-BR"),
-        name: document.getElementById("projectName").value.trim() || "Pe\u00e7a 3D",
+        createdAt: existingProj ? (existingProj.createdAt || new Date().toLocaleDateString("pt-BR")) : new Date().toLocaleDateString("pt-BR"),
+        name: getOrderSummaryLabel(effectiveItems),
+        orderTitle: document.getElementById("orderTitle").value.trim(),
         clientName: document.getElementById("clientName").value.trim(),
         clientPhone: document.getElementById("clientPhone").value.trim(),
-        image: currentProjectImage,
-        amsRows: amsRows.map(r => {
-          const f = filaments.find(x => x.id === r.filamentId);
-          return {
-            filamentId: r.filamentId,
-            filamentName: f ? f.name : "Filamento",
-            costPerGram: getCostPerGram(r.filamentId),
-            grams: r.grams
-          };
-        }),
-        extraWastePct: parseFloat(document.getElementById("extraWastePct").value) || 0,
-        batchQty: parseInt(document.getElementById("batchQty").value, 10) || 1,
-        printHours: parseInt(document.getElementById("printHours").value, 10) || 0,
-        printMinutes: parseInt(document.getElementById("printMinutes").value, 10) || 0,
-        laborMinutes: parseFloat(document.getElementById("laborMinutes").value) || 0,
-        extraCost: parseFloat(document.getElementById("extraCost").value) || 0,
-        profitMargin: parseFloat(document.getElementById("profitMargin").value) || 100,
-        salesChannel: document.getElementById("salesChannel").value,
+        image: (effectiveItems.find(x => x.image) || {}).image || currentProjectImage,
+        orderItems: effectiveItems.map(it => ({
+          ...it,
+          id: it.id === "temp_single" ? ("item_" + now) : it.id
+        })),
+        amsRows: firstItem.amsRows,
+        calcExtraRows: firstItem.calcExtraRows,
+        extraWastePct: firstItem.extraWastePct,
+        batchQty: lastOrderTotals.totalPieces || 1,
+        printHours: firstItem.printHours,
+        printMinutes: firstItem.printMinutes,
+        laborMinutes: firstItem.laborMinutes,
+        extraCost: firstItem.extraCost,
+        profitMargin: firstItem.profitMargin,
+        salesChannel: channelSel.value,
+        salesChannelIndex: channelSel.selectedIndex,
         quoteNotes: document.getElementById("quoteNotes").value.trim(),
         internalNotes: document.getElementById("internalNotes").value.trim(),
-        unitFinalPrice: lastCalc.unitFinalPrice || 0,
-        totalFinalPrice: lastCalc.totalFinalPrice || 0
+        unitFinalPrice: effectiveItems.length === 1 ? computeItemMetrics(firstItem).unitFinalPrice : (lastOrderTotals.grandPrice / Math.max(1, lastOrderTotals.totalPieces)),
+        totalFinalPrice: lastOrderTotals.grandPrice || 0
       };
 
       try {
         await ProjectDB.put(snapshot);
         projects = await ProjectDB.getAll();
+        normalizeProjectCodes();
       } catch (err) {
         const idx = projects.findIndex(p => p.id === projId);
         if (idx !== -1) projects[idx] = snapshot;
@@ -1466,10 +2908,10 @@
       }
 
       document.getElementById("editingProjectId").value = projId;
-      document.getElementById("projectCountBadge").textContent = projects.length;
+      updateAllBadges();
       renderProjects();
       await pushAllToCloud(true);
-      showToast("Projeto salvo localmente e na Nuvem!");
+      showToast(`Salvo com o c\u00f3digo #${projCode} na Nuvem!`);
     }
 
     function loadProject(id) {
@@ -1477,72 +2919,111 @@
       if (!p) return;
 
       document.getElementById("editingProjectId").value = p.id;
-      document.getElementById("projectName").value = p.name || "";
+      document.getElementById("editingOrderItemId").value = "";
+      document.getElementById("orderTitle").value = p.orderTitle || "";
       document.getElementById("clientName").value = p.clientName || "";
       document.getElementById("clientPhone").value = p.clientPhone || "";
-      setProjectImage(p.image || "");
 
-      amsRows = (p.amsRows || []).map((r, i) => {
-        const valid = ensureFilamentExists(r.filamentId, r.filamentName, r.costPerGram);
-        return { uid: "l_" + i + "_" + Date.now(), filamentId: valid.id, grams: r.grams };
-      });
-      if (!amsRows.length) addAmsRow(null, 20);
-      renderAmsRows();
+      const channelSel = document.getElementById("salesChannel");
+      if (typeof p.salesChannelIndex === "number" && channelSel.options[p.salesChannelIndex]) {
+        channelSel.selectedIndex = p.salesChannelIndex;
+      } else {
+        channelSel.value = p.salesChannel || "0";
+      }
 
-      document.getElementById("extraWastePct").value = p.extraWastePct || 0;
-      document.getElementById("batchQty").value = p.batchQty || 1;
-      document.getElementById("printHours").value = p.printHours || 0;
-      document.getElementById("printMinutes").value = p.printMinutes || 0;
-      document.getElementById("laborMinutes").value = p.laborMinutes || 0;
-      document.getElementById("extraCost").value = p.extraCost || 0;
-      document.getElementById("profitMargin").value = p.profitMargin || 100;
-      document.getElementById("salesChannel").value = p.salesChannel || "0";
       document.getElementById("quoteNotes").value = typeof p.quoteNotes === "string" ? p.quoteNotes : DEFAULT_QUOTE_NOTES;
       document.getElementById("internalNotes").value = p.internalNotes || "";
 
-      calculate();
+      if (Array.isArray(p.orderItems) && p.orderItems.length > 0) {
+        orderItems = p.orderItems.map((it, idx) => ({
+          ...it,
+          id: it.id || ("loaded_" + idx + "_" + Date.now()),
+          amsRows: (it.amsRows || []).map(r => {
+            const valid = ensureFilamentExists(r.filamentId, r.filamentName, r.costPerGram);
+            return { ...r, filamentId: valid.id };
+          })
+        }));
+        renderOrderItemsList();
+        loadOrderItemToForm(orderItems[0].id);
+      } else {
+        orderItems = [];
+        renderOrderItemsList();
+        document.getElementById("projectName").value = p.name || "";
+        setProjectImage(p.image || "");
+
+        amsRows = (p.amsRows || []).map((r, i) => {
+          const valid = ensureFilamentExists(r.filamentId, r.filamentName, r.costPerGram);
+          return { uid: "l_" + i + "_" + Date.now(), filamentId: valid.id, grams: r.grams };
+        });
+        if (!amsRows.length) addAmsRow(null, 20);
+        renderAmsRows();
+
+        calcExtraRows = (p.calcExtraRows || [])
+          .filter(r => extraItems.some(x => x.id === r.extraId))
+          .map((r, i) => ({ uid: "lex_" + i + "_" + Date.now(), extraId: r.extraId, qty: r.qty }));
+        renderExtraItemRows();
+
+        document.getElementById("extraWastePct").value = p.extraWastePct || 0;
+        document.getElementById("batchQty").value = p.batchQty || 1;
+        document.getElementById("printHours").value = p.printHours || 0;
+        document.getElementById("printMinutes").value = p.printMinutes || 0;
+        document.getElementById("laborMinutes").value = p.laborMinutes || 0;
+        document.getElementById("extraCost").value = p.extraCost || 0;
+        document.getElementById("profitMargin").value = p.profitMargin || 100;
+        updateOrderItemButtonsLabel(false);
+        calculate();
+      }
+
       switchTab("calc");
-      showToast("Projeto carregado!");
+      showToast(`Projeto #${getProjectCode(p)} carregado!`);
     }
 
     async function deleteProject(id) {
       try {
         await ProjectDB.remove(id);
         projects = await ProjectDB.getAll();
+        normalizeProjectCodes();
       } catch (e) {
         projects = projects.filter(p => p.id !== id);
       }
       if (document.getElementById("editingProjectId").value === id) {
         document.getElementById("editingProjectId").value = "";
       }
-      document.getElementById("projectCountBadge").textContent = projects.length;
+      updateAllBadges();
       renderProjects();
       await pushAllToCloud(true);
       showToast("Projeto exclu\u00eddo.");
     }
 
     function renderProjects() {
-      const q = (document.getElementById("searchProject").value || "").toLowerCase();
+      const q = (document.getElementById("searchProject").value || "").toLowerCase().replace(/^#/, "");
       const grid = document.getElementById("projectsGrid");
       grid.innerHTML = "";
-      const list = projects.filter(p => `${p.name} ${p.clientName || ""} ${p.clientPhone || ""} ${p.internalNotes || ""}`.toLowerCase().includes(q));
+      const list = projects.filter(p => {
+        const code = getProjectCode(p).toLowerCase();
+        const itemsNames = Array.isArray(p.orderItems) ? p.orderItems.map(i => i.name).join(" ") : "";
+        return `${code} ${p.name} ${itemsNames} ${p.clientName || ""} ${p.clientPhone || ""} ${p.internalNotes || ""}`.toLowerCase().includes(q);
+      });
       if (!list.length) {
-        grid.innerHTML = `<p style="color:var(--text-muted); font-size:0.85rem;">Nenhum projeto salvo.</p>`;
+        grid.innerHTML = `<p style="color:var(--text-muted); font-size:0.85rem;">Nenhum projeto/pedido salvo.</p>`;
         return;
       }
       list.forEach(p => {
+        const code = getProjectCode(p);
+        const itemsCount = Array.isArray(p.orderItems) ? p.orderItems.length : 1;
         const card = document.createElement("div");
         card.className = "item-card";
         card.innerHTML = `
           <div>
             ${p.image ? `<img src="${p.image}" onclick="openLightbox(this.src)" style="width:100%; height:115px; object-fit:cover; border-radius:8px; margin-bottom:8px; cursor:zoom-in;" />` : ""}
-            <div style="display:flex; justify-content:space-between; gap:6px;">
-              <strong>${escapeHtml(p.name)}</strong>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
+              <span class="code-tag">#${escapeHtml(code)}</span>
               <span style="font-size:0.74rem; color:var(--text-muted);">${escapeHtml(p.createdAt || "")}</span>
             </div>
+            <div><strong>${escapeHtml(p.name)}</strong></div>
             ${(p.clientName || p.clientPhone) ? `<div style="font-size:0.78rem; color:var(--accent); margin-top:3px;">\u{1F464} ${escapeHtml(p.clientName || "Cliente")} ${p.clientPhone ? "\u2022 " + escapeHtml(p.clientPhone) : ""}</div>` : ""}
             <div style="font-size:0.82rem; margin-top:5px;">
-              ${p.batchQty}x \u2022 Unit.: <strong style="color:var(--primary);">${formatBRL(p.unitFinalPrice)}</strong> \u2022 Total: <strong>${formatBRL(p.totalFinalPrice)}</strong>
+              ${itemsCount > 1 ? `<span class="badge-accent">${itemsCount} itens</span> ` : ""}${p.batchQty} pe&ccedil;as &bull; Total: <strong style="color:var(--primary);">${formatBRL(p.totalFinalPrice)}</strong>
             </div>
             ${p.internalNotes ? `<div class="internal-preview-box">\u{1F512} ${escapeHtml(p.internalNotes)}</div>` : ""}
           </div>
@@ -1556,36 +3037,61 @@
     }
 
     // =========================================================================
-    // 8. ORCAMENTO WHATSAPP & IMPRESSAO A4 (EXCLUINDO OBSERVACOES INTERNAS)
+    // 10. ORCAMENTO WHATSAPP & IMPRESSAO A4 (MULTI-ITEM)
     // =========================================================================
     function openQuoteOptionsModal() { document.getElementById("quoteModal").classList.add("open"); }
     function closeQuoteModal() { document.getElementById("quoteModal").classList.remove("open"); }
 
     function buildQuoteData() {
-      const studio = document.getElementById("studioName").value.trim() || "Impress\u00e3o 3D";
-      const project = document.getElementById("projectName").value.trim() || "Pe\u00e7a Personalizada em Impress\u00e3o 3D";
+      const studio = document.getElementById("studioName").value.trim() || "Orbe 3D";
       const clientName = document.getElementById("clientName").value.trim();
       const clientPhone = document.getElementById("clientPhone").value.trim();
       const delivery = document.getElementById("deliveryDays").value.trim() || "3 dias \u00fateis";
       const notes = document.getElementById("quoteNotes").value.trim();
-      const qty = lastCalc.batchQty || 1;
-      const unitPrice = formatBRL(lastCalc.unitFinalPrice || 0);
-      const totalPrice = formatBRL(lastCalc.totalFinalPrice || 0);
+
+      const effectiveItems = getEffectiveOrderItems();
+      const orderTitle = getOrderSummaryLabel(effectiveItems);
+      const totalPrice = formatBRL(lastOrderTotals.grandPrice || 0);
+
+      const enrichedItems = effectiveItems.map(it => {
+        const m = computeItemMetrics(it);
+        const colorsDesc = (it.amsRows || []).map(r => {
+          const f = filaments.find(x => x.id === r.filamentId);
+          return f ? f.name : (r.filamentName || "");
+        }).filter(Boolean).join(", ");
+        return {
+          name: it.name,
+          image: it.image || "",
+          qty: m.batchQty,
+          unitPrice: formatBRL(m.unitFinalPrice),
+          subtotal: formatBRL(m.totalFinalPrice),
+          colorsDesc
+        };
+      });
 
       const greeting = clientName ? `Ol\u00e1, *${clientName}*! Segue o or\u00e7amento:` : `Ol\u00e1! Segue o or\u00e7amento:`;
+      const itemsLines = enrichedItems.length === 1
+        ? [
+            `\u{1F4E6} *Item:* ${enrichedItems[0].name}`,
+            `\u{1F522} *Quantidade:* ${enrichedItems[0].qty} un.`,
+            `\u{1F4B5} *Unit\u00e1rio:* ${enrichedItems[0].unitPrice}`
+          ]
+        : [
+            `\u{1F4E6} *Itens do Pedido:*`,
+            ...enrichedItems.map((it, idx) => `  ${idx + 1}. *${it.name}* (${it.qty}x ${it.unitPrice}) = *${it.subtotal}*`)
+          ];
+
       const waText = [
         `*${studio}*`,
         greeting,
         ``,
-        `\u{1F4E6} *Item:* ${project}`,
-        `\u{1F522} *Quantidade:* ${qty} un.`,
-        `\u{1F4B5} *Unit\u00e1rio:* ${unitPrice}`,
-        `\u{1F4B0} *Total:* *${totalPrice}*`,
+        ...itemsLines,
+        `\u{1F4B0} *Total do Pedido:* *${totalPrice}*`,
         `\u{23F1}\u{FE0F} *Prazo:* ${delivery}`,
         notes ? `\u{1F4DD} ${notes}` : ``
       ].filter(Boolean).join("\n");
 
-      return { studio, project, clientName, clientPhone, delivery, notes, qty, unitPrice, totalPrice, waText };
+      return { studio, orderTitle, clientName, clientPhone, delivery, notes, enrichedItems, totalPrice, waText };
     }
 
     function copyWhatsAppText() {
@@ -1635,12 +3141,30 @@
       const notesHtml = q.notes
         ? `<p style="margin-top:20px; font-size:12.5px; color:#475569;"><strong>Observa&ccedil;&otilde;es:</strong> ${escapeHtml(q.notes).replace(/\n/g, "<br/>")}</p>`
         : "";
+
+      const rowsHtml = q.enrichedItems.map(it => `
+        <tr>
+          <td>
+            <div style="display:flex; align-items:center; gap:10px;">
+              ${it.image ? `<img src="${it.image}" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid #cbd5e1;" />` : ""}
+              <div>
+                <strong>${escapeHtml(it.name)}</strong>
+                ${it.colorsDesc ? `<div style="font-size:11px; color:#64748b;">Cores/Filamentos: ${escapeHtml(it.colorsDesc)}</div>` : ""}
+              </div>
+            </div>
+          </td>
+          <td>${it.qty} un.</td>
+          <td>${it.unitPrice}</td>
+          <td><strong>${it.subtotal}</strong></td>
+        </tr>
+      `).join("");
+
       const htmlDoc = `
         <!DOCTYPE html>
         <html lang="pt-BR">
         <head>
           <meta charset="UTF-8" />
-          <title>Or&ccedil;amento - ${escapeHtml(q.project)}</title>
+          <title>Or&ccedil;amento - ${escapeHtml(q.orderTitle)}</title>
           <style>
             body { font-family: Arial, sans-serif; color: #1e293b; padding: 34px; max-width: 760px; margin: 0 auto; }
             .top { display: flex; justify-content: space-between; border-bottom: 2px solid #10b981; padding-bottom: 12px; margin-bottom: 18px; }
@@ -1650,7 +3174,6 @@
             th, td { border: 1px solid #cbd5e1; padding: 9px 11px; text-align: left; }
             th { background: #f1f5f9; }
             .total { font-size: 18px; font-weight: bold; color: #059669; text-align: right; }
-            img { max-width: 160px; max-height: 160px; border-radius: 8px; border: 1px solid #cbd5e1; margin-top: 8px; }
           </style>
         </head>
         <body>
@@ -1659,12 +3182,11 @@
             <div style="text-align:right; font-size:12px;"><strong>Data:</strong> ${new Date().toLocaleDateString("pt-BR")}<br/><strong>Prazo:</strong> ${escapeHtml(q.delivery)}</div>
           </div>
           ${(q.clientName || q.clientPhone) ? `<div class="box"><strong>Cliente:</strong> ${escapeHtml(q.clientName || "-")} ${q.clientPhone ? "&bull; " + escapeHtml(q.clientPhone) : ""}</div>` : ""}
-          ${currentProjectImage ? `<img src="${currentProjectImage}" alt="Produto" />` : ""}
           <table>
             <thead><tr><th>Descri&ccedil;&atilde;o</th><th>Qtd.</th><th>Unit&aacute;rio</th><th>Subtotal</th></tr></thead>
-            <tbody><tr><td>${escapeHtml(q.project)}</td><td>${q.qty} un.</td><td>${q.unitPrice}</td><td><strong>${q.totalPrice}</strong></td></tr></tbody>
+            <tbody>${rowsHtml}</tbody>
           </table>
-          <div class="total">Total: ${q.totalPrice}</div>
+          <div class="total">Total do Pedido: ${q.totalPrice}</div>
           ${notesHtml}
           <script>window.onload = function() { window.print(); };<\/script>
         </body>
@@ -1679,17 +3201,17 @@
         const blob = new Blob([htmlDoc], { type: "text/html;charset=utf-8" });
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
-        a.download = `orcamento_${q.project.toLowerCase().replace(/\s+/g, "_")}.html`;
+        a.download = `orcamento_${q.orderTitle.toLowerCase().replace(/\s+/g, "_")}.html`;
         a.click();
         showToast("Proposta baixada em HTML.");
       }
     }
 
     // =========================================================================
-    // 9. BACKUP JSON & BOOTSTRAP
+    // 11. BACKUP JSON & BOOTSTRAP
     // =========================================================================
     function exportBackup() {
-      const payload = { version: "4.4-fixed-cloud", exportedAt: new Date().toISOString(), filaments, projects };
+      const payload = { version: "6.2-deprec-report-pay", exportedAt: new Date().toISOString(), filaments, extras: extraItems, sales: salesRecords, projects };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
@@ -1709,15 +3231,28 @@
             filaments = data.filaments;
             persistFilaments();
           }
+          if (Array.isArray(data.extras)) {
+            extraItems = data.extras;
+            persistExtras();
+          }
+          if (Array.isArray(data.sales)) {
+            salesRecords = data.sales;
+            persistSales();
+          }
           if (Array.isArray(data.projects)) {
             projects = data.projects;
+            normalizeProjectCodes();
             try { await ProjectDB.clearAndBulkPut(projects); } catch (err) {}
-            document.getElementById("projectCountBadge").textContent = projects.length;
+            updateAllBadges();
             await pushAllToCloud(true);
           }
           renderFilaments();
+          renderExtras();
+          renderSales();
           renderProjects();
           renderAmsRows();
+          renderExtraItemRows();
+          renderOrderItemsList();
           calculate();
           showToast("Backup restaurado!");
         } catch (err) { showToast("Arquivo inv\u00e1lido."); }
@@ -1727,8 +3262,13 @@
 
     document.addEventListener("DOMContentLoaded", async () => {
       await loadLocalState();
+      document.getElementById("saleDate").value = todayISO();
       addAmsRow(filaments[0].id, 30);
+      renderExtraItemRows();
+      renderOrderItemsList();
       renderFilaments();
+      renderExtras();
+      renderSales();
       renderProjects();
       calculate();
 
