@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Orbe 3D — Precifica3D (Bambu Lab A1 + AMS)</title>
+  <title>Orbe 3D — Precifica3D)</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <style>
     :root {
@@ -121,6 +121,7 @@
       justify-content: center;
       gap: 6px;
       transition: 0.15s;
+      text-decoration: none;
     }
     .btn-primary { background: var(--primary); color: #0b1120; }
     .btn-primary:hover { background: var(--primary-hover); }
@@ -130,6 +131,18 @@
     .btn-danger { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
     .btn-danger:hover { background: var(--danger); color: #fff; }
     .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+
+    .buy-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.76rem;
+      color: var(--accent);
+      text-decoration: none;
+      margin-top: 5px;
+      word-break: break-all;
+    }
+    .buy-link:hover { text-decoration: underline; }
 
     .dropzone {
       border: 1.5px dashed var(--border);
@@ -406,7 +419,7 @@
             <div id="orderItemsList"></div>
           </div>
 
-          <!-- 3. Pe&ccedil;a / Item em Configura&ccedil;&atilde;o -->
+          <!-- 3. Peca / Item em Configuracao -->
           <div class="card">
             <div class="card-title">
               <span id="currentItemFormTitle">&#128230; Pe&ccedil;a / Item em Configura&ccedil;&atilde;o</span>
@@ -833,6 +846,10 @@
             <label>Saldo em Estoque (g)</label>
             <input type="number" id="filStockGrams" value="1000" />
           </div>
+          <div style="grid-column: span 2;">
+            <label>&#128279; Link de onde foi comprado (URL)</label>
+            <input type="url" id="filLink" placeholder="https://shopee.com.br/... ou https://mercadolivre.com.br/..." />
+          </div>
         </div>
         <div style="margin-top:12px;">
           <button class="btn btn-primary" onclick="saveFilament()">&#128190; Salvar Filamento</button>
@@ -894,6 +911,10 @@
           <div>
             <label>Saldo Atual em Estoque</label>
             <input type="number" id="extStockQty" step="0.1" min="0" value="100" />
+          </div>
+          <div style="grid-column: span 2;">
+            <label>&#128279; Link de onde foi comprado (URL)</label>
+            <input type="url" id="extLink" placeholder="https://shopee.com.br/... ou https://mercadolivre.com.br/..." />
           </div>
         </div>
         <div style="margin-top:12px;">
@@ -1096,16 +1117,16 @@
     })();
 
     const DEFAULT_FILAMENTS = [
-      { id: "fil_1", date: "", name: "Branco Neve", material: "PLA", color: "#f8fafc", rollWeight: 1000, rollPrice: 109.90, stockGrams: 1000 },
-      { id: "fil_2", date: "", name: "Preto Fosco", material: "PLA", color: "#1e293b", rollWeight: 1000, rollPrice: 115.00, stockGrams: 1000 },
-      { id: "fil_3", date: "", name: "Vermelho", material: "PLA", color: "#ef4444", rollWeight: 1000, rollPrice: 129.00, stockGrams: 1000 },
-      { id: "fil_4", date: "", name: "Cinza Tecnico", material: "PETG", color: "#64748b", rollWeight: 1000, rollPrice: 124.00, stockGrams: 1000 }
+      { id: "fil_1", date: "", name: "Branco Neve", material: "PLA", color: "#f8fafc", rollWeight: 1000, rollPrice: 109.90, stockGrams: 1000, link: "" },
+      { id: "fil_2", date: "", name: "Preto Fosco", material: "PLA", color: "#1e293b", rollWeight: 1000, rollPrice: 115.00, stockGrams: 1000, link: "" },
+      { id: "fil_3", date: "", name: "Vermelho", material: "PLA", color: "#ef4444", rollWeight: 1000, rollPrice: 129.00, stockGrams: 1000, link: "" },
+      { id: "fil_4", date: "", name: "Cinza Tecnico", material: "PETG", color: "#64748b", rollWeight: 1000, rollPrice: 124.00, stockGrams: 1000, link: "" }
     ];
 
     const DEFAULT_EXTRAS = [
-      { id: "ext_1", date: "", name: "Argola Chaveiro c/ Corrente", category: "Ferragens / Argolas", unit: "un.", packPrice: 25.00, packQty: 100, stockQty: 100 },
-      { id: "ext_2", date: "", name: "Saquinho Celofane Transparente", category: "Embalagem / Saquinho", unit: "un.", packPrice: 15.00, packQty: 100, stockQty: 100 },
-      { id: "ext_3", date: "", name: "Cola Instant\u00e2nea (por gota/uso)", category: "Cola / Qu\u00edmicos", unit: "un.", packPrice: 12.00, packQty: 60, stockQty: 60 }
+      { id: "ext_1", date: "", name: "Argola Chaveiro c/ Corrente", category: "Ferragens / Argolas", unit: "un.", packPrice: 25.00, packQty: 100, stockQty: 100, link: "" },
+      { id: "ext_2", date: "", name: "Saquinho Celofane Transparente", category: "Embalagem / Saquinho", unit: "un.", packPrice: 15.00, packQty: 100, stockQty: 100, link: "" },
+      { id: "ext_3", date: "", name: "Cola Instant\u00e2nea (por gota/uso)", category: "Cola / Qu\u00edmicos", unit: "un.", packPrice: 12.00, packQty: 60, stockQty: 60, link: "" }
     ];
 
     let filaments = [];
@@ -1152,6 +1173,13 @@
         .replace(/"/g, "&quot;");
     }
 
+    function sanitizeUrl(url) {
+      const trimmed = String(url || "").trim();
+      if (!trimmed) return "";
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return "https://" + trimmed;
+    }
+
     function todayISO() {
       const d = new Date();
       const off = d.getTimezoneOffset();
@@ -1188,7 +1216,7 @@
     }
 
     // =========================================================================
-    // 2. NUVEM GOOGLE SHEETS (SYNC GET & POST)
+    // 2. NUVEM GOOGLE SHEETS (SYNC GET & POST COM PROTECAO CONTRA PERDA)
     // =========================================================================
     function getCloudUrl() {
       try {
@@ -1249,15 +1277,21 @@
             extraItems = data.extras;
             localStorage.setItem(STORAGE_EXTRAS_KEY, JSON.stringify(extraItems));
           }
-          if (Array.isArray(data.sales)) {
+          if (Array.isArray(data.sales) && data.sales.length > 0) {
             salesRecords = data.sales;
             localStorage.setItem(STORAGE_SALES_KEY, JSON.stringify(salesRecords));
           }
+          // TRAVA DE SEGURANCA: nunca apaga projetos locais se a planilha vier vazia ou sem dados validos
           if (Array.isArray(data.projects)) {
-            projects = data.projects;
-            normalizeProjectCodes();
-            projects.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-            try { await ProjectDB.clearAndBulkPut(projects); } catch (e) {}
+            const validProjects = data.projects.filter(p => p && typeof p === "object" && p.id && p.name);
+            if (validProjects.length > 0) {
+              projects = validProjects;
+              normalizeProjectCodes();
+              projects.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+              try { await ProjectDB.clearAndBulkPut(projects); } catch (e) {}
+            } else if (notify && projects.length > 0) {
+              showToast("A planilha retornou sem projetos v\u00e1lidos. Seus projetos locais foram mantidos.");
+            }
           }
           if (data.settings) {
             applySettingsObject(data.settings);
@@ -1445,7 +1479,8 @@
           color: "#94a3b8",
           rollWeight: 1000,
           rollPrice: Number((fallbackCostPerGram * 1000).toFixed(2)),
-          stockGrams: 0
+          stockGrams: 0,
+          link: ""
         };
         filaments.push(found);
         persistFilaments();
@@ -1611,7 +1646,6 @@
       const totalKwh = (watts / 1000) * scaledHours;
       const totalEnergyCost = totalKwh * kwhPrice;
 
-      // Separacao explicita entre Manutencao e Depreciacao da A1 + AMS
       const maintRate = Math.max(0, parseFloat(document.getElementById("maintenanceRate").value) || 0);
       const deprecRate = Math.max(0, parseFloat(document.getElementById("depreciationRate").value) || 0);
       const totalMaintCost = scaledHours * maintRate;
@@ -1706,7 +1740,6 @@
       return orderItems.map(it => (editingId && it.id === editingId) ? readCurrentFormAsItemObject(editingId, it.sourceCode) : it);
     }
 
-    // Quando o usuario digita o Preco Unitario Sugerido (ex: 12.00), recalcula automaticamente o % sobre o custo
     function onSuggestedPriceInput() {
       const desiredUnitPrice = Math.max(0, parseFloat(document.getElementById("suggestedUnitPrice").value) || 0);
       const currentDraft = readCurrentFormAsItemObject();
@@ -2623,7 +2656,7 @@
     }
 
     // =========================================================================
-    // 8. FILAMENTOS & INSUMOS EXTRAS (CADASTRO E ESTOQUE COM DATA)
+    // 8. FILAMENTOS & INSUMOS EXTRAS (CADASTRO, ESTOQUE, DATA E LINK DE COMPRA)
     // =========================================================================
     function saveFilament() {
       const id = document.getElementById("editFilamentId").value;
@@ -2634,14 +2667,15 @@
       const rollWeight = Math.max(1, parseFloat(document.getElementById("filRollWeight").value) || 1000);
       const rollPrice = Math.max(0, parseFloat(document.getElementById("filRollPrice").value) || 0);
       const stockGrams = Math.max(0, parseFloat(document.getElementById("filStockGrams").value) || 0);
+      const link = document.getElementById("filLink").value.trim();
 
       if (!name) { showToast("Informe a cor/nome do filamento."); return; }
 
       if (id) {
         const idx = filaments.findIndex(f => f.id === id);
-        if (idx !== -1) filaments[idx] = { id, date, name, material, color, rollWeight, rollPrice, stockGrams };
+        if (idx !== -1) filaments[idx] = { id, date, name, material, color, rollWeight, rollPrice, stockGrams, link };
       } else {
-        filaments.push({ id: "fil_" + Date.now(), date, name, material, color, rollWeight, rollPrice, stockGrams });
+        filaments.push({ id: "fil_" + Date.now(), date, name, material, color, rollWeight, rollPrice, stockGrams, link });
       }
       persistFilaments();
       resetFilamentForm();
@@ -2663,6 +2697,7 @@
       document.getElementById("filRollWeight").value = f.rollWeight;
       document.getElementById("filRollPrice").value = f.rollPrice;
       document.getElementById("filStockGrams").value = f.stockGrams;
+      document.getElementById("filLink").value = f.link || "";
       document.getElementById("filamentFormTitle").textContent = "\u270F\uFE0F Editando Filamento: " + f.name;
     }
 
@@ -2684,6 +2719,7 @@
       document.getElementById("filRollPrice").value = "110.00";
       document.getElementById("filRollWeight").value = "1000";
       document.getElementById("filStockGrams").value = "1000";
+      document.getElementById("filLink").value = "";
       document.getElementById("filamentFormTitle").textContent = "\u2795 Cadastrar Filamento (Rolo) \u2014 Orbe 3D";
     }
 
@@ -2692,10 +2728,14 @@
       const grid = document.getElementById("filamentsGrid");
       grid.innerHTML = "";
       filaments
-        .filter(f => `${f.name} ${f.material} ${f.date || ""}`.toLowerCase().includes(q))
+        .filter(f => `${f.name} ${f.material} ${f.date || ""} ${f.link || ""}`.toLowerCase().includes(q))
         .forEach(f => {
           const perKg = f.rollWeight > 0 ? (f.rollPrice / (f.rollWeight / 1000)) : 0;
           const dateLabel = f.date ? `\u{1F4C5} ${escapeHtml(formatDateBR(f.date))}` : "";
+          const safeUrl = sanitizeUrl(f.link);
+          const linkHtml = safeUrl
+            ? `<a class="buy-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">&#128279; Ver onde comprou</a>`
+            : "";
           const card = document.createElement("div");
           card.className = "item-card";
           card.innerHTML = `
@@ -2711,6 +2751,7 @@
               <div style="font-size:0.8rem; margin-top:4px; color:${f.stockGrams <= 150 ? "#fbbf24" : "#94a3b8"};">
                 Saldo: <strong>${f.stockGrams.toFixed(0)}g</strong>
               </div>
+              ${linkHtml}
             </div>
             <div style="display:flex; gap:6px;">
               <button class="btn btn-secondary btn-sm" style="flex:1;" onclick="editFilament('${f.id}')">\u270F\uFE0F Editar</button>
@@ -2730,14 +2771,15 @@
       const packPrice = Math.max(0, parseFloat(document.getElementById("extPackPrice").value) || 0);
       const packQty = Math.max(0.01, parseFloat(document.getElementById("extPackQty").value) || 1);
       const stockQty = Math.max(0, parseFloat(document.getElementById("extStockQty").value) || 0);
+      const link = document.getElementById("extLink").value.trim();
 
       if (!name) { showToast("Informe o nome do insumo/item."); return; }
 
       if (id) {
         const idx = extraItems.findIndex(x => x.id === id);
-        if (idx !== -1) extraItems[idx] = { id, date, name, category, unit, packPrice, packQty, stockQty };
+        if (idx !== -1) extraItems[idx] = { id, date, name, category, unit, packPrice, packQty, stockQty, link };
       } else {
-        extraItems.push({ id: "ext_" + Date.now(), date, name, category, unit, packPrice, packQty, stockQty });
+        extraItems.push({ id: "ext_" + Date.now(), date, name, category, unit, packPrice, packQty, stockQty, link });
       }
       persistExtras();
       resetExtraForm();
@@ -2759,6 +2801,7 @@
       document.getElementById("extPackPrice").value = item.packPrice;
       document.getElementById("extPackQty").value = item.packQty;
       document.getElementById("extStockQty").value = item.stockQty;
+      document.getElementById("extLink").value = item.link || "";
       document.getElementById("extraFormTitle").textContent = "\u270F\uFE0F Editando Insumo: " + item.name;
     }
 
@@ -2780,6 +2823,7 @@
       document.getElementById("extPackPrice").value = "25.00";
       document.getElementById("extPackQty").value = "100";
       document.getElementById("extStockQty").value = "100";
+      document.getElementById("extLink").value = "";
       document.getElementById("extraFormTitle").textContent = "\u{1F4E6} Cadastrar Item de Despesa Extra / Insumo (Argolas, Embalagens, Cola...)";
     }
 
@@ -2787,7 +2831,7 @@
       const q = (document.getElementById("searchExtra").value || "").toLowerCase();
       const grid = document.getElementById("extrasGrid");
       grid.innerHTML = "";
-      const list = extraItems.filter(x => `${x.name} ${x.category} ${x.date || ""}`.toLowerCase().includes(q));
+      const list = extraItems.filter(x => `${x.name} ${x.category} ${x.date || ""} ${x.link || ""}`.toLowerCase().includes(q));
       if (!list.length) {
         grid.innerHTML = `<p style="color:var(--text-muted); font-size:0.85rem;">Nenhum insumo extra cadastrado.</p>`;
         return;
@@ -2795,6 +2839,10 @@
       list.forEach(item => {
         const unitCost = item.packQty > 0 ? (item.packPrice / item.packQty) : 0;
         const dateLabel = item.date ? `\u{1F4C5} ${escapeHtml(formatDateBR(item.date))}` : "";
+        const safeUrl = sanitizeUrl(item.link);
+        const linkHtml = safeUrl
+          ? `<a class="buy-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">&#128279; Ver onde comprou</a>`
+          : "";
         const card = document.createElement("div");
         card.className = "item-card";
         card.innerHTML = `
@@ -2810,6 +2858,7 @@
             <div style="font-size:0.8rem; margin-top:4px; color:${item.stockQty <= 10 ? "#fbbf24" : "#94a3b8"};">
               Saldo em estoque: <strong>${item.stockQty} ${escapeHtml(item.unit)}</strong>
             </div>
+            ${linkHtml}
           </div>
           <div style="display:flex; gap:6px;">
             <button class="btn btn-secondary btn-sm" style="flex:1;" onclick="editExtraItem('${item.id}')">\u270F\uFE0F Editar</button>
@@ -3232,7 +3281,7 @@
     // 11. BACKUP JSON & BOOTSTRAP
     // =========================================================================
     function exportBackup() {
-      const payload = { version: "6.4-orbe3d", store: STORE_BRAND, exportedAt: new Date().toISOString(), filaments, extras: extraItems, sales: salesRecords, projects };
+      const payload = { version: "6.5-orbe3d", store: STORE_BRAND, exportedAt: new Date().toISOString(), filaments, extras: extraItems, sales: salesRecords, projects };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
